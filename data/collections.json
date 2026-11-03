@@ -161,6 +161,20 @@
         "lat": 4.76,
         "lng": 47.8
       }
+    },
+    "ile-de-la-reunion": {
+      "nom": "Ile de la Réunion",
+      "coquillages": [
+        "cone-de-mediterranee"
+      ],
+      "fossiles": [],
+      "roches": [],
+      "photos": [],
+      "commentaires": "Papa et Maman y sont allés en vacances et ils m'ont ramené des coquillages - papa de ses voyages d'affaires et maman m’en a trouvé",
+      "coordonnees": {
+        "lat": 21.06,
+        "lng": 55.31
+      }
     }
   }
 }
