@@ -41,6 +41,22 @@
           "url": "https://fr.wikipedia.org/wiki/Pecten_maximus"
         }
       ]
+    },
+    "cone-de-mediterranee": {
+      "nom": "Cône de méditerranée",
+      "images": [
+        "images/coquillages/cone-de-mediterranee_1.jpg",
+        "images/coquillages/cone-de-mediterranee_2.jpg",
+        "images/coquillages/cone-de-mediterranee_3.jpg"
+      ],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "Violet avec des motifs marrons, peut etre d’une autre couleur",
+        "fun_facts": "Se nourrit de polychètes (wut is it? Idk)\nMaman les a ramené de la reunion",
+        "autre": "",
+        "nom_scientifique": "Conus ventricosus"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
