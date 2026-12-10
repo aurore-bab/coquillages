@@ -6,6 +6,7 @@
 //          ex. ["caracteristiques", "couleur"] → fiche.caracteristiques.couleur
 // cible  : (relations) type des fiches que l'on peut associer
 // permetCreation : (relations) autorise à créer une nouvelle fiche cible par son seul nom
+// carte  : (coordonnees) affiche une carte cliquable pour choisir le point
 
 const NOM = {
   id: "nom", label: "Nom", genre: "texte", chemin: ["nom"],
@@ -34,11 +35,6 @@ function champsSpecimen(champsSpecifiques) {
   ];
 }
 
-const RELATION_LIEU = (type, label) => ({
-  id: type, label, genre: "relation", chemin: [type], cible: type,
-  vide: "Aucun élément de ce type n'existe encore.",
-});
-
 export const SCHEMAS = {
   coquillages: {
     titreCreation: "Nouveau coquillage",
@@ -64,6 +60,8 @@ export const SCHEMAS = {
     pageCollection: "creatures.html",
     champs: champsSpecimen([]),
   },
+  // Lieu : nom, photos, coordonnées (carte cliquable) et commentaires.
+  // Le lien avec les coquillages, roches, fossiles et créatures se gère depuis la fiche de ces éléments.
   lieux: {
     titreCreation: "Nouveau lieu",
     pageCollection: "carte-monde.html",
@@ -71,14 +69,12 @@ export const SCHEMAS = {
       NOM,
       {
         id: "coordonnees", label: "Coordonnées géographiques (facultatives)", genre: "coordonnees",
-        chemin: ["coordonnees"],
-        aide: "Degrés décimaux (format : 12.345). Laissez les deux champs vides si vous ne les connaissez pas : n'inventez rien.",
+        chemin: ["coordonnees"], carte: true,
+        aide: "Cliquez sur la carte pour placer le point : la latitude et la longitude se remplissent toutes seules. " +
+              "Cliquez ailleurs pour le déplacer. Vous pouvez aussi saisir les valeurs à la main (degrés décimaux, ex. 12.345). " +
+              "Laissez vide si vous ne les connaissez pas. Ces coordonnées seront publiques.",
       },
       { id: "commentaires", label: "Commentaires et anecdotes", genre: "texte-long", chemin: ["commentaires"] },
-      RELATION_LIEU("coquillages", "Coquillages associés"),
-      RELATION_LIEU("fossiles", "Fossiles associés"),
-      RELATION_LIEU("roches", "Roches associées"),
-      RELATION_LIEU("creatures", "Créatures associées"),
     ],
   },
 };

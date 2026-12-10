@@ -1,4 +1,4 @@
-/* edition.css — Écran de mot de passe, bandeau « connecté » et ajout d'un nouveau lieu. */
+/* edition.css — Écran de mot de passe, bandeau « connecté », nouveau lieu et carte de sélection. */
 
 /* Champ mot de passe : même aspect que les autres champs du formulaire */
 .formulaire input[type="password"] {
@@ -30,4 +30,14 @@
 .etiquette-nouveau {
   margin-left: .3rem; padding: .05rem .6rem; font-size: .8rem;
   color: #33402b; background: #dfe8d6; border-radius: 999px;
+}
+
+/* Carte cliquable pour choisir les coordonnées d'un lieu */
+.carte--selection { height: 340px; margin: .8rem 0 .5rem; }
+.carte--selection.carte--vide { height: auto; }
+.carte-selection-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .4rem; }
+.carte-selection-actions .bouton { font-size: 1rem; padding: 0 1rem; }
+@media (max-width: 520px) {
+  .carte--selection { height: 300px; }
+  .carte-selection-actions .bouton { flex: 1 1 100%; }
 }

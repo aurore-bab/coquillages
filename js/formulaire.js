@@ -3,7 +3,9 @@
 // des changements sont dans d'autres fichiers). Tout passe par creerElement/textContent :
 // pas d'injection HTML.
 
-import { creerElement, creerCle } from "./utils.js";
+import { creerElement, creerCle, afficherMessage } from "./utils.js";
+import { convertirCoordonnees } from "./validation.js";
+import { creerCarteSelection } from "./carte-selection.js";
 
 const LONGUEUR_NOM_MAX = 150; // limite du nom d'une fiche (identique côté backend)
 const LONGUEUR_CLE_MAX = 80;  // limite de la clé d'une fiche (identique côté backend)
@@ -47,7 +49,8 @@ function creerGroupe(champ, aide) {
 }
 
 // ---------- Un constructeur par genre de champ ----------
-// Chacun renvoie { element, lire(), marquerErreur(message), focus() }.
+// Chacun renvoie { element, lire(), marquerErreur(message), focus() }
+// (et, selon le genre : activer(), lireNouveaux(), lireSaisie()).
 
 function champTexte(champ, valeur, multiligne) {
   const id = idDe(champ);
@@ -259,6 +262,11 @@ function champLiens(champ, liens) {
   };
 }
 
+/**
+ * Latitude / longitude, avec (si champ.carte) une carte cliquable pour choisir le point.
+ * La carte est créée par activer(), à appeler UNE FOIS le formulaire inséré dans la page
+ * (Leaflet a besoin de mesurer la zone d'affichage).
+ */
 function champCoordonnees(champ, valeur) {
   const id = idDe(champ);
   const { aide, erreur, decrit } = creerAideEtErreur(champ);
@@ -275,15 +283,91 @@ function champCoordonnees(champ, valeur) {
     ]);
     return { entree, bloc };
   };
-  const lat = creerSaisie("lat", "Latitude (-90 à 90)", valeur.lat);
-  const lng = creerSaisie("lng", "Longitude (-180 à 180)", valeur.lng);
+  const saisieLat = creerSaisie("lat", "Latitude (-90 à 90)", valeur.lat);
+  const saisieLng = creerSaisie("lng", "Longitude (-180 à 180)", valeur.lng);
+  groupe.append(creerElement("div", { classe: "champ-coordonnees" }, [saisieLat.bloc, saisieLng.bloc]));
 
-  groupe.append(creerElement("div", { classe: "champ-coordonnees" }, [lat.bloc, lng.bloc]), erreur);
+  let activer = () => {};
+
+  if (champ.carte) {
+    const zone = creerElement("div", {
+      classe: "carte carte--selection",
+      attrs: { role: "region", "aria-label": "Carte pour choisir l'emplacement du lieu : cliquez pour placer le point" },
+    });
+    const boutonCentre = creerElement("button", { classe: "bouton", texte: "Placer le point au centre de la carte", attrs: { type: "button" } });
+    const boutonEffacer = creerElement("button", { classe: "bouton", texte: "Effacer le point", attrs: { type: "button" } });
+    const actions = creerElement("div", { classe: "carte-selection-actions" }, [boutonCentre, boutonEffacer]);
+    const statut = creerElement("p", { classe: "champ-aide", attrs: { "aria-live": "polite" } });
+    groupe.append(zone, actions, statut);
+
+    let carteSel = null;
+    // Prévient le formulaire qu'il y a eu un changement (pour la détection des modifications).
+    const notifier = () => groupe.dispatchEvent(new Event("input", { bubbles: true }));
+
+    function appliquer(latitude, longitude, message, majCarte) {
+      saisieLat.entree.value = String(latitude);
+      saisieLng.entree.value = String(longitude);
+      if (majCarte) carteSel?.definirPosition(latitude, longitude);
+      statut.textContent = message;
+      notifier();
+    }
+
+    // Saisie à la main : le point suit les chiffres (et disparaît s'ils sont vides ou invalides).
+    function suivreLaSaisie() {
+      if (!carteSel) return;
+      const lu = convertirCoordonnees({ lat: saisieLat.entree.value, lng: saisieLng.entree.value });
+      if (lu.ok && lu.valeur) carteSel.definirPosition(lu.valeur.lat, lu.valeur.lng);
+      else carteSel.retirerPosition();
+    }
+    saisieLat.entree.addEventListener("input", suivreLaSaisie);
+    saisieLng.entree.addEventListener("input", suivreLaSaisie);
+
+    boutonCentre.addEventListener("click", () => {
+      if (!carteSel) return;
+      const c = carteSel.centre();
+      appliquer(c.lat, c.lng, `Point placé au centre de la carte : latitude ${c.lat}, longitude ${c.lng}.`, true);
+    });
+    boutonEffacer.addEventListener("click", () => {
+      saisieLat.entree.value = "";
+      saisieLng.entree.value = "";
+      carteSel?.retirerPosition();
+      statut.textContent = "Point effacé : les coordonnées sont vides.";
+      notifier();
+    });
+
+    const carteIndisponible = (texteMessage) => {
+      zone.classList.add("carte--vide");
+      afficherMessage(zone, texteMessage, "info");
+      actions.hidden = true;
+    };
+
+    activer = () => {
+      if (carteSel) return;
+      try {
+        const depart = convertirCoordonnees(valeur);
+        carteSel = creerCarteSelection(zone, {
+          position: depart.ok ? depart.valeur : null,
+          auChoix: (latitude, longitude) =>
+            appliquer(latitude, longitude, `Point placé : latitude ${latitude}, longitude ${longitude}.`, false),
+        });
+        if (!carteSel) {
+          carteIndisponible("La carte n'a pas pu être chargée (bibliothèque Leaflet indisponible). " +
+            "Vérifiez votre connexion Internet : vous pouvez saisir les coordonnées à la main.");
+        }
+      } catch (erreurCarte) {
+        console.error(erreurCarte);
+        carteIndisponible("La carte n'a pas pu être affichée : vous pouvez saisir les coordonnées à la main.");
+      }
+    };
+  }
+
+  groupe.append(erreur);
   return {
     element: groupe,
-    lire: () => ({ lat: lat.entree.value.trim(), lng: lng.entree.value.trim() }),
-    marquerErreur: (message) => afficherErreurSur(erreur, [lat.entree, lng.entree], message),
-    focus: () => lat.entree.focus(),
+    lire: () => ({ lat: saisieLat.entree.value.trim(), lng: saisieLng.entree.value.trim() }),
+    marquerErreur: (message) => afficherErreurSur(erreur, [saisieLat.entree, saisieLng.entree], message),
+    focus: () => saisieLat.entree.focus(),
+    activer: () => activer(),
   };
 }
 
@@ -297,7 +381,7 @@ const CONSTRUCTEURS = {
 
 /**
  * Crée le formulaire. `valeurs` = { idDuChamp: valeur } (voir lireValeursInitiales).
- * Renvoie { element, lireValeurs(), lireNouveauxLieux(), lireSaisieEnAttente(), afficherErreurs(erreurs) }.
+ * Renvoie { element, activer(), lireValeurs(), lireNouveauxLieux(), lireSaisieEnAttente(), afficherErreurs(erreurs) }.
  */
 export function creerFormulaire(base, schema, valeurs) {
   const form = creerElement("form", { classe: "formulaire", attrs: { novalidate: "" } });
@@ -309,6 +393,10 @@ export function creerFormulaire(base, schema, valeurs) {
   }
   return {
     element: form,
+    /** À appeler APRÈS l'insertion du formulaire dans la page : démarre la carte des coordonnées. */
+    activer() {
+      controles.forEach((controle) => { if (controle.activer) controle.activer(); });
+    },
     lireValeurs() {
       const valeursLues = {};
       controles.forEach((controle, id) => { valeursLues[id] = controle.lire(); });

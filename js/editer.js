@@ -183,6 +183,7 @@ function construirePage(type, objet, contexte) {
     creerElement("p", { classe: "note", texte: intro }),
     form
   );
+  formulaire.activer(); // le formulaire est dans la page : on peut démarrer la carte des coordonnées
 
   // ----- État : modifications non sauvegardées (champs ET photos) -----
   const etat = { modifie: false, quitter: false, enCours: false, termine: false };
