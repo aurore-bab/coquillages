@@ -214,7 +214,10 @@
       "creatures": [],
       "photos": [],
       "commentaires": "",
-      "coordonnees": null
+      "coordonnees": {
+        "lat": 7.602108,
+        "lng": 80.6717
+      }
     }
   },
   "creatures": {
