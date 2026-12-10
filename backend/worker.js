@@ -12,11 +12,11 @@ const FICHIER_DONNEES = "data/collections.json";
 const TAILLE_MAX_IMAGE = 300 * 1024;          // 307 200 octets
 const MAX_IMAGES = 10;                        // nouvelles photos par sauvegarde
 const TAILLE_MAX_REQUETE = 5.5 * 1024 * 1024; // corps de la requête
-const TYPES_SPECIMENS = ["coquillages", "fossiles", "roches"];
+const TYPES_SPECIMENS = ["coquillages", "fossiles", "roches", "creatures"];
 const TYPES = [...TYPES_SPECIMENS, "lieux"];
 const CLE_VALIDE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Nom imposé aux NOUVELLES photos : images/<type>/<cle>_<n>.jpg
-const CHEMIN_NOUVELLE_IMAGE = /^images\/(coquillages|fossiles|roches|lieux)\/([a-z0-9]+(?:-[a-z0-9]+)*)_(\d+)\.jpg$/;
+const CHEMIN_NOUVELLE_IMAGE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/([a-z0-9]+(?:-[a-z0-9]+)*)_(\d+)\.jpg$/;
 const REQUETE_COMMIT =
   "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url } } }";
 
@@ -258,9 +258,12 @@ const CHAMPS = {
   coquillages: CHAMPS_SPECIMEN,
   fossiles: { ...CHAMPS_SPECIMEN, age: texte() },
   roches: { ...CHAMPS_SPECIMEN, composition: texte() },
+  creatures: CHAMPS_SPECIMEN,
   lieux: {
     nom: nomFiche, coordonnees, commentaires: texte(),
-    coquillages: listeCles, fossiles: listeCles, roches: listeCles, photos: cheminsPhotos,
+    coquillages: listeCles, fossiles: listeCles, roches: listeCles,
+    creatures: listeCles,
+    photos: cheminsPhotos,
   },
 };
 
@@ -288,7 +291,7 @@ function definirChemin(objet, chemin, valeur) {
 /** Fiche neuve, même structure que celles de collections.json. */
 function structureVide(type) {
   if (type === "lieux") {
-    return { nom: "", coquillages: [], fossiles: [], roches: [], photos: [], commentaires: "", coordonnees: null };
+    return { nom: "", coquillages: [], fossiles: [], roches: [], creatures: [], photos: [], commentaires: "", coordonnees: null };
   }
   const fiche = {
     nom: "", images: [], lieux: [],

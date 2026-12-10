@@ -1,10 +1,10 @@
-// collection.js — Logique commune aux pages roches / coquillages / fossiles / carte-monde.
+// collection.js — Logique commune aux pages coquillages / roches / fossiles / creatures / carte-monde.
 // Le type est lu dans <body data-type="..."> ("lieux" pour la carte du monde).
 
 import { initialiserNavigation } from "./navigation.js";
 import { chargerBase } from "./data.js";
 import { creerListeSpecimens } from "./composants.js";
-import { afficherMessage, creerElement } from "./utils.js";
+import { afficherMessage } from "./utils.js";
 import { lieuxDeCollection } from "./relations.js";
 import { afficherCarte, creerNoteCarte } from "./carte.js";
 import { creerBarreActions, creerBoutonCreer } from "./fiche-commun.js";
@@ -13,6 +13,7 @@ const MESSAGES_VIDES = {
   coquillages: "Cette collection est vide pour le moment.",
   fossiles: "Cette collection est vide pour le moment.",
   roches: "Cette collection est vide pour le moment.",
+  creatures: "Cette collection est vide pour le moment.",
   lieux: "Aucun lieu n'est enregistré pour le moment.",
 };
 

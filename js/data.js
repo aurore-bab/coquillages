@@ -1,11 +1,11 @@
 // data.js — Chargement du JSON, recherche et création d'objets en mémoire.
 //
 // IMPORTANT : GitHub Pages est un hébergement statique. Le navigateur ne peut pas
-// écrire dans collections.json. Tout ce qui est créé ici (creerEnMemoire,
+// écrire directement dans collections.json. Tout ce qui est créé ici (creerEnMemoire,
 // obtenirOuCreerEnMemoire) disparaît quand on recharge la page.
-// Pour ajouter des données durablement : modifier le JSON, commit, push.
+// Les données durables sont enregistrées par le formulaire d'édition via le backend.
 
-import { Coquillage, Fossile, Roche, Lieu } from "./models.js";
+import { Coquillage, Fossile, Roche, Creature, Lieu } from "./models.js";
 import { normaliser, creerCle } from "./utils.js";
 
 /** Description de chaque type de données. */
@@ -13,6 +13,7 @@ export const TYPES = {
   coquillages: { label: "Coquillages", classe: Coquillage },
   fossiles: { label: "Fossiles", classe: Fossile },
   roches: { label: "Roches", classe: Roche },
+  creatures: { label: "Créatures", classe: Creature },
   lieux: { label: "Lieux", classe: Lieu },
 };
 
@@ -100,7 +101,11 @@ async function lireJSON() {
     throw new Error("Impossible de charger les données. En local, lancez le site avec Live Server (et non en ouvrant le fichier directement).");
   }
   if (!reponse.ok) {
-    throw new Error(`Fichier de données introuvable (erreur ${reponse.status}).`);
+    // On affiche l'adresse exacte cherchée pour faciliter le diagnostic.
+    throw new Error(
+      `Fichier de données introuvable (erreur ${reponse.status}). ` +
+      `Adresse cherchée : ${URL_DONNEES.href} — vérifiez que le fichier data/collections.json existe à cet endroit.`
+    );
   }
   try {
     return new BaseDeDonnees(await reponse.json());

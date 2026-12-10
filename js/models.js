@@ -1,5 +1,5 @@
 // models.js — Les classes qui représentent nos données.
-// Specimen = champs communs ; Coquillage, Fossile, Roche en héritent ; Lieu est à part.
+// Specimen = champs communs ; Coquillage, Fossile, Roche, Creature en héritent ; Lieu est à part.
 
 const LIBELLES = {
   couleur: "Couleur",
@@ -15,7 +15,7 @@ function lienValide(url) {
 
 export class Specimen {
   constructor(type, cle, donnees = {}) {
-    this.type = type;                 // "coquillages", "fossiles" ou "roches"
+    this.type = type;                 // "coquillages", "fossiles", "roches" ou "creatures"
     this.cle = cle;                   // clé stable, ex. "buccin"
     this.nom = donnees.nom || cle;    // nom affiché
     this.images = Array.isArray(donnees.images) ? donnees.images : [];
@@ -76,6 +76,11 @@ export class Roche extends Specimen {
   }
 }
 
+/** Créature : mêmes champs communs que les autres spécimens, sans champ propre. */
+export class Creature extends Specimen {
+  constructor(cle, donnees) { super("creatures", cle, donnees); }
+}
+
 export class Lieu {
   constructor(cle, donnees = {}) {
     this.type = "lieux";
@@ -84,6 +89,7 @@ export class Lieu {
     this.coquillages = Array.isArray(donnees.coquillages) ? donnees.coquillages : [];
     this.fossiles = Array.isArray(donnees.fossiles) ? donnees.fossiles : [];
     this.roches = Array.isArray(donnees.roches) ? donnees.roches : [];
+    this.creatures = Array.isArray(donnees.creatures) ? donnees.creatures : []; // absent du JSON = liste vide
     this.photos = Array.isArray(donnees.photos) ? donnees.photos : [];
     this.commentaires = donnees.commentaires || "";
     this.coordonnees = donnees.coordonnees || null; // { lat, lng } ou null
@@ -97,7 +103,7 @@ export class Lieu {
       && Math.abs(c.lat) <= 90 && Math.abs(c.lng) <= 180;
   }
 
-  /** Clés associées pour un type donné ("coquillages", "fossiles", "roches"). */
+  /** Clés associées pour un type donné ("coquillages", "fossiles", "roches", "creatures"). */
   getClesPourType(type) { return this[type] || []; }
 
   sousTitre() { return ""; }

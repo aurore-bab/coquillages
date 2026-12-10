@@ -5,9 +5,10 @@ import { remplirIcones } from "./icones.js";
 
 const LIENS = [
   { href: "index.html", icone: "home", texte: "Accueil", type: null },
-  { href: "roches.html", texte: "Roches", type: "roches" },
   { href: "coquillages.html", texte: "Coquillages", type: "coquillages" },
+  { href: "roches.html", texte: "Roches", type: "roches" },
   { href: "fossiles.html", texte: "Fossiles", type: "fossiles" },
+  { href: "creatures.html", texte: "Créatures", type: "creatures" },
   { href: "carte-monde.html", texte: "Carte du monde", type: null },
 ];
 

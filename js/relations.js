@@ -4,7 +4,7 @@
 // Chaque résultat est { ref, objet } : objet vaut null si la référence
 // n'existe pas dans le JSON (faute de frappe, par exemple).
 
-export const TYPES_SPECIMENS = ["coquillages", "fossiles", "roches"];
+export const TYPES_SPECIMENS = ["coquillages", "fossiles", "roches", "creatures"];
 
 function ajouter(resultat, ref, objet) {
   const id = objet ? objet.cle : `?${ref}`;

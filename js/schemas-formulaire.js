@@ -11,7 +11,7 @@ const NOM = {
   obligatoire: true, aide: "Seul champ obligatoire.",
 };
 
-/** Champs communs aux coquillages, fossiles et roches (+ champs propres au type). */
+/** Champs communs aux coquillages, fossiles, roches et créatures (+ champs propres au type). */
 function champsSpecimen(champsSpecifiques) {
   return [
     NOM,
@@ -56,6 +56,11 @@ export const SCHEMAS = {
       { id: "composition", label: "Composition", genre: "texte", chemin: ["composition"], aide: "Laissez vide si inconnue." },
     ]),
   },
+  creatures: {
+    titreCreation: "Nouvelle créature",
+    pageCollection: "creatures.html",
+    champs: champsSpecimen([]),
+  },
   lieux: {
     titreCreation: "Nouveau lieu",
     pageCollection: "carte-monde.html",
@@ -70,6 +75,7 @@ export const SCHEMAS = {
       RELATION_LIEU("coquillages", "Coquillages associés"),
       RELATION_LIEU("fossiles", "Fossiles associés"),
       RELATION_LIEU("roches", "Roches associées"),
+      RELATION_LIEU("creatures", "Créatures associées"),
     ],
   },
 };
