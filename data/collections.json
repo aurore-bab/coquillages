@@ -123,6 +123,21 @@
       },
       "wiki": [],
       "composition": "carbone"
+    },
+    "kayouuuuu": {
+      "nom": "kayouuuuu",
+      "images": [],
+      "lieux": [
+        "plage-test"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
     }
   },
   "lieux": {
@@ -175,6 +190,16 @@
         "lat": 21.06,
         "lng": 55.31
       }
+    },
+    "plage-test": {
+      "nom": "plage test",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
