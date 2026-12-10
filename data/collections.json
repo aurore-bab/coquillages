@@ -157,7 +157,7 @@
   },
   "lieux": {
     "lieu-exemple": {
-      "nom": "Lieu d'exemple",
+      "nom": "Lieu d'exemple numéro 2",
       "coquillages": [
         "buccin"
       ],
@@ -170,8 +170,8 @@
       "photos": [],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
       "coordonnees": {
-        "lat": 45.76,
-        "lng": 4.8
+        "lat": 43.5,
+        "lng": 5.4
       }
     },
     "lieu-exemple1": {
@@ -214,7 +214,10 @@
       "creatures": [],
       "photos": [],
       "commentaires": "",
-      "coordonnees": null
+      "coordonnees": {
+        "lat": 7.602108,
+        "lng": 80.6717
+      }
     }
   },
   "creatures": {
