@@ -1,4 +1,4 @@
-/* edition.css — Écran de mot de passe et bandeau « connecté ». */
+/* edition.css — Écran de mot de passe, bandeau « connecté » et ajout d'un nouveau lieu. */
 
 /* Champ mot de passe : même aspect que les autres champs du formulaire */
 .formulaire input[type="password"] {
@@ -14,3 +14,20 @@
   border: 1px solid var(--vert); border-radius: var(--rayon);
 }
 .bandeau-edition .bouton { min-height: 36px; padding: 0 .8rem; font-size: .9rem; }
+
+/* Ajout d'un nouveau lieu depuis une fiche */
+.nouveau-lieu { margin-top: 1rem; padding-top: .8rem; border-top: 1px dashed var(--pierre-clair); }
+.nouveau-lieu > label { display: block; margin-bottom: .25rem; font-weight: 600; color: var(--brun); }
+.nouveau-lieu .champ-aide { margin-bottom: .5rem; }
+.nouveau-lieu-ligne { display: flex; gap: .5rem; }
+.nouveau-lieu-ligne input { flex: 1; min-width: 0; }
+.nouveau-lieu-ligne .bouton { flex: none; }
+@media (max-width: 520px) {
+  .nouveau-lieu-ligne { flex-direction: column; }
+}
+
+/* Étiquette d'un lieu qui n'existe pas encore */
+.etiquette-nouveau {
+  margin-left: .3rem; padding: .05rem .6rem; font-size: .8rem;
+  color: #33402b; background: #dfe8d6; border-radius: 999px;
+}

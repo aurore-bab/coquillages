@@ -15,7 +15,7 @@ import { lireValeursInitiales, aDesChangements, preparerModification } from "./m
 import { creerGestionPhotos } from "./gestion-photos.js";
 import { preparerPhotos, fusionnerPhotos } from "./modifications-photos.js";
 import { ErreurImage } from "./images.js";
-import { creerBarreActions } from "./fiche-commun.js";
+import { creerBarreActions, creerListeLiens } from "./fiche-commun.js";
 import {
   ErreurSauvegarde, sauvegarder, sauvegardeConfiguree, lireEtatBackend,
   lireMotDePasseMemorise, memoriserMotDePasse, oublierMotDePasse,
@@ -231,7 +231,7 @@ function construirePage(type, objet, contexte) {
   }
 
   /** Écran affiché UNIQUEMENT quand le backend a confirmé le commit. */
-  function afficherSucces(resultat, cle) {
+  function afficherSucces(resultat, cle, nouveauxLieux) {
     photos.abandonner(); // libère les images temporaires
     etat.modifie = false;
     etat.termine = true;
@@ -251,6 +251,20 @@ function construirePage(type, objet, contexte) {
         classe: "note",
         texte: "Le dépôt avait changé depuis l'ouverture du formulaire, sans toucher aux fiches que vous avez modifiées : tout a été conservé.",
       }));
+    }
+    if (nouveauxLieux.length) {
+      blocs.push(
+        creerElement("p", {
+          classe: "note",
+          texte: nouveauxLieux.length === 1
+            ? "Un nouveau lieu a été créé (fiche vide). Vous pouvez la compléter :"
+            : "De nouveaux lieux ont été créés (fiches vides). Vous pouvez les compléter :",
+        }),
+        creerListeLiens(nouveauxLieux.map((lieu) => ({
+          texte: `Compléter le lieu « ${lieu.nom} »`,
+          href: `editer.html?type=lieux&nom=${encodeURIComponent(lieu.cle)}`,
+        })))
+      );
     }
     blocs.push(
       creerBarreActions(
@@ -285,6 +299,11 @@ function construirePage(type, objet, contexte) {
     if (creation && !erreurs.nom && creerCle(valeurs.nom).length > LONGUEUR_CLE_MAX) {
       erreurs.nom = `Ce nom est trop long : la clé de la fiche dépasserait ${LONGUEUR_CLE_MAX} caractères. Raccourcissez-le.`;
     }
+    // Texte tapé dans « nouveau lieu » mais jamais ajouté : on ne le perd pas en silence.
+    const attente = formulaire.lireSaisieEnAttente();
+    if (attente) {
+      erreurs[attente.id] = `Vous avez saisi « ${attente.texte} » sans cliquer sur « Ajouter ce lieu ». Cliquez dessus, ou videz le champ.`;
+    }
     formulaire.afficherErreurs(erreurs);
     if (Object.keys(erreurs).length) {
       afficherStatut("Le formulaire contient des erreurs : corrigez les champs signalés.", "erreur");
@@ -299,10 +318,11 @@ function construirePage(type, objet, contexte) {
     etat.enCours = true;
     basculerChargement(true);
     let modification = null;
+    const nouveauxLieux = formulaire.lireNouveauxLieux(); // lieux ajoutés dans ce formulaire, encore cochés
 
     /** Prépare la modification ; `fichiersConnus` = fichiers réellement présents dans le dépôt. */
     async function preparer(fichiersConnus) {
-      const prete = preparerModification({ base, schema, type, objet, valeurs, initial });
+      const prete = preparerModification({ base, schema, type, objet, valeurs, initial, nouveauxLieux });
       if (photosModifiees) {
         // La clé d'une fiche existante ne change jamais : ses fichiers et ses liens restent valides.
         const cle = objet ? objet.cle : creerCle(valeurs.nom);
@@ -333,7 +353,7 @@ function construirePage(type, objet, contexte) {
         resultat = await sauvegarder({ motDePasse: contexte.motDePasse, baseOid: contexte.oid, modification });
       }
       // On n'arrive ici que si le backend a confirmé la création d'un commit.
-      afficherSucces(resultat, objet ? objet.cle : creerCle(valeurs.nom));
+      afficherSucces(resultat, objet ? objet.cle : creerCle(valeurs.nom), nouveauxLieux);
     } catch (erreur) {
       console.error(erreur);
       // Les modifications (champs et photos) restent dans le formulaire.
@@ -364,7 +384,7 @@ async function demarrer() {
   const nom = obtenirParametre("nom");
 
   if (!typeConnu(type)) {
-    afficherErreurPage("Le type de fiche est absent ou inconnu dans l'adresse (attendu : coquillages, fossiles, roches ou lieux).", null);
+    afficherErreurPage("Le type de fiche est absent ou inconnu dans l'adresse (attendu : coquillages, fossiles, roches, creatures ou lieux).", null);
     return;
   }
   if (!sauvegardeConfiguree()) {

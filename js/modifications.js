@@ -9,6 +9,9 @@
 //   { creation, resume: ["…"], operations: [
 //       { action: "creer",    type, cle, fiche: {…fiche complète…} },
 //       { action: "modifier", type, cle, valeurs: { "caracteristiques.couleur": "…", "lieux": […] } } ] }
+//
+// Nouveauté : `nouveauxLieux` ([{ cle, nom }]) ajoute une opération « creer » par lieu,
+// avec une fiche lieu vide. La fiche éditée référence ces lieux par leur clé.
 
 import { creerCle } from "./utils.js";
 import { lieuxDuSpecimen, specimensDuLieu } from "./relations.js";
@@ -86,7 +89,10 @@ export function aDesChangements(schema, initial, courant) {
 /** Fiche neuve avec toute la structure du JSON (même convention que les fiches existantes). */
 function ficheVide(type) {
   if (type === "lieux") {
-    return { nom: "", coquillages: [], fossiles: [], roches: [], photos: [], commentaires: "", coordonnees: null };
+    return {
+      nom: "", coquillages: [], fossiles: [], roches: [], creatures: [],
+      photos: [], commentaires: "", coordonnees: null,
+    };
   }
   const fiche = {
     nom: "", images: [], lieux: [],
@@ -146,8 +152,11 @@ function preparerRelation({ base, champ, objet, initial, final, changements, ope
   }
 }
 
-/** objet = fiche existante (modification) ou null (création). Voir l'en-tête du fichier. */
-export function preparerModification({ base, schema, type, objet, valeurs, initial }) {
+/**
+ * objet = fiche existante (modification) ou null (création). Voir l'en-tête du fichier.
+ * nouveauxLieux = lieux à créer en même temps (fiches vides) : [{ cle, nom }].
+ */
+export function preparerModification({ base, schema, type, objet, valeurs, initial, nouveauxLieux = [] }) {
   const operations = new Map();
   const resume = [];
 
@@ -172,5 +181,15 @@ export function preparerModification({ base, schema, type, objet, valeurs, initi
       operations.set(`${type}/${objet.cle}`, { action: "modifier", type, cle: objet.cle, valeurs: changements });
     }
   }
+
+  // Nouveaux lieux : une fiche lieu vide par lieu (seul le nom est renseigné).
+  for (const lieu of nouveauxLieux) {
+    if (base.trouver("lieux", lieu.nom)) continue; // existe déjà : jamais de doublon
+    const fiche = ficheVide("lieux");
+    fiche.nom = lieu.nom;
+    operations.set(`lieux/${lieu.cle}`, { action: "creer", type: "lieux", cle: lieu.cle, fiche });
+    resume.push(`Création du lieu « ${lieu.nom} » (clé : ${lieu.cle}) : fiche vide, à compléter plus tard.`);
+  }
+
   return { creation: !objet, resume, operations: [...operations.values()] };
 }

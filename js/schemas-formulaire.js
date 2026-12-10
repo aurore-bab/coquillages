@@ -5,6 +5,7 @@
 // chemin : emplacement de la valeur dans la fiche du JSON,
 //          ex. ["caracteristiques", "couleur"] → fiche.caracteristiques.couleur
 // cible  : (relations) type des fiches que l'on peut associer
+// permetCreation : (relations) autorise à créer une nouvelle fiche cible par son seul nom
 
 const NOM = {
   id: "nom", label: "Nom", genre: "texte", chemin: ["nom"],
@@ -22,7 +23,9 @@ function champsSpecimen(champsSpecifiques) {
     { id: "autre", label: "Autres caractéristiques", genre: "texte-long", chemin: ["caracteristiques", "autre"] },
     {
       id: "lieux", label: "Lieux associés", genre: "relation", chemin: ["lieux"], cible: "lieux",
-      vide: "Aucun lieu n'existe encore. Créez d'abord un lieu pour pouvoir l'associer.",
+      permetCreation: true,
+      aide: "Cochez un ou plusieurs lieux, ou ajoutez-en un nouveau avec son seul nom.",
+      vide: "Aucun lieu n'est enregistré pour le moment. Ajoutez-en un ci-dessous.",
     },
     {
       id: "wiki", label: "Liens Wikipédia ou autres sources", genre: "liens", chemin: ["wiki"],
