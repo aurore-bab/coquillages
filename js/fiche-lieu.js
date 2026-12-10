@@ -11,6 +11,7 @@ import {
   creerSection, messageVide,
 } from "./fiche-commun.js";
 import { specimensDuLieu, TYPES_SPECIMENS } from "./relations.js";
+import { construireIndexPhotos, creerLegendePhoto } from "./photos-partagees.js";
 
 const racine = document.getElementById("fiche");
 
@@ -18,6 +19,7 @@ const MESSAGES_VIDES = {
   coquillages: "Aucun coquillage associé à ce lieu pour le moment.",
   fossiles: "Aucun fossile associé à ce lieu pour le moment.",
   roches: "Aucune roche associée à ce lieu pour le moment.",
+  creatures: "Aucune créature associée à ce lieu pour le moment.",
 };
 
 function afficherErreur(texte) {
@@ -47,6 +49,9 @@ function sectionSpecimens(base, lieu, type) {
 
 function afficherFiche(base, lieu) {
   document.title = `${lieu.nom} — Coquillages`;
+
+  // Index « photo → fiches qui l'utilisent » : sert aux légendes sous les photos.
+  const index = construireIndexPhotos(base);
 
   // Localisation : mini-carte seulement si de vraies coordonnées existent.
   let zoneCarte = null;
@@ -78,7 +83,9 @@ function afficherFiche(base, lieu) {
       ),
       creerElement("h1", { texte: lieu.nom }),
     ]),
-    creerSection("Photographies", creerCarrousel(lieu.photos, lieu.nom)),
+    creerSection("Photographies", creerCarrousel(lieu.photos, lieu.nom, {
+      legende: (chemin) => creerLegendePhoto({ index, chemin, courante: lieu }),
+    })),
     creerSection("Localisation", ...contenuLocalisation),
     ...TYPES_SPECIMENS.map((type) => sectionSpecimens(base, lieu, type)),
     creerSection("Commentaires et anecdotes", commentaire)

@@ -9,6 +9,7 @@ import {
   creerSection, creerListeLiens, messageVide,
 } from "./fiche-commun.js";
 import { lieuxDuSpecimen, TYPES_SPECIMENS } from "./relations.js";
+import { construireIndexPhotos, creerLegendePhoto } from "./photos-partagees.js";
 
 const racine = document.getElementById("fiche");
 
@@ -57,6 +58,10 @@ function sectionLiens(specimen) {
 
 function afficherFiche(base, specimen) {
   document.title = `${specimen.nom} — Coquillages`;
+
+  // Index « photo → fiches qui l'utilisent » : sert aux légendes sous les photos partagées.
+  const index = construireIndexPhotos(base);
+
   const entete = creerElement("header", { classe: "fiche-entete" }, [
     creerBarreActions(
       creerBoutonRetour(`${specimen.type}.html`, `Retour à la collection ${TYPES[specimen.type].label}`),
@@ -69,7 +74,9 @@ function afficherFiche(base, specimen) {
   }
   racine.replaceChildren(
     entete,
-    creerSection("Images", creerCarrousel(specimen.images, specimen.nom)),
+    creerSection("Images", creerCarrousel(specimen.images, specimen.nom, {
+      legende: (chemin) => creerLegendePhoto({ index, chemin, courante: specimen }),
+    })),
     sectionLieux(base, specimen),
     sectionCaracteristiques(specimen),
     sectionLiens(specimen)
@@ -91,7 +98,7 @@ async function demarrer() {
   }
 
   if (!TYPES_SPECIMENS.includes(type)) {
-    afficherErreur("Le type d'élément est absent ou inconnu dans l'adresse (attendu : coquillages, fossiles ou roches).", null);
+    afficherErreur("Le type d'élément est absent ou inconnu dans l'adresse (attendu : coquillages, fossiles, roches ou creatures).", null);
     return;
   }
   // trouver() ignore majuscules, accents et espaces superflus.

@@ -58,3 +58,9 @@
 .carrousel-erreur { margin: 0; padding: 1rem; color: var(--pierre); font-style: italic; text-align: center; overflow-wrap: anywhere; }
 .carrousel-commandes { display: flex; align-items: center; justify-content: space-between; margin-top: .6rem; }
 .carrousel-compteur { color: var(--pierre); }
+
+/* ---------- Légendes des photos partagées ---------- */
+.carrousel-legende { margin-top: .5rem; }
+.legende-photo { padding: .4rem .7rem; background: var(--blanc-casse); border-left: 3px solid var(--sable); border-radius: 4px; }
+.legende-ligne { margin: .15rem 0; font-size: .9rem; color: var(--pierre); overflow-wrap: anywhere; }
+.legende-ligne a { color: var(--vert); }

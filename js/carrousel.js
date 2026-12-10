@@ -5,8 +5,11 @@ import { creerElement } from "./utils.js";
 /**
  * Renvoie l'élément HTML du carrousel (ou un message s'il n'y a aucune image).
  * Une image introuvable affiche un texte à la place, sans bloquer la page.
+ *
+ * Option facultative : { legende } = fonction (chemin, index) → élément HTML à afficher
+ * sous l'image, ou null pour ne rien afficher. Une erreur dans cette fonction ne bloque pas le carrousel.
  */
-export function creerCarrousel(images, nom) {
+export function creerCarrousel(images, nom, { legende } = {}) {
   const sources = (Array.isArray(images) ? images : [])
     .filter((s) => typeof s === "string" && s.trim() !== "");
 
@@ -16,6 +19,7 @@ export function creerCarrousel(images, nom) {
 
   let index = 0;
   const cadre = creerElement("div", { classe: "carrousel-cadre" });
+  const zoneLegende = creerElement("div", { classe: "carrousel-legende", attrs: { hidden: "" } });
   const compteur = creerElement("span", { classe: "carrousel-compteur", attrs: { "aria-live": "polite" } });
   const precedent = creerElement("button", {
     classe: "bouton", texte: "←", attrs: { type: "button", "aria-label": "Image précédente" },
@@ -23,6 +27,19 @@ export function creerCarrousel(images, nom) {
   const suivant = creerElement("button", {
     classe: "bouton", texte: "→", attrs: { type: "button", "aria-label": "Image suivante" },
   });
+
+  function afficherLegende(src) {
+    let contenu = null;
+    if (typeof legende === "function") {
+      try {
+        contenu = legende(src, index);
+      } catch (erreur) {
+        console.error(erreur); // une légende défaillante ne doit jamais casser le carrousel
+      }
+    }
+    zoneLegende.replaceChildren(...(contenu ? [contenu] : []));
+    zoneLegende.hidden = !contenu;
+  }
 
   function afficher() {
     const src = sources[index];
@@ -34,6 +51,7 @@ export function creerCarrousel(images, nom) {
     });
     cadre.replaceChildren(img);
     compteur.textContent = `${index + 1} / ${sources.length}`;
+    afficherLegende(src);
   }
 
   function aller(sens) {
@@ -50,7 +68,7 @@ export function creerCarrousel(images, nom) {
   const racine = creerElement("div", {
     classe: "carrousel",
     attrs: { role: "group", "aria-roledescription": "carrousel", "aria-label": `Images : ${nom}` },
-  }, [cadre, commandes]);
+  }, [cadre, zoneLegende, commandes]);
 
   racine.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") aller(-1);
