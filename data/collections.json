@@ -176,5 +176,19 @@
         "lng": 55.31
       }
     }
+  },
+  "creatures": {
+    "essai-creature": {
+      "nom": "essai creature",
+      "images": [],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
+    }
   }
 }
