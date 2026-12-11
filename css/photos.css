@@ -1,4 +1,4 @@
-/* photos.css — Section « Photographies » du formulaire. */
+/* photos.css — Section « Photographies » du formulaire, et sélection de photos de lieux. */
 
 /* Texte lu par les lecteurs d'écran, invisible à l'écran */
 .sr-seulement {
@@ -15,6 +15,7 @@
 }
 .photo--existant { border-left-color: var(--pierre); }
 .photo--nouveau { border-left-color: var(--vert); }
+.photo--association { border-left-color: var(--brun); }
 .photo--supprimee { border-style: dashed; border-left-color: #9b3d2e; }
 
 .photo-vignette {
@@ -34,6 +35,7 @@
   color: var(--brun-fonce); background: var(--pierre-clair); border-radius: 999px;
 }
 .photo--nouveau .photo-badge { color: #33402b; background: #dfe8d6; }
+.photo--association .photo-badge { color: var(--brun-fonce); background: var(--sable); }
 .photo--supprimee .photo-badge { color: #7a2b1f; background: #f7e6e1; }
 
 .photo-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -44,4 +46,22 @@
   .photo { grid-template-columns: 84px 1fr; gap: .5rem .8rem; }
   .photo-vignette { width: 84px; }
   .photo-actions .bouton { flex: 1 1 calc(50% - .5rem); padding: 0 .6rem; }
+}
+
+/* ---------- Sélection de photos parmi celles des lieux cochés ---------- */
+.selection-lieu { margin: .8rem 0 1.2rem; }
+.selection-lieu h3 { margin: .4rem 0; font-size: 1.05rem; }
+.liste-selection {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem;
+}
+.selection-photo {
+  display: flex; flex-direction: column; gap: .4rem; padding: .5rem;
+  background: var(--blanc-casse); border: 2px solid var(--pierre-clair); border-radius: var(--rayon);
+}
+.selection-photo .photo-vignette { width: 100%; }
+.selection-photo--choisie { border-color: var(--vert); background: #f1f5ec; }
+.selection-statut { margin: 0; font-size: .85rem; }
+@media (max-width: 520px) {
+  .liste-selection { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 }

@@ -5,7 +5,7 @@ import { verifierImageFinale, ErreurImage, EXTENSION_FINALE } from "./images.js"
 
 export const MAX_NOUVELLES = 10; // nouvelles photos par sauvegarde
 
-const TYPES_AVEC_PHOTOS = ["coquillages", "fossiles", "roches", "lieux"];
+const TYPES_AVEC_PHOTOS = ["coquillages", "fossiles", "roches", "creatures", "lieux"];
 
 /** Nom du champ du JSON : « photos » pour un lieu, « images » pour un spécimen. */
 export const nomChampPhotos = (type) => (type === "lieux" ? "photos" : "images");
@@ -19,7 +19,7 @@ export function listerPhotosExistantes(objet, type) {
 /**
  * Chemins de photos déjà utilisés (en minuscules). Vient du JSON.
  * `fichiersConnus` : liste des fichiers réellement présents dans le dépôt,
- * qui sera fournie par le backend au lot C (photos retirées d'une fiche comprises).
+ * fournie par le backend (photos retirées d'une fiche comprises).
  */
 export function collecterCheminsConnus(base, fichiersConnus = []) {
   const occupes = new Set();
@@ -55,6 +55,8 @@ export function attribuerChemins({ type, cle, entrees, occupes }) {
 /**
  * Prépare les photos pour la sauvegarde.
  * entrees = état du gestionnaire de photos ; initiales = liste de chemins de départ.
+ * Les photos « association » (déjà présentes dans un lieu) ne produisent AUCUN fichier à envoyer :
+ * leur chemin est simplement ajouté à la liste de la fiche.
  * Re-vérifie chaque nouvelle image (≤ 300 Ko, JPEG) : lève une ErreurImage sinon.
  */
 export async function preparerPhotos({ base, type, cle, entrees, initiales, fichiersConnus = [] }) {
@@ -72,12 +74,16 @@ export async function preparerPhotos({ base, type, cle, entrees, initiales, fich
     .map((e) => ({ chemin: e.chemin, blob: e.blob, tailleOctets: e.blob.size, type: e.blob.type }));
 
   const retirees = avecChemins.filter((e) => e.supprime);
+  const associees = avecChemins.filter((e) => e.genre === "association" && !e.supprime);
   const resume = [];
   if (fichiers.length) resume.push(`Photos ajoutées : ${fichiers.map((f) => f.chemin).join(", ")}.`);
+  if (associees.length) {
+    resume.push(`Photos associées depuis des lieux (sans copie de fichier) : ${associees.map((e) => e.chemin).join(", ")}.`);
+  }
   if (retirees.length) {
     resume.push(`Photos retirées de la fiche : ${retirees.map((e) => e.chemin).join(", ")} (les fichiers restent dans le dépôt).`);
   }
-  if (!fichiers.length && !retirees.length && JSON.stringify(liste) !== JSON.stringify(initiales)) {
+  if (!fichiers.length && !associees.length && !retirees.length && JSON.stringify(liste) !== JSON.stringify(initiales)) {
     resume.push("Ordre des photos modifié.");
   }
   return { champ: nomChampPhotos(type), liste, fichiers, resume };

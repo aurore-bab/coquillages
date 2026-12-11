@@ -3,6 +3,8 @@
 // Chaque photo est une « entrée » :
 //   { id, genre: "existant", chemin, supprime }          photo déjà dans le JSON
 //   { id, genre: "nouveau", blob, url, original, … }     photo temporaire (navigateur uniquement)
+//   { id, genre: "association", chemin, depuis }         photo déjà présente dans un LIEU, reliée à cette fiche
+//                                                        (le fichier n'est pas copié)
 // Rien n'est envoyé nulle part ici. Le fichier original est gardé en mémoire
 // pour pouvoir « refaire le recadrage ».
 
@@ -76,6 +78,29 @@ export function creerGestionPhotos({ type, objet }) {
     }
   }
 
+  // ---------- Associations avec des photos de lieux (section « Photos des lieux sélectionnés ») ----------
+  /** Relie à cette fiche une photo déjà présente dans un lieu. Renvoie false si elle figure déjà dans la liste. */
+  function ajouterAssociation(chemin, nomLieu) {
+    if (entrees.some((e) => e.chemin === chemin)) return false;
+    entrees.push({ id: nouvelId(), genre: "association", chemin, depuis: nomLieu });
+    rendre();
+    annoncer(`Photo du lieu ${nomLieu} associée à cette fiche, position ${entrees.length} sur ${entrees.length}. Association non enregistrée.`);
+    signalerChangement();
+    return true;
+  }
+
+  function retirerAssociation(chemin) {
+    const entree = entrees.find((e) => e.genre === "association" && e.chemin === chemin);
+    if (!entree) return false;
+    entrees.splice(entrees.indexOf(entree), 1);
+    rendre();
+    annoncer("Association annulée.");
+    signalerChangement();
+    return true;
+  }
+
+  const aAssociation = (chemin) => entrees.some((e) => e.genre === "association" && e.chemin === chemin);
+
   // ---------- Actions sur une photo ----------
   function deplacer(id, sens) {
     const i = entrees.findIndex((e) => e.id === id);
@@ -97,6 +122,12 @@ export function creerGestionPhotos({ type, objet }) {
       rendre();
       boutonsAjout[0]?.focus();
       annoncer("Nouvelle photo supprimée.");
+    } else if (entree.genre === "association") {
+      // Association non enregistrée : annulée tout de suite (le fichier du lieu n'est pas concerné).
+      entrees.splice(entrees.indexOf(entree), 1);
+      rendre();
+      boutonsAjout[0]?.focus();
+      annoncer("Association annulée : la photo n'est plus sélectionnée pour cette fiche.");
     } else {
       // Photo enregistrée : retrait en attente, réversible jusqu'à la sauvegarde.
       entree.supprime = !entree.supprime;
@@ -152,11 +183,15 @@ export function creerGestionPhotos({ type, objet }) {
   function creerLigne(entree, index) {
     const numero = index + 1;
     const nouvelle = entree.genre === "nouveau";
+    const association = entree.genre === "association";
     let badge;
     let detail;
     if (nouvelle) {
       badge = "Nouvelle — non enregistrée";
       detail = `${entree.largeur} × ${entree.hauteur} px · ${formaterTaille(entree.blob.size)} · JPEG`;
+    } else if (association) {
+      badge = "Association non enregistrée";
+      detail = `Photo du lieu « ${entree.depuis} » · ${entree.chemin} (le fichier n'est pas copié)`;
     } else {
       badge = entree.supprime ? "Retrait en attente — le fichier reste dans le dépôt" : "Enregistrée";
       detail = entree.chemin;
@@ -175,8 +210,8 @@ export function creerGestionPhotos({ type, objet }) {
     if (nouvelle) {
       actions.append(creerBouton("Refaire le recadrage", "recadrer", `Refaire le recadrage de la photo ${numero}`, () => refaireRecadrage(entree.id)));
     }
-    const libelleSupp = entree.supprime ? "Annuler la suppression" : "Supprimer cette photo";
-    actions.append(creerBouton(libelleSupp, "supprimer", `${libelleSupp} (photo ${numero})`, () => supprimerOuRestaurer(entree.id), { danger: !entree.supprime }));
+    const libelleSupp = association ? "Annuler l'association" : entree.supprime ? "Annuler la suppression" : "Supprimer cette photo";
+    actions.append(creerBouton(libelleSupp, "supprimer", `${libelleSupp} (photo ${numero})`, () => supprimerOuRestaurer(entree.id), { danger: !association && !entree.supprime }));
 
     const classes = ["photo", `photo--${entree.genre}`];
     if (entree.supprime) classes.push("photo--supprimee");
@@ -215,7 +250,8 @@ export function creerGestionPhotos({ type, objet }) {
     creerElement("p", {
       classe: "champ-aide",
       texte: "Les nouvelles photos restent dans votre navigateur tant que vous n'avez pas cliqué sur « Sauvegarder ». " +
-             `Elles sont recadrées en carré et limitées à 300 Ko (${MAX_NOUVELLES} nouvelles photos maximum par sauvegarde).`,
+             `Elles sont recadrées en carré et limitées à 300 Ko (${MAX_NOUVELLES} nouvelles photos maximum par sauvegarde).` +
+             (type === "lieux" ? "" : " Vous pouvez aussi associer des photos déjà présentes dans les lieux cochés (section « Photos des lieux sélectionnés », plus bas)."),
     }),
     vide, liste, ajout, messageAjout, annonce,
   ]);
@@ -226,11 +262,14 @@ export function creerGestionPhotos({ type, objet }) {
     initiales,
     /** Copie de l'état actuel (liste d'entrées). */
     lireEtat: () => entrees.map((e) => ({ ...e })),
-    /** Vrai si photos ajoutées, retraits en attente ou ordre modifié. */
+    /** Vrai si photos ajoutées ou associées, retraits en attente ou ordre modifié. */
     aDesChangements() {
-      if (entrees.some((e) => e.genre === "nouveau" || e.supprime)) return true;
+      if (entrees.some((e) => e.genre === "nouveau" || e.genre === "association" || e.supprime)) return true;
       return JSON.stringify(entrees.map((e) => e.chemin)) !== JSON.stringify(initiales);
     },
+    ajouterAssociation,
+    retirerAssociation,
+    aAssociation,
     /** Abandonne les photos temporaires (annulation). Les photos existantes restent inchangées. */
     abandonner() {
       nouvelles().forEach((e) => URL.revokeObjectURL(e.url));

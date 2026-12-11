@@ -13,6 +13,7 @@ import { creerFormulaire } from "./formulaire.js";
 import { validerFormulaire } from "./validation.js";
 import { lireValeursInitiales, aDesChangements, preparerModification } from "./modifications.js";
 import { creerGestionPhotos } from "./gestion-photos.js";
+import { creerSelectionPhotosLieux } from "./selection-photos-lieux.js";
 import { preparerPhotos, fusionnerPhotos } from "./modifications-photos.js";
 import { ErreurImage } from "./images.js";
 import { creerBarreActions, creerListeLiens } from "./fiche-commun.js";
@@ -160,6 +161,20 @@ function construirePage(type, objet, contexte) {
   if (champNom) champNom.after(photos.element);
   else form.prepend(photos.element);
 
+  // ----- Photos des lieux sélectionnés : fiches d'éléments seulement, sous « Lieux associés » -----
+  let selection = null;
+  if (type !== "lieux") {
+    selection = creerSelectionPhotosLieux({ base, photos, fichiersDuDepot: () => contexte.fichiers });
+    const champLieux = form.querySelector("#champ-lieux");
+    if (champLieux) champLieux.after(selection.element);
+    else photos.element.after(selection.element);
+  }
+  /** Clés des lieux actuellement cochés dans le formulaire. */
+  const lieuxCoches = () => {
+    const valeur = formulaire.lireValeurs().lieux;
+    return Array.isArray(valeur) ? valeur : [];
+  };
+
   // ----- Boutons et zone de statut -----
   const boutonSauver = creerElement("button", { classe: "bouton bouton-principal", texte: "Sauvegarder", attrs: { type: "submit" } });
   const boutonAnnuler = creerElement("button", { classe: "bouton", texte: "Annuler", attrs: { type: "button" } });
@@ -184,6 +199,7 @@ function construirePage(type, objet, contexte) {
     form
   );
   formulaire.activer(); // le formulaire est dans la page : on peut démarrer la carte des coordonnées
+  selection?.rafraichir(lieuxCoches()); // affiche d'emblée les photos des lieux déjà cochés
 
   // ----- État : modifications non sauvegardées (champs ET photos) -----
   const etat = { modifie: false, quitter: false, enCours: false, termine: false };
@@ -192,6 +208,12 @@ function construirePage(type, objet, contexte) {
   };
   form.addEventListener("input", majEtat);
   form.addEventListener("change", majEtat);
+  if (selection) {
+    // Lieux cochés ou décochés : la section se met à jour (sans se redessiner si la liste est identique).
+    form.addEventListener("change", () => selection.rafraichir(lieuxCoches()));
+    // Une association annulée depuis la liste des photos décoche la case correspondante.
+    form.addEventListener("input", () => selection.synchroniser());
+  }
 
   // Avertissement avant de quitter (fermeture, rechargement, clic sur le menu…).
   window.addEventListener("beforeunload", (e) => {
