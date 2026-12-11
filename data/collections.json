@@ -119,10 +119,12 @@
   "roches": {
     "granite": {
       "nom": "Granite (exemple)",
-      "images": [],
+      "images": [
+        "images/lieux/ile-de-la-reunion_1.jpg",
+        "images/lieux/ile-de-la-reunion_2.jpg"
+      ],
       "lieux": [
-        "lieu-exemple",
-        "lieu-inexistant"
+        "ile-de-la-reunion"
       ],
       "composition": "À compléter (exemple)",
       "caracteristiques": {
@@ -208,9 +210,7 @@
       "fossiles": [
         "ammonite"
       ],
-      "roches": [
-        "granite"
-      ],
+      "roches": [],
       "photos": [
         "images/lieux/lieu-exemple_1.jpg"
       ],
@@ -228,9 +228,7 @@
       "fossiles": [
         "ammonite"
       ],
-      "roches": [
-        "granite"
-      ],
+      "roches": [],
       "photos": [],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
       "coordonnees": {
