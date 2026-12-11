@@ -167,7 +167,9 @@
       "roches": [
         "granite"
       ],
-      "photos": [],
+      "photos": [
+        "images/lieux/lieu-exemple_1.jpg"
+      ],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
       "coordonnees": {
         "lat": 43.5,
