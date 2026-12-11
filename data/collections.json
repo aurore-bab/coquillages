@@ -159,11 +159,15 @@
     "kayouuuuu": {
       "nom": "kayouuuuu",
       "images": [
-        "images/lieux/lieu-exemple_1.jpg"
+        "images/lieux/lieu-exemple_1.jpg",
+        "images/lieux/ile-de-la-reunion_1.jpg",
+        "images/lieux/ile-de-la-reunion_2.jpg"
       ],
       "lieux": [
         "plage-test",
-        "lieu-exemple"
+        "lieu-exemple",
+        "ile-de-la-reunion",
+        "lieu-exemple1"
       ],
       "caracteristiques": {
         "couleur": "",
