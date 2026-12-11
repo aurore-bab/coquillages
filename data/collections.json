@@ -244,7 +244,10 @@
     "essai-creature": {
       "nom": "essai creature",
       "images": [],
-      "lieux": [],
+      "lieux": [
+        "lieu-exemple1",
+        "lieu-exemple"
+      ],
       "caracteristiques": {
         "couleur": "",
         "fun_facts": "",
