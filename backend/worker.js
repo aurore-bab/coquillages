@@ -12,11 +12,15 @@ const FICHIER_DONNEES = "data/collections.json";
 const TAILLE_MAX_IMAGE = 300 * 1024;          // 307 200 octets
 const MAX_IMAGES = 10;                        // nouvelles photos par sauvegarde
 const TAILLE_MAX_REQUETE = 5.5 * 1024 * 1024; // corps de la requête
+// LOT 1 : « creatures » ajouté (1/4)
 const TYPES_SPECIMENS = ["coquillages", "fossiles", "roches", "creatures"];
 const TYPES = [...TYPES_SPECIMENS, "lieux"];
 const CLE_VALIDE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Nom imposé aux NOUVELLES photos : images/<type>/<cle>_<n>.jpg
+// LOT 1 : « creatures » ajouté (2/4)
 const CHEMIN_NOUVELLE_IMAGE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/([a-z0-9]+(?:-[a-z0-9]+)*)_(\d+)\.jpg$/;
+// LOT 5 (1/3) : chemin d'une photo DÉJÀ présente dans le dépôt (relation entre une fiche et un fichier existant)
+const CHEMIN_PHOTO_EXISTANTE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/[^/]+$/;
 const REQUETE_COMMIT =
   "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url } } }";
 
@@ -258,11 +262,12 @@ const CHAMPS = {
   coquillages: CHAMPS_SPECIMEN,
   fossiles: { ...CHAMPS_SPECIMEN, age: texte() },
   roches: { ...CHAMPS_SPECIMEN, composition: texte() },
+  // LOT 1 : catégorie « creatures » (3/4) — mêmes champs que les coquillages
   creatures: CHAMPS_SPECIMEN,
   lieux: {
     nom: nomFiche, coordonnees, commentaires: texte(),
     coquillages: listeCles, fossiles: listeCles, roches: listeCles,
-    creatures: listeCles,
+    creatures: listeCles, // LOT 1 : un lieu peut référencer des créatures
     photos: cheminsPhotos,
   },
 };
@@ -291,6 +296,7 @@ function definirChemin(objet, chemin, valeur) {
 /** Fiche neuve, même structure que celles de collections.json. */
 function structureVide(type) {
   if (type === "lieux") {
+    // LOT 1 : « creatures » ajouté (4/4)
     return { nom: "", coquillages: [], fossiles: [], roches: [], creatures: [], photos: [], commentaires: "", coordonnees: null };
   }
   const fiche = {
@@ -391,6 +397,7 @@ function appliquerOperations(donnees, operations, uploads, existants) {
   const uploadsParChemin = new Map(uploads.map((u) => [u.chemin, u]));
   const existantsExacts = new Set(existants);
   const utilisees = new Set();
+  const associees = new Set(); // LOT 5 : fichiers déjà présents, simplement reliés à une fiche
   const resume = [];
 
   for (const op of operations) {
@@ -416,16 +423,23 @@ function appliquerOperations(donnees, operations, uploads, existants) {
 
     for (const [chemin, valeur] of Object.entries(op.valeurs)) {
       if (chemin === champ) {
-        // Les photos déjà présentes sont acceptées telles quelles ; les nouvelles doivent exister.
+        // Les photos déjà présentes dans la fiche sont acceptées telles quelles ; les nouvelles sont contrôlées.
         for (const photo of valeur) {
           if (anciennes.includes(photo)) continue;
-          if (!photo.startsWith(`images/${op.type}/`)) throw invalide(`Photo « ${photo} » : elle doit être dans images/${op.type}/.`);
           const upload = uploadsParChemin.get(photo);
           if (upload) {
+            // Nouveau FICHIER envoyé avec la sauvegarde : rangé dans le dossier de CETTE fiche, nommé d'après sa clé.
+            if (!photo.startsWith(`images/${op.type}/`)) throw invalide(`Photo « ${photo} » : elle doit être dans images/${op.type}/.`);
             if (upload.cle !== op.cle) throw invalide(`Le fichier « ${photo} » ne correspond pas à la fiche « ${op.cle} ».`);
             utilisees.add(photo);
-          } else if (!existantsExacts.has(photo)) {
-            throw invalide(`Photo « ${photo} » introuvable dans le dépôt.`);
+          } else {
+            // LOT 5 (2/3) : fichier DÉJÀ présent dans le dépôt (par exemple une photo de lieu) :
+            // on crée seulement une RELATION avec cette fiche, sans copier ni déplacer le fichier.
+            if (!CHEMIN_PHOTO_EXISTANTE.test(photo)) {
+              throw invalide(`Photo « ${photo} » : emplacement non autorisé (attendu : images/<catégorie>/<fichier>).`);
+            }
+            if (!existantsExacts.has(photo)) throw invalide(`Photo « ${photo} » introuvable dans le dépôt.`);
+            associees.add(photo);
           }
         }
       }
@@ -440,6 +454,8 @@ function appliquerOperations(donnees, operations, uploads, existants) {
     throw invalide(`Photo(s) envoyée(s) mais absente(s) de la fiche : ${orphelins.map((u) => u.chemin).join(", ")}`);
   }
   if (uploads.length) resume.push(`Photos ajoutées : ${uploads.map((u) => u.chemin).join(", ")}`);
+  // LOT 5 (3/3)
+  if (associees.size) resume.push(`Photos associées (sans copie de fichier) : ${[...associees].join(", ")}`);
   return resume;
 }
 
