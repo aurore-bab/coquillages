@@ -57,6 +57,23 @@
         "nom_scientifique": "Conus ventricosus"
       },
       "wiki": []
+    },
+    "blablabla": {
+      "nom": "blablabla",
+      "images": [
+        "images/lieux/lieu-exemple_1.jpg"
+      ],
+      "lieux": [
+        "lieu-exemple1",
+        "lieu-exemple"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
