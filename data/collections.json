@@ -238,6 +238,16 @@
         "lat": 7.602108,
         "lng": 80.6717
       }
+    },
+    "enndroit-random": {
+      "nom": "enndroit random",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
@@ -246,7 +256,8 @@
       "images": [],
       "lieux": [
         "lieu-exemple1",
-        "lieu-exemple"
+        "lieu-exemple",
+        "enndroit-random"
       ],
       "caracteristiques": {
         "couleur": "",
