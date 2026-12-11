@@ -142,10 +142,15 @@
       "nom": "pierre feuille ciseaux",
       "images": [
         "images/roches/pierre-feuille-ciseaux_2.jpg",
-        "images/roches/pierre-feuille-ciseaux_3.jpg"
+        "images/roches/pierre-feuille-ciseaux_3.jpg",
+        "images/lieux/lieu-exemple_1.jpg",
+        "images/lieux/ile-de-la-reunion_1.jpg"
       ],
       "lieux": [
-        "lieu-exemple1"
+        "lieu-exemple1",
+        "enndroit-random",
+        "ile-de-la-reunion",
+        "lieu-exemple"
       ],
       "caracteristiques": {
         "couleur": "blanc",
