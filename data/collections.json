@@ -141,9 +141,12 @@
     },
     "kayouuuuu": {
       "nom": "kayouuuuu",
-      "images": [],
+      "images": [
+        "images/lieux/lieu-exemple_1.jpg"
+      ],
       "lieux": [
-        "plage-test"
+        "plage-test",
+        "lieu-exemple"
       ],
       "caracteristiques": {
         "couleur": "",
