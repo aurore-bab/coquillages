@@ -1,4 +1,4 @@
-/* photos.css — Section « Photographies » du formulaire, et sélection de photos de lieux. */
+/* photos.css — Section « Photographies » du formulaire, sélection de photos de lieux et rattachement. */
 
 /* Texte lu par les lecteurs d'écran, invisible à l'écran */
 .sr-seulement {
@@ -65,3 +65,13 @@
 @media (max-width: 520px) {
   .liste-selection { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 }
+
+/* ---------- Rattachement d'une nouvelle photo à des lieux ---------- */
+.photo-lieux {
+  grid-column: 1 / -1; min-width: 0; margin: 0; padding: .4rem .8rem .6rem;
+  border: 1px dashed var(--pierre); border-radius: var(--rayon);
+}
+.photo-lieux legend { padding: 0 .3rem; font-size: .9rem; font-weight: 600; color: var(--brun); }
+.photo-lieux .case { min-height: 40px; }
+.photo-lieux .photo-lieux-etat { margin: .3rem 0 0; font-size: .9rem; }
+.photo-lieux-aide { grid-column: 1 / -1; margin: 0; font-size: .9rem; }

@@ -2,7 +2,8 @@
 //
 // Chaque photo est une « entrée » :
 //   { id, genre: "existant", chemin, supprime }          photo déjà dans le JSON
-//   { id, genre: "nouveau", blob, url, original, … }     photo temporaire (navigateur uniquement)
+//   { id, genre: "nouveau", blob, url, original, lieux } photo temporaire (navigateur uniquement) ;
+//                                                        lieux = clés des lieux auxquels elle sera AUSSI rattachée
 //   { id, genre: "association", chemin, depuis }         photo déjà présente dans un LIEU, reliée à cette fiche
 //                                                        (le fichier n'est pas copié)
 // Rien n'est envoyé nulle part ici. Le fichier original est gardé en mémoire
@@ -15,11 +16,16 @@ import { MAX_NOUVELLES, listerPhotosExistantes } from "./modifications-photos.js
 
 /** `objet` = fiche modifiée, ou null pour une création. */
 export function creerGestionPhotos({ type, objet }) {
+  const peutRattacher = type !== "lieux"; // une fiche lieu n'a pas de rattachement à d'autres lieux
   const initiales = listerPhotosExistantes(objet, type);
   let compteur = 0;
   const nouvelId = () => `p${++compteur}`;
   const entrees = initiales.map((chemin) => ({ id: nouvelId(), genre: "existant", chemin, supprime: false }));
   const boutonsAjout = [];
+
+  // Lieux auxquels on peut rattacher une nouvelle photo : les lieux cochés dans la fiche.
+  let lieuxDispo = [];      // [{ cle, nom }]
+  let signatureLieux = "";  // pour ne rien redessiner quand la liste est identique
 
   const liste = creerElement("ul", { classe: "liste-photos" });
   const vide = creerElement("p", { classe: "message message--vide", texte: "Aucune photo pour le moment." });
@@ -68,6 +74,7 @@ export function creerGestionPhotos({ type, objet }) {
         id: nouvelId(), genre: "nouveau", original: fichier,
         blob: resultat.blob, url: URL.createObjectURL(resultat.blob),
         largeur: resultat.largeur, hauteur: resultat.hauteur,
+        lieux: [], // aucun lieu par défaut : la photo n'est liée qu'à la fiche
       };
       entrees.push(entree);
       rendre(entree.id);
@@ -76,6 +83,81 @@ export function creerGestionPhotos({ type, objet }) {
     } catch (erreur) {
       afficherErreur(erreur, "La photo n'a pas pu être ajoutée. Réessayez.");
     }
+  }
+
+  // ---------- Lieux disponibles pour le rattachement ----------
+  /**
+   * Met à jour la liste des lieux auxquels on peut rattacher une nouvelle photo
+   * (les lieux cochés dans le formulaire). Sans effet si la liste est identique.
+   * Un lieu qui n'est plus disponible est retiré du rattachement des photos qui le choisissaient.
+   */
+  function definirLieuxDisponibles(lieux) {
+    if (!peutRattacher) return;
+    const propres = (Array.isArray(lieux) ? lieux : []).filter((l) => l && l.cle);
+    const signature = propres.map((l) => `${l.cle}=${l.nom}`).sort().join("|");
+    if (signature === signatureLieux) return;
+    signatureLieux = signature;
+    lieuxDispo = propres;
+
+    const cles = new Set(propres.map((l) => l.cle));
+    let retire = false;
+    for (const entree of nouvelles()) {
+      const avant = entree.lieux.length;
+      entree.lieux = entree.lieux.filter((cle) => cles.has(cle));
+      if (entree.lieux.length !== avant) retire = true;
+    }
+    if (retire) annoncer("Un lieu décoché a été retiré du rattachement de certaines photos.");
+    rendre();
+  }
+
+  const nomDuLieu = (cle) => lieuxDispo.find((l) => l.cle === cle)?.nom ?? cle;
+
+  function texteRattachement(entree) {
+    return entree.lieux.length
+      ? `Cette photo sera aussi rattachée à : ${entree.lieux.map(nomDuLieu).join(", ")} (le fichier n'est pas copié).`
+      : "Cette photo sera liée à cette fiche seulement.";
+  }
+
+  /** Bloc « Associer aussi cette photo à un lieu » d'une nouvelle photo. */
+  function creerChoixLieux(entree, numero) {
+    if (!lieuxDispo.length) {
+      return creerElement("p", {
+        classe: "note photo-lieux-aide",
+        texte: "Cette photo sera liée à cette fiche seulement. Pour la rattacher aussi à un lieu, " +
+               "cochez d'abord ce lieu dans « Lieux associés ».",
+      });
+    }
+    const etat = creerElement("p", { classe: "note photo-lieux-etat", texte: texteRattachement(entree) });
+    const cases = creerElement("ul", { classe: "liste-cases" });
+    lieuxDispo.forEach((lieu, i) => {
+      const idCase = `${entree.id}-lieu-${i}`;
+      const coche = creerElement("input", { attrs: { type: "checkbox", id: idCase, value: lieu.cle } });
+      coche.checked = entree.lieux.includes(lieu.cle);
+      coche.addEventListener("change", () => {
+        if (coche.checked) {
+          if (!entree.lieux.includes(lieu.cle)) entree.lieux.push(lieu.cle);
+        } else {
+          entree.lieux = entree.lieux.filter((cle) => cle !== lieu.cle);
+        }
+        etat.textContent = texteRattachement(entree);
+        annoncer(coche.checked
+          ? `Photo ${numero} rattachée au lieu ${lieu.nom}.`
+          : `Photo ${numero} détachée du lieu ${lieu.nom}.`);
+        signalerChangement();
+      });
+      cases.append(creerElement("li", {}, [
+        creerElement("label", { classe: "case", attrs: { for: idCase } }, [
+          coche,
+          creerElement("span", { texte: lieu.nom }),
+          creerElement("span", { classe: "sr-seulement", texte: ` (rattacher la photo ${numero})` }),
+        ]),
+      ]));
+    });
+    return creerElement("fieldset", { classe: "photo-lieux" }, [
+      creerElement("legend", { texte: "Associer aussi cette photo à un lieu (facultatif)" }),
+      cases,
+      etat,
+    ]);
   }
 
   // ---------- Associations avec des photos de lieux (section « Photos des lieux sélectionnés ») ----------
@@ -145,7 +227,7 @@ export function creerGestionPhotos({ type, objet }) {
       const resultat = await recadrerPhoto(entree.original);
       if (!resultat || !entrees.includes(entree)) return;
       URL.revokeObjectURL(entree.url);
-      Object.assign(entree, {
+      Object.assign(entree, { // les lieux choisis sont conservés
         blob: resultat.blob, url: URL.createObjectURL(resultat.blob),
         largeur: resultat.largeur, hauteur: resultat.hauteur,
       });
@@ -213,12 +295,15 @@ export function creerGestionPhotos({ type, objet }) {
     const libelleSupp = association ? "Annuler l'association" : entree.supprime ? "Annuler la suppression" : "Supprimer cette photo";
     actions.append(creerBouton(libelleSupp, "supprimer", `${libelleSupp} (photo ${numero})`, () => supprimerOuRestaurer(entree.id), { danger: !association && !entree.supprime }));
 
+    // Choix des lieux : seulement pour une NOUVELLE photo d'une fiche qui n'est pas un lieu.
+    const choixLieux = nouvelle && peutRattacher ? creerChoixLieux(entree, numero) : null;
+
     const classes = ["photo", `photo--${entree.genre}`];
     if (entree.supprime) classes.push("photo--supprimee");
     return creerElement("li", {
       classe: classes.join(" "),
       attrs: { "data-id": entree.id, tabindex: "-1" },
-    }, [creerVignette(entree, numero), infos, actions]);
+    }, [creerVignette(entree, numero), infos, ...(choixLieux ? [choixLieux] : []), actions]);
   }
 
   /** Redessine la liste. Si idFocus est donné, redonne le focus à cette photo (et à ce bouton). */
@@ -251,7 +336,10 @@ export function creerGestionPhotos({ type, objet }) {
       classe: "champ-aide",
       texte: "Les nouvelles photos restent dans votre navigateur tant que vous n'avez pas cliqué sur « Sauvegarder ». " +
              `Elles sont recadrées en carré et limitées à 300 Ko (${MAX_NOUVELLES} nouvelles photos maximum par sauvegarde).` +
-             (type === "lieux" ? "" : " Vous pouvez aussi associer des photos déjà présentes dans les lieux cochés (section « Photos des lieux sélectionnés », plus bas)."),
+             (type === "lieux"
+               ? ""
+               : " Une nouvelle photo peut aussi être rattachée à un ou plusieurs lieux cochés (sans être copiée), " +
+                 "et vous pouvez associer des photos déjà présentes dans les lieux cochés (section « Photos des lieux sélectionnés », plus bas)."),
     }),
     vide, liste, ajout, messageAjout, annonce,
   ]);
@@ -260,8 +348,8 @@ export function creerGestionPhotos({ type, objet }) {
   return {
     element: groupe,
     initiales,
-    /** Copie de l'état actuel (liste d'entrées). */
-    lireEtat: () => entrees.map((e) => ({ ...e })),
+    /** Copie de l'état actuel (liste d'entrées, avec une copie des lieux de chaque nouvelle photo). */
+    lireEtat: () => entrees.map((e) => ({ ...e, ...(Array.isArray(e.lieux) ? { lieux: [...e.lieux] } : {}) })),
     /** Vrai si photos ajoutées ou associées, retraits en attente ou ordre modifié. */
     aDesChangements() {
       if (entrees.some((e) => e.genre === "nouveau" || e.genre === "association" || e.supprime)) return true;
@@ -270,6 +358,7 @@ export function creerGestionPhotos({ type, objet }) {
     ajouterAssociation,
     retirerAssociation,
     aAssociation,
+    definirLieuxDisponibles,
     /** Abandonne les photos temporaires (annulation). Les photos existantes restent inchangées. */
     abandonner() {
       nouvelles().forEach((e) => URL.revokeObjectURL(e.url));

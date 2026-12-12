@@ -55,8 +55,10 @@ export function attribuerChemins({ type, cle, entrees, occupes }) {
 /**
  * Prépare les photos pour la sauvegarde.
  * entrees = état du gestionnaire de photos ; initiales = liste de chemins de départ.
- * Les photos « association » (déjà présentes dans un lieu) ne produisent AUCUN fichier à envoyer :
- * leur chemin est simplement ajouté à la liste de la fiche.
+ * - Les photos « association » (déjà présentes dans un lieu) ne produisent AUCUN fichier à envoyer :
+ *   leur chemin est simplement ajouté à la liste de la fiche.
+ * - Une NOUVELLE photo peut être rattachée à des lieux (entree.lieux) : le fichier n'est envoyé qu'une fois,
+ *   et chaque lieu choisi recevra seulement son chemin (voir fusionnerPhotos).
  * Re-vérifie chaque nouvelle image (≤ 300 Ko, JPEG) : lève une ErreurImage sinon.
  */
 export async function preparerPhotos({ base, type, cle, entrees, initiales, fichiersConnus = [] }) {
@@ -73,10 +75,28 @@ export async function preparerPhotos({ base, type, cle, entrees, initiales, fich
     .filter((e) => e.genre === "nouveau")
     .map((e) => ({ chemin: e.chemin, blob: e.blob, tailleOctets: e.blob.size, type: e.blob.type }));
 
+  // Rattachements : lieu → chemins des nouvelles photos qui lui sont aussi destinées.
+  const parLieu = new Map();
+  for (const entree of avecChemins) {
+    if (entree.genre !== "nouveau") continue;
+    for (const lieuCle of entree.lieux ?? []) {
+      if (!parLieu.has(lieuCle)) parLieu.set(lieuCle, []);
+      parLieu.get(lieuCle).push(entree.chemin);
+    }
+  }
+  const rattachements = [...parLieu].map(([lieuCle, chemins]) => ({ lieuCle, chemins }));
+  const nomLieu = (lieuCle) => base.obtenir("lieux", lieuCle)?.nom ?? lieuCle;
+
   const retirees = avecChemins.filter((e) => e.supprime);
   const associees = avecChemins.filter((e) => e.genre === "association" && !e.supprime);
   const resume = [];
   if (fichiers.length) resume.push(`Photos ajoutées : ${fichiers.map((f) => f.chemin).join(", ")}.`);
+  if (rattachements.length) {
+    resume.push(
+      "Photos rattachées à des lieux (sans copie de fichier) : " +
+      rattachements.map((r) => `${nomLieu(r.lieuCle)} ← ${r.chemins.join(", ")}`).join(" ; ") + "."
+    );
+  }
   if (associees.length) {
     resume.push(`Photos associées depuis des lieux (sans copie de fichier) : ${associees.map((e) => e.chemin).join(", ")}.`);
   }
@@ -86,14 +106,16 @@ export async function preparerPhotos({ base, type, cle, entrees, initiales, fich
   if (!fichiers.length && !associees.length && !retirees.length && JSON.stringify(liste) !== JSON.stringify(initiales)) {
     resume.push("Ordre des photos modifié.");
   }
-  return { champ: nomChampPhotos(type), liste, fichiers, resume };
+  return { champ: nomChampPhotos(type), liste, fichiers, rattachements, resume };
 }
 
 /**
  * Ajoute les changements de photos à la modification préparée par preparerModification().
- * Résultat : la fiche porte la nouvelle liste de chemins ; modification.fichiers contient les images.
+ * Résultat : la fiche porte la nouvelle liste de chemins ; modification.fichiers contient les images ;
+ * chaque lieu choisi reçoit le chemin des photos rattachées dans sa liste « photos »
+ * (opération « modifier » pour un lieu existant, ou ajout à la fiche d'un lieu en cours de création).
  */
-export function fusionnerPhotos(modification, { type, cle, prep }) {
+export function fusionnerPhotos(modification, { type, cle, prep, base }) {
   let operation = modification.operations.find((o) => o.type === type && o.cle === cle);
   if (!operation) {
     operation = { action: "modifier", type, cle, valeurs: {} };
@@ -103,4 +125,21 @@ export function fusionnerPhotos(modification, { type, cle, prep }) {
   else operation.valeurs[prep.champ] = prep.liste;
   modification.fichiers = prep.fichiers;
   modification.resume.push(...prep.resume);
+
+  for (const { lieuCle, chemins } of prep.rattachements ?? []) {
+    let opLieu = modification.operations.find((o) => o.type === "lieux" && o.cle === lieuCle);
+    if (!opLieu) {
+      if (!base.obtenir("lieux", lieuCle)) {
+        throw new ErreurImage(`Le lieu « ${lieuCle} » est introuvable : impossible d'y rattacher une photo. Décochez-le ou rechargez la page.`);
+      }
+      opLieu = { action: "modifier", type: "lieux", cle: lieuCle, valeurs: {} };
+      modification.operations.push(opLieu);
+    }
+    const actuelles = opLieu.action === "creer"
+      ? (opLieu.fiche.photos ?? [])
+      : (opLieu.valeurs.photos ?? listerPhotosExistantes(base.obtenir("lieux", lieuCle), "lieux"));
+    const fusionnees = [...new Set([...actuelles, ...chemins])];
+    if (opLieu.action === "creer") opLieu.fiche.photos = fusionnees;
+    else opLieu.valeurs.photos = fusionnees;
+  }
 }

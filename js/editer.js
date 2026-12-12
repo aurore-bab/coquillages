@@ -174,6 +174,24 @@ function construirePage(type, objet, contexte) {
     const valeur = formulaire.lireValeurs().lieux;
     return Array.isArray(valeur) ? valeur : [];
   };
+  /**
+   * Lieux auxquels une NOUVELLE photo peut être rattachée : les lieux cochés qui existent dans le dépôt,
+   * plus les nouveaux lieux ajoutés dans ce formulaire (créés à l'enregistrement).
+   */
+  const lieuxDisponibles = () => {
+    const nouveaux = new Map(formulaire.lireNouveauxLieux().map((lieu) => [lieu.cle, lieu.nom]));
+    const dejaVus = new Set();
+    const resultat = [];
+    for (const cle of lieuxCoches()) {
+      if (dejaVus.has(cle)) continue;
+      dejaVus.add(cle);
+      const existant = base.obtenir("lieux", cle);
+      if (existant) resultat.push({ cle, nom: existant.nom });
+      else if (nouveaux.has(cle)) resultat.push({ cle, nom: nouveaux.get(cle) });
+    }
+    return resultat;
+  };
+  const rattachable = type !== "lieux";
 
   // ----- Boutons et zone de statut -----
   const boutonSauver = creerElement("button", { classe: "bouton bouton-principal", texte: "Sauvegarder", attrs: { type: "submit" } });
@@ -200,6 +218,7 @@ function construirePage(type, objet, contexte) {
   );
   formulaire.activer(); // le formulaire est dans la page : on peut démarrer la carte des coordonnées
   selection?.rafraichir(lieuxCoches()); // affiche d'emblée les photos des lieux déjà cochés
+  if (rattachable) photos.definirLieuxDisponibles(lieuxDisponibles());
 
   // ----- État : modifications non sauvegardées (champs ET photos) -----
   const etat = { modifie: false, quitter: false, enCours: false, termine: false };
@@ -212,11 +231,12 @@ function construirePage(type, objet, contexte) {
     // Lieux cochés ou décochés : la section se met à jour (sans se redessiner si la liste est identique).
     form.addEventListener("change", () => selection.rafraichir(lieuxCoches()));
     // Une association annulée depuis la liste des photos décoche la case correspondante.
-    form.addEventListener("input", (e) => {
-        // On ignore les clics sur les cases de la section elle-même : elles gèrent leur propre état.
-        if (selection.element.contains(e.target)) return;
-        selection.synchroniser();
-    });
+    form.addEventListener("input", () => selection.synchroniser());
+  }
+  if (rattachable) {
+    // Lieux cochés, décochés ou ajoutés : les nouvelles photos proposent la liste à jour
+    // (rien n'est redessiné si la liste est identique, donc le focus n'est pas perdu).
+    form.addEventListener("change", () => photos.definirLieuxDisponibles(lieuxDisponibles()));
   }
 
   // Avertissement avant de quitter (fermeture, rechargement, clic sur le menu…).
@@ -284,8 +304,8 @@ function construirePage(type, objet, contexte) {
         creerElement("p", {
           classe: "note",
           texte: nouveauxLieux.length === 1
-            ? "Un nouveau lieu a été créé (fiche vide). Vous pouvez la compléter :"
-            : "De nouveaux lieux ont été créés (fiches vides). Vous pouvez les compléter :",
+            ? "Un nouveau lieu a été créé (fiche vide, ou avec les photos que vous lui avez rattachées). Vous pouvez la compléter :"
+            : "De nouveaux lieux ont été créés (fiches vides, ou avec les photos que vous leur avez rattachées). Vous pouvez les compléter :",
         }),
         creerListeLiens(nouveauxLieux.map((lieu) => ({
           texte: `Compléter le lieu « ${lieu.nom} »`,
@@ -356,7 +376,7 @@ function construirePage(type, objet, contexte) {
         const prep = await preparerPhotos({
           base, type, cle, entrees: photos.lireEtat(), initiales: photos.initiales, fichiersConnus,
         });
-        fusionnerPhotos(prete, { type, cle, prep });
+        fusionnerPhotos(prete, { type, cle, prep, base });
       }
       return prete;
     }
@@ -405,30 +425,4 @@ function construirePage(type, objet, contexte) {
 // Démarrage
 // =====================================================================
 
-async function demarrer() {
-  initialiserNavigation();
-  const type = obtenirParametre("type");
-  const nom = obtenirParametre("nom");
-
-  if (!typeConnu(type)) {
-    afficherErreurPage("Le type de fiche est absent ou inconnu dans l'adresse (attendu : coquillages, fossiles, roches, creatures ou lieux).", null);
-    return;
-  }
-  if (!sauvegardeConfiguree()) {
-    afficherErreurPage("La sauvegarde n'est pas configurée : renseignez URL_BACKEND dans js/config.js.", type);
-    return;
-  }
-
-  // Mot de passe déjà saisi dans cet onglet : on tente d'ouvrir directement.
-  const memorise = lireMotDePasseMemorise();
-  if (memorise) {
-    racine.replaceChildren(creerElement("p", { classe: "message", texte: "Connexion au serveur et lecture des données les plus récentes…" }));
-    const resultat = await ouvrirEdition(type, nom, memorise);
-    if (resultat.ok) return;
-    afficherDeverrouillage(type, nom, resultat.message);
-    return;
-  }
-  afficherDeverrouillage(type, nom);
-}
-
-demarrer();
+async
