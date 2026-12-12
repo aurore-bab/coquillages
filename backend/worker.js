@@ -19,7 +19,7 @@ const CLE_VALIDE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Nom imposé aux NOUVELLES photos : images/<type>/<cle>_<n>.jpg
 // LOT 1 : « creatures » ajouté (2/4)
 const CHEMIN_NOUVELLE_IMAGE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/([a-z0-9]+(?:-[a-z0-9]+)*)_(\d+)\.jpg$/;
-// LOT 5 (1/3) : chemin d'une photo DÉJÀ présente dans le dépôt (relation entre une fiche et un fichier existant)
+// LOT 5 : chemin d'une photo DÉJÀ présente dans le dépôt (relation entre une fiche et un fichier existant)
 const CHEMIN_PHOTO_EXISTANTE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/[^/]+$/;
 const REQUETE_COMMIT =
   "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url } } }";
@@ -396,8 +396,11 @@ function verifierCollisions(uploads, existants) {
 function appliquerOperations(donnees, operations, uploads, existants) {
   const uploadsParChemin = new Map(uploads.map((u) => [u.chemin, u]));
   const existantsExacts = new Set(existants);
-  const utilisees = new Set();
-  const associees = new Set(); // LOT 5 : fichiers déjà présents, simplement reliés à une fiche
+  // LOT 6 (1/3) : un nouveau fichier a UNE fiche « propriétaire » (son dossier = son type, son nom commence par sa clé).
+  // Un lieu peut en plus le référencer (rattachement), sans copie du fichier.
+  const proprietaires = new Set(); // nouveaux fichiers référencés par leur fiche propriétaire
+  const rattaches = new Set();     // nouveaux fichiers référencés AUSSI par un lieu
+  const associees = new Set();     // fichiers déjà présents dans le dépôt, simplement reliés à une fiche
   const resume = [];
 
   for (const op of operations) {
@@ -428,12 +431,19 @@ function appliquerOperations(donnees, operations, uploads, existants) {
           if (anciennes.includes(photo)) continue;
           const upload = uploadsParChemin.get(photo);
           if (upload) {
-            // Nouveau FICHIER envoyé avec la sauvegarde : rangé dans le dossier de CETTE fiche, nommé d'après sa clé.
-            if (!photo.startsWith(`images/${op.type}/`)) throw invalide(`Photo « ${photo} » : elle doit être dans images/${op.type}/.`);
-            if (upload.cle !== op.cle) throw invalide(`Le fichier « ${photo} » ne correspond pas à la fiche « ${op.cle} ».`);
-            utilisees.add(photo);
+            // Nouveau FICHIER envoyé avec la sauvegarde.
+            const dansSonDossier = photo.startsWith(`images/${op.type}/`);
+            if (dansSonDossier && upload.cle === op.cle) {
+              proprietaires.add(photo); // la fiche propriétaire : dossier de son type + sa clé
+            } else if (op.type === "lieux") {
+              rattaches.add(photo);     // LOT 6 (2/3) : un lieu référence le fichier d'une autre fiche (relation, sans copie)
+            } else if (!dansSonDossier) {
+              throw invalide(`Photo « ${photo} » : elle doit être dans images/${op.type}/.`);
+            } else {
+              throw invalide(`Le fichier « ${photo} » ne correspond pas à la fiche « ${op.cle} ».`);
+            }
           } else {
-            // LOT 5 (2/3) : fichier DÉJÀ présent dans le dépôt (par exemple une photo de lieu) :
+            // LOT 5 : fichier DÉJÀ présent dans le dépôt (par exemple une photo de lieu) :
             // on crée seulement une RELATION avec cette fiche, sans copier ni déplacer le fichier.
             if (!CHEMIN_PHOTO_EXISTANTE.test(photo)) {
               throw invalide(`Photo « ${photo} » : emplacement non autorisé (attendu : images/<catégorie>/<fichier>).`);
@@ -449,12 +459,14 @@ function appliquerOperations(donnees, operations, uploads, existants) {
     resume.push(`${op.action === "creer" ? "Création" : "Modification"} : ${op.type}/${op.cle}`);
   }
 
-  const orphelins = uploads.filter((u) => !utilisees.has(u.chemin));
+  // Chaque nouveau fichier doit être référencé par sa fiche propriétaire (jamais par un lieu seul).
+  const orphelins = uploads.filter((u) => !proprietaires.has(u.chemin));
   if (orphelins.length) {
     throw invalide(`Photo(s) envoyée(s) mais absente(s) de la fiche : ${orphelins.map((u) => u.chemin).join(", ")}`);
   }
   if (uploads.length) resume.push(`Photos ajoutées : ${uploads.map((u) => u.chemin).join(", ")}`);
-  // LOT 5 (3/3)
+  // LOT 6 (3/3)
+  if (rattaches.size) resume.push(`Photos rattachées à des lieux (sans copie de fichier) : ${[...rattaches].join(", ")}`);
   if (associees.size) resume.push(`Photos associées (sans copie de fichier) : ${[...associees].join(", ")}`);
   return resume;
 }
