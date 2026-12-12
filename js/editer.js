@@ -425,4 +425,30 @@ function construirePage(type, objet, contexte) {
 // Démarrage
 // =====================================================================
 
-async
+async function demarrer() {
+  initialiserNavigation();
+  const type = obtenirParametre("type");
+  const nom = obtenirParametre("nom");
+
+  if (!typeConnu(type)) {
+    afficherErreurPage("Le type de fiche est absent ou inconnu dans l'adresse (attendu : coquillages, fossiles, roches, creatures ou lieux).", null);
+    return;
+  }
+  if (!sauvegardeConfiguree()) {
+    afficherErreurPage("La sauvegarde n'est pas configurée : renseignez URL_BACKEND dans js/config.js.", type);
+    return;
+  }
+
+  // Mot de passe déjà saisi dans cet onglet : on tente d'ouvrir directement.
+  const memorise = lireMotDePasseMemorise();
+  if (memorise) {
+    racine.replaceChildren(creerElement("p", { classe: "message", texte: "Connexion au serveur et lecture des données les plus récentes…" }));
+    const resultat = await ouvrirEdition(type, nom, memorise);
+    if (resultat.ok) return;
+    afficherDeverrouillage(type, nom, resultat.message);
+    return;
+  }
+  afficherDeverrouillage(type, nom);
+}
+
+demarrer();
