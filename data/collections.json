@@ -74,6 +74,25 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "coquillage-test": {
+      "nom": "coquillage test",
+      "images": [
+        "images/coquillages/coquillage-test_1.jpg",
+        "images/coquillages/coquillage-test_2.jpg"
+      ],
+      "lieux": [
+        "enndroit-random",
+        "ile-de-la-reunion",
+        "plage-de-sable-blanc"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
@@ -245,7 +264,9 @@
       "roches": [],
       "photos": [
         "images/lieux/ile-de-la-reunion_1.jpg",
-        "images/lieux/ile-de-la-reunion_2.jpg"
+        "images/lieux/ile-de-la-reunion_2.jpg",
+        "images/coquillages/coquillage-test_1.jpg",
+        "images/coquillages/coquillage-test_2.jpg"
       ],
       "commentaires": "Papa et Maman y sont allés en vacances et ils m'ont ramené des coquillages - papa de ses voyages d'affaires et maman est allé à la plage exprès pour m'en trouver.",
       "coordonnees": {
@@ -272,12 +293,26 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/coquillages/coquillage-test_2.jpg"
+      ],
       "commentaires": "",
       "coordonnees": {
         "lat": 49.399217,
         "lng": 0.136337
       }
+    },
+    "plage-de-sable-blanc": {
+      "nom": "plage de sable blanc",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/coquillages/coquillage-test_2.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
