@@ -3,7 +3,7 @@
 // Deux adresses :
 //   GET  /donnees                 → état actuel du dépôt (identifiant du commit, JSON, liste des images)
 //   POST /sauvegarder             → vérifie les modifications puis crée UN commit dans GitHub
-//   POST /sauvegarder?essai=1     → fait toutes les vérifications SANS rien enregistrer
+//   POST /sauvegarder?essai=1     → fait toutes les vérifications SANS rien enregistrer ni supprimer
 //
 // Secrets (jamais dans le code, voir le guide) : GITHUB_TOKEN, MOT_DE_PASSE_EDITION.
 // Réglages publics (wrangler.toml) : GITHUB_DEPOT, GITHUB_BRANCHE, ORIGINES_AUTORISEES.
@@ -21,6 +21,12 @@ const CLE_VALIDE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CHEMIN_NOUVELLE_IMAGE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/([a-z0-9]+(?:-[a-z0-9]+)*)_(\d+)\.jpg$/;
 // LOT 5 : chemin d'une photo DÉJÀ présente dans le dépôt (relation entre une fiche et un fichier existant)
 const CHEMIN_PHOTO_EXISTANTE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/[^/]+$/;
+// LOT 7 (1/8) : suppression de photos
+const MAX_SUPPRESSIONS = 20; // photos supprimées par sauvegarde
+// Seuls les fichiers IMAGES rangés dans images/<catégorie>/ peuvent être supprimés (jamais un .gitkeep, ni du code).
+const CHEMIN_FICHIER_SUPPRIMABLE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/[^/\\:]+\.(jpe?g|png|webp|gif)$/i;
+// Nom numéroté d'une photo : images/<type>/<cle>_<n>.<extension> (sert au compteur de numéros)
+const CHEMIN_NUMEROTE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/([a-z0-9]+(?:-[a-z0-9]+)*)_(\d+)\.[A-Za-z0-9]+$/;
 const REQUETE_COMMIT =
   "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url } } }";
 
@@ -363,6 +369,74 @@ function validerFichiers(liste) {
   });
 }
 
+/**
+ * LOT 7 (2/8) : vérifie la liste des photos à supprimer définitivement.
+ * Seules les images de images/<catégorie>/ sont acceptées (jamais un .gitkeep, ni du code).
+ */
+function validerSuppressions(liste) {
+  if (liste === undefined) return [];
+  if (!Array.isArray(liste) || liste.length > MAX_SUPPRESSIONS) {
+    throw invalide(`Liste de suppressions invalide (${MAX_SUPPRESSIONS} photos maximum par sauvegarde).`);
+  }
+  const vus = new Set();
+  for (const chemin of liste) {
+    if (typeof chemin !== "string" || chemin.includes("..") || !CHEMIN_FICHIER_SUPPRIMABLE.test(chemin)) {
+      throw invalide(
+        `Suppression refusée : « ${String(chemin).slice(0, 120)} » (emplacement non pris en charge : seules les photos ` +
+        "images/<catégorie>/<fichier>.jpg, .jpeg, .png, .webp ou .gif peuvent être supprimées)."
+      );
+    }
+    if (vus.has(chemin)) throw invalide(`Photo en double dans les suppressions : ${chemin}`);
+    vus.add(chemin);
+  }
+  return [...vus];
+}
+
+// =====================================================================
+// Compteurs de numéros de photos (LOT 7)
+// =====================================================================
+// « _compteurs » (clé de premier niveau de collections.json) retient, pour chaque fiche, le plus grand
+// numéro de photo supprimé (ex. "coquillages/buccin": 3). Une nouvelle photo doit porter un numéro
+// supérieur : un nom de fichier supprimé n'est jamais réutilisé (sinon un navigateur pourrait
+// afficher l'ancienne image mise en cache).
+
+/** Lecture seule : ne crée jamais la clé « _compteurs ». */
+function lireCompteur(donnees, id) {
+  const c = donnees._compteurs;
+  if (c === null || typeof c !== "object" || Array.isArray(c) || !Object.hasOwn(c, id)) return 0;
+  return Number.isSafeInteger(c[id]) ? c[id] : 0;
+}
+
+/** Retient le numéro d'une photo supprimée (crée « _compteurs » si besoin). */
+function retenirNumero(donnees, chemin) {
+  const m = CHEMIN_NUMEROTE.exec(chemin);
+  if (!m) return; // nom non standard (photo ajoutée à la main) : pas de numéro à retenir
+  const numero = Number(m[3]);
+  if (!Number.isSafeInteger(numero)) return;
+  if (donnees._compteurs === undefined) donnees._compteurs = {};
+  const c = donnees._compteurs;
+  if (c === null || typeof c !== "object" || Array.isArray(c)) {
+    throw new ErreurHttp(502, "json-structure", "Dans collections.json, « _compteurs » n'est pas un objet : corrigez le fichier.");
+  }
+  const id = `${m[1]}/${m[2]}`;
+  if (!Number.isSafeInteger(c[id]) || c[id] < numero) c[id] = numero;
+}
+
+/** Refuse une nouvelle photo dont le numéro a déjà servi (photo supprimée depuis). */
+function verifierCompteurs(donnees, uploads) {
+  for (const u of uploads) {
+    const m = CHEMIN_NOUVELLE_IMAGE.exec(u.chemin);
+    if (!m) continue;
+    const dernier = lireCompteur(donnees, `${m[1]}/${m[2]}`);
+    if (Number(m[3]) <= dernier) {
+      throw conflit(
+        `Le numéro de « ${u.chemin} » a déjà été utilisé par une photo supprimée (dernier numéro utilisé : ${dernier}). ` +
+        "Rechargez la page d'édition pour obtenir de nouveaux numéros. Rien n'a été enregistré."
+      );
+    }
+  }
+}
+
 // =====================================================================
 // Conflits et application des modifications
 // =====================================================================
@@ -393,10 +467,10 @@ function verifierCollisions(uploads, existants) {
 }
 
 /** Applique les opérations sur `donnees` (modifié en place). Renvoie le résumé en texte. */
-function appliquerOperations(donnees, operations, uploads, existants) {
+function appliquerOperations(donnees, operations, uploads, existants, suppressions = new Set()) {
   const uploadsParChemin = new Map(uploads.map((u) => [u.chemin, u]));
   const existantsExacts = new Set(existants);
-  // LOT 6 (1/3) : un nouveau fichier a UNE fiche « propriétaire » (son dossier = son type, son nom commence par sa clé).
+  // LOT 6 : un nouveau fichier a UNE fiche « propriétaire » (son dossier = son type, son nom commence par sa clé).
   // Un lieu peut en plus le référencer (rattachement), sans copie du fichier.
   const proprietaires = new Set(); // nouveaux fichiers référencés par leur fiche propriétaire
   const rattaches = new Set();     // nouveaux fichiers référencés AUSSI par un lieu
@@ -436,7 +510,7 @@ function appliquerOperations(donnees, operations, uploads, existants) {
             if (dansSonDossier && upload.cle === op.cle) {
               proprietaires.add(photo); // la fiche propriétaire : dossier de son type + sa clé
             } else if (op.type === "lieux") {
-              rattaches.add(photo);     // LOT 6 (2/3) : un lieu référence le fichier d'une autre fiche (relation, sans copie)
+              rattaches.add(photo);     // LOT 6 : un lieu référence le fichier d'une autre fiche (relation, sans copie)
             } else if (!dansSonDossier) {
               throw invalide(`Photo « ${photo} » : elle doit être dans images/${op.type}/.`);
             } else {
@@ -449,6 +523,10 @@ function appliquerOperations(donnees, operations, uploads, existants) {
               throw invalide(`Photo « ${photo} » : emplacement non autorisé (attendu : images/<catégorie>/<fichier>).`);
             }
             if (!existantsExacts.has(photo)) throw invalide(`Photo « ${photo} » introuvable dans le dépôt.`);
+            // LOT 7 (3/8) : on n'associe pas une photo que cette même sauvegarde supprime
+            if (suppressions.has(photo)) {
+              throw invalide(`Photo « ${photo} » : elle ne peut pas être associée et supprimée dans la même sauvegarde.`);
+            }
             associees.add(photo);
           }
         }
@@ -465,10 +543,53 @@ function appliquerOperations(donnees, operations, uploads, existants) {
     throw invalide(`Photo(s) envoyée(s) mais absente(s) de la fiche : ${orphelins.map((u) => u.chemin).join(", ")}`);
   }
   if (uploads.length) resume.push(`Photos ajoutées : ${uploads.map((u) => u.chemin).join(", ")}`);
-  // LOT 6 (3/3)
   if (rattaches.size) resume.push(`Photos rattachées à des lieux (sans copie de fichier) : ${[...rattaches].join(", ")}`);
   if (associees.size) resume.push(`Photos associées (sans copie de fichier) : ${[...associees].join(", ")}`);
   return resume;
+}
+
+/**
+ * LOT 7 (4/8) : suppression DÉFINITIVE de photos (« Supprimer de partout »).
+ * Pour chaque photo : son chemin est retiré de TOUTES les fiches et de TOUS les lieux qui l'utilisent,
+ * et le fichier est effacé du dépôt (il reste dans l'historique Git). Le numéro est retenu dans « _compteurs ».
+ * Renvoie { aEffacer: [chemins à effacer], details: [...], resume: [...] }.
+ */
+function appliquerSuppressions(donnees, suppressions, existants) {
+  const existantsExacts = new Set(existants);
+  const aEffacer = [];
+  const details = [];
+  const resume = [];
+
+  for (const chemin of suppressions) {
+    const retireeDe = [];
+    for (const type of TYPES) {
+      const table = donnees[type];
+      if (table === null || typeof table !== "object" || Array.isArray(table)) continue;
+      const champ = champPhotos(type);
+      for (const [cle, fiche] of Object.entries(table)) {
+        if (!fiche || typeof fiche !== "object" || !Array.isArray(fiche[champ])) continue;
+        const reste = fiche[champ].filter((p) => p !== chemin);
+        if (reste.length !== fiche[champ].length) {
+          fiche[champ] = reste;
+          retireeDe.push(`${type}/${cle}`);
+        }
+      }
+    }
+
+    const fichierPresent = existantsExacts.has(chemin);
+    if (!fichierPresent && retireeDe.length === 0) {
+      throw invalide(`Photo « ${chemin} » : introuvable (ni fichier dans le dépôt, ni référence dans une fiche). Rien n'a été supprimé.`);
+    }
+    if (fichierPresent) aEffacer.push(chemin);
+    retenirNumero(donnees, chemin);
+    details.push({ chemin, fichierSupprime: fichierPresent, retireeDe });
+
+    const lieuxEtFiches = retireeDe.length ? `retirée de : ${retireeDe.join(", ")}` : "aucune fiche ne l'utilisait";
+    resume.push(fichierPresent
+      ? `Photo supprimée définitivement : ${chemin} (${lieuxEtFiches}).`
+      : `Références retirées : ${chemin} (le fichier était déjà absent du dépôt ; ${lieuxEtFiches}).`);
+  }
+  return { aEffacer, details, resume };
 }
 
 // =====================================================================
@@ -482,7 +603,7 @@ function versBase64(chaine) {
   return btoa(binaire);
 }
 
-async function creerCommit(env, tete, nouveauJson, uploads, resume) {
+async function creerCommit(env, tete, nouveauJson, uploads, aEffacer, resume) {
   const entree = {
     branch: { repositoryNameWithOwner: env.GITHUB_DEPOT, branchName: env.GITHUB_BRANCHE },
     message: { headline: "Mise à jour de la collection (depuis le site)", body: resume.join("\n") },
@@ -492,6 +613,8 @@ async function creerCommit(env, tete, nouveauJson, uploads, resume) {
         { path: FICHIER_DONNEES, contents: versBase64(nouveauJson) },
         ...uploads.map((u) => ({ path: u.chemin, contents: u.contenu })),
       ],
+      // LOT 7 (5/8) : fichiers effacés dans le MÊME commit que la mise à jour du JSON
+      ...(aEffacer.length ? { deletions: aEffacer.map((chemin) => ({ path: chemin })) } : {}),
     },
   };
   const reponse = await github(env, "/graphql", { methode: "POST", corps: { query: REQUETE_COMMIT, variables: { input: entree } } });
@@ -519,15 +642,30 @@ async function traiterSauvegarde(request, env, essai) {
 
   const { baseOid, modification } = envoi ?? {};
   if (typeof baseOid !== "string" || !/^[0-9a-f]{40}$/.test(baseOid)) throw invalide("Identifiant de version (baseOid) manquant ou invalide.");
-  if (!Array.isArray(modification?.operations) || modification.operations.length < 1 || modification.operations.length > 20) {
+  // LOT 7 (6/8) : la liste d'opérations peut être vide si la sauvegarde ne contient que des suppressions
+  if (!Array.isArray(modification?.operations) || modification.operations.length > 20) {
     throw invalide("Liste d'opérations invalide.");
   }
   const operations = modification.operations.map(validerOperation);
   const uploads = validerFichiers(modification.fichiers ?? []);
+  const suppressions = validerSuppressions(modification.suppressionsFichiers);
+  if (operations.length === 0 && suppressions.length === 0) throw invalide("Aucune opération ni suppression à enregistrer.");
+  const ensembleSuppressions = new Set(suppressions);
+  const ajouteEtSupprime = uploads.find((u) => ensembleSuppressions.has(u.chemin));
+  if (ajouteEtSupprime) throw invalide(`Photo « ${ajouteEtSupprime.chemin} » : elle ne peut pas être ajoutée et supprimée dans la même sauvegarde.`);
 
   // État actuel du dépôt
   const { oid: tete, fichiers: existants } = await lireEtatDepot(env);
   const donnees = await lireJsonA(env, tete);
+
+  // LOT 7 (7/8) : une suppression définitive est refusée si le dépôt a changé depuis l'ouverture du formulaire
+  // (plus strict que pour une simple modification : on ne supprime jamais « à l'aveugle »).
+  if (suppressions.length && baseOid !== tete) {
+    throw conflit(
+      "Le dépôt a changé depuis l'ouverture du formulaire : par précaution, une suppression définitive de photo est refusée. " +
+      "Rien n'a été enregistré ni supprimé. Rechargez la page d'édition, vérifiez la fiche, puis recommencez."
+    );
+  }
 
   // Le dépôt a-t-il changé depuis l'ouverture du formulaire ?
   const fusion = baseOid !== tete;
@@ -542,19 +680,25 @@ async function traiterSauvegarde(request, env, essai) {
   }
 
   verifierCollisions(uploads, existants);
-  const resume = appliquerOperations(donnees, operations, uploads, existants);
+  verifierCompteurs(donnees, uploads);
+  const resume = appliquerOperations(donnees, operations, uploads, existants, ensembleSuppressions);
+  // LOT 7 (8/8)
+  const suppr = appliquerSuppressions(donnees, suppressions, existants);
+  resume.push(...suppr.resume);
   const nouveauJson = JSON.stringify(donnees, null, 2) + "\n";
 
   if (essai) {
     return {
       ok: true, essai: true, fusion, resume,
       fichiers: uploads.map((u) => ({ chemin: u.chemin, octets: u.octets })),
-      message: "Essai réussi : toutes les vérifications sont passées. RIEN n'a été enregistré.",
+      suppressions: suppr.details,
+      message: "Essai réussi : toutes les vérifications sont passées. RIEN n'a été enregistré ni supprimé.",
     };
   }
-  const commit = await creerCommit(env, tete, nouveauJson, uploads, resume);
+  const commit = await creerCommit(env, tete, nouveauJson, uploads, suppr.aEffacer, resume);
   return {
     ok: true, essai: false, fusion, resume, oid: commit.oid, url: commit.url,
+    suppressions: suppr.details,
     message: "Enregistré dans GitHub. Le site sera à jour après le déploiement de GitHub Pages (1 à 2 minutes).",
   };
 }

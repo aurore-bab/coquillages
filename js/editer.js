@@ -15,6 +15,7 @@ import { lireValeursInitiales, aDesChangements, preparerModification } from "./m
 import { creerGestionPhotos } from "./gestion-photos.js";
 import { creerSelectionPhotosLieux } from "./selection-photos-lieux.js";
 import { preparerPhotos, fusionnerPhotos } from "./modifications-photos.js";
+import { construireIndexPhotos, autresFichesUtilisant } from "./photos-partagees.js";
 import { ErreurImage } from "./images.js";
 import { creerBarreActions, creerListeLiens } from "./fiche-commun.js";
 import {
@@ -120,7 +121,10 @@ async function ouvrirEdition(type, nom, motDePasse) {
   try {
     const etat = await lireEtatBackend(motDePasse);
     memoriserMotDePasse(motDePasse); // le mot de passe est accepté : on le garde pour cette session
-    contexte = { motDePasse, oid: etat.oid, fichiers: etat.fichiers, base: new BaseDeDonnees(etat.donnees) };
+    contexte = {
+      motDePasse, oid: etat.oid, fichiers: etat.fichiers, base: new BaseDeDonnees(etat.donnees),
+      compteurs: etat.donnees?._compteurs ?? {}, // numéros de photos déjà utilisés (voir le backend)
+    };
   } catch (erreur) {
     console.error(erreur);
     return { ok: false, message: erreur.message || "Connexion impossible." };
@@ -156,7 +160,12 @@ function construirePage(type, objet, contexte) {
   const form = formulaire.element;
 
   // ----- Section photos, insérée sous le champ Nom -----
-  const photos = creerGestionPhotos({ type, objet });
+  // Index « photo → fiches qui l'utilisent » : sert à la fenêtre de confirmation d'une suppression.
+  const indexPhotos = construireIndexPhotos(base);
+  const photos = creerGestionPhotos({
+    type, objet,
+    fichesUtilisant: (chemin) => (objet ? autresFichesUtilisant(indexPhotos, chemin, objet) : []),
+  });
   const champNom = form.querySelector("#champ-nom")?.closest(".champ");
   if (champNom) champNom.after(photos.element);
   else form.prepend(photos.element);
@@ -278,7 +287,7 @@ function construirePage(type, objet, contexte) {
   }
 
   /** Écran affiché UNIQUEMENT quand le backend a confirmé le commit. */
-  function afficherSucces(resultat, cle, nouveauxLieux) {
+  function afficherSucces(resultat, cle, nouveauxLieux, suppressionsDemandees) {
     photos.abandonner(); // libère les images temporaires
     etat.modifie = false;
     etat.termine = true;
@@ -299,6 +308,36 @@ function construirePage(type, objet, contexte) {
         texte: "Le dépôt avait changé depuis l'ouverture du formulaire, sans toucher aux fiches que vous avez modifiées : tout a été conservé.",
       }));
     }
+
+    // Suppressions définitives : on ne les annonce QUE si le backend les a confirmées.
+    if (suppressionsDemandees.length) {
+      const confirmees = resultat.suppressions.filter((s) => suppressionsDemandees.includes(s.chemin));
+      const confirmeesChemins = new Set(confirmees.map((s) => s.chemin));
+      const manquantes = suppressionsDemandees.filter((chemin) => !confirmeesChemins.has(chemin));
+      if (confirmees.length) {
+        blocs.push(
+          creerElement("p", {
+            classe: "note",
+            texte: confirmees.length === 1
+              ? "Une photo a été supprimée définitivement (le fichier reste dans l'historique Git) :"
+              : `${confirmees.length} photos ont été supprimées définitivement (les fichiers restent dans l'historique Git) :`,
+          }),
+          creerListeLiens(confirmees.map((s) => ({
+            texte: `${s.chemin} — ${s.fichierSupprime ? "fichier effacé" : "fichier déjà absent du dépôt"}` +
+                   (s.retireeDe?.length ? `, retirée de : ${s.retireeDe.join(", ")}` : ""),
+          })))
+        );
+      }
+      if (manquantes.length) {
+        blocs.push(creerElement("p", {
+          classe: "message message--erreur", attrs: { role: "alert" },
+          texte: "Attention : la suppression définitive de " + manquantes.join(", ") + " n'a pas été confirmée par le backend " +
+                 "(il n'est probablement pas à jour : dans le dossier backend, relancez « npx wrangler deploy »). " +
+                 "La photo a seulement été retirée de cette fiche ; son fichier est toujours dans le dépôt.",
+        }));
+      }
+    }
+
     if (nouveauxLieux.length) {
       blocs.push(
         creerElement("p", {
@@ -374,7 +413,8 @@ function construirePage(type, objet, contexte) {
         // La clé d'une fiche existante ne change jamais : ses fichiers et ses liens restent valides.
         const cle = objet ? objet.cle : creerCle(valeurs.nom);
         const prep = await preparerPhotos({
-          base, type, cle, entrees: photos.lireEtat(), initiales: photos.initiales, fichiersConnus,
+          base, type, cle, entrees: photos.lireEtat(), initiales: photos.initiales,
+          fichiersConnus, compteurs: contexte.compteurs,
         });
         fusionnerPhotos(prete, { type, cle, prep, base });
       }
@@ -389,10 +429,11 @@ function construirePage(type, objet, contexte) {
         resultat = await sauvegarder({ motDePasse: contexte.motDePasse, baseOid: contexte.oid, modification });
       } catch (erreur) {
         if (!(erreur instanceof ErreurSauvegarde) || erreur.statut !== 409) throw erreur;
-        // Conflit. Peut-être un nom de photo pris depuis l'ouverture du formulaire : on relit la liste
-        // réelle des fichiers et, si les noms changent, on réessaie UNE fois avec la MÊME version de
-        // départ (le contrôle de conflit des fiches reste donc actif côté backend).
+        // Conflit. Peut-être un nom de photo pris (ou un numéro déjà utilisé) depuis l'ouverture du formulaire :
+        // on relit la liste réelle des fichiers et les compteurs et, si les noms changent, on réessaie UNE fois
+        // avec la MÊME version de départ (le contrôle de conflit des fiches reste donc actif côté backend).
         const recent = await lireEtatBackend(contexte.motDePasse);
+        contexte.compteurs = recent.donnees?._compteurs ?? {};
         const nouvelle = await preparer(recent.fichiers);
         if (cheminsEnvoyes(nouvelle) === cheminsEnvoyes(modification)) throw erreur;
         contexte.fichiers = recent.fichiers;
@@ -400,7 +441,10 @@ function construirePage(type, objet, contexte) {
         resultat = await sauvegarder({ motDePasse: contexte.motDePasse, baseOid: contexte.oid, modification });
       }
       // On n'arrive ici que si le backend a confirmé la création d'un commit.
-      afficherSucces(resultat, objet ? objet.cle : creerCle(valeurs.nom), nouveauxLieux);
+      afficherSucces(
+        resultat, objet ? objet.cle : creerCle(valeurs.nom), nouveauxLieux,
+        modification.suppressionsFichiers ?? []
+      );
     } catch (erreur) {
       console.error(erreur);
       // Les modifications (champs et photos) restent dans le formulaire.

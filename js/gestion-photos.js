@@ -1,7 +1,8 @@
 // gestion-photos.js — Section « Photographies » du formulaire (interface seulement).
 //
 // Chaque photo est une « entrée » :
-//   { id, genre: "existant", chemin, supprime }          photo déjà dans le JSON
+//   { id, genre: "existant", chemin, supprime, portee }  photo déjà dans le JSON ; si supprime : portee = "fiche"
+//                                                         (retirée de cette fiche seulement) ou "partout" (suppression définitive)
 //   { id, genre: "nouveau", blob, url, original, lieux } photo temporaire (navigateur uniquement) ;
 //                                                        lieux = clés des lieux auxquels elle sera AUSSI rattachée
 //   { id, genre: "association", chemin, depuis }         photo déjà présente dans un LIEU, reliée à cette fiche
@@ -13,9 +14,13 @@ import { creerElement } from "./utils.js";
 import { recadrerPhoto } from "./recadrage.js";
 import { ErreurImage, formaterTaille } from "./images.js";
 import { MAX_NOUVELLES, listerPhotosExistantes } from "./modifications-photos.js";
+import { demanderSuppressionPhoto } from "./confirmation-suppression.js";
 
-/** `objet` = fiche modifiée, ou null pour une création. */
-export function creerGestionPhotos({ type, objet }) {
+/**
+ * `objet` = fiche modifiée, ou null pour une création.
+ * `fichesUtilisant(chemin)` = les AUTRES fiches et lieux qui utilisent cette photo (pour la fenêtre de confirmation).
+ */
+export function creerGestionPhotos({ type, objet, fichesUtilisant = () => [] }) {
   const peutRattacher = type !== "lieux"; // une fiche lieu n'a pas de rattachement à d'autres lieux
   const initiales = listerPhotosExistantes(objet, type);
   let compteur = 0;
@@ -194,9 +199,10 @@ export function creerGestionPhotos({ type, objet }) {
     signalerChangement();
   }
 
-  function supprimerOuRestaurer(id) {
+  async function supprimerOuRestaurer(id) {
     const entree = entrees.find((e) => e.id === id);
     if (!entree) return;
+
     if (entree.genre === "nouveau") {
       // Nouvelle photo : abandonnée tout de suite (elle n'a jamais été enregistrée).
       URL.revokeObjectURL(entree.url);
@@ -210,11 +216,22 @@ export function creerGestionPhotos({ type, objet }) {
       rendre();
       boutonsAjout[0]?.focus();
       annoncer("Association annulée : la photo n'est plus sélectionnée pour cette fiche.");
-    } else {
-      // Photo enregistrée : retrait en attente, réversible jusqu'à la sauvegarde.
-      entree.supprime = !entree.supprime;
+    } else if (entree.supprime) {
+      // Suppression en attente : on la rétablit (aucune confirmation nécessaire pour annuler).
+      entree.supprime = false;
+      delete entree.portee;
       rendre(id, "supprimer");
-      annoncer(entree.supprime ? "Suppression de la photo en attente." : "Suppression annulée.");
+      annoncer("Suppression annulée.");
+    } else {
+      // Photo enregistrée : fenêtre de confirmation, puis suppression EN ATTENTE jusqu'à « Sauvegarder ».
+      const choix = await demanderSuppressionPhoto({ chemin: entree.chemin, fiche: objet, autres: fichesUtilisant(entree.chemin) });
+      if (!choix || !entrees.includes(entree)) return; // annulé : rien ne change
+      entree.supprime = true;
+      entree.portee = choix; // "fiche" ou "partout"
+      rendre(id, "supprimer");
+      annoncer(choix === "partout"
+        ? "Suppression définitive en attente : le fichier sera effacé de partout à l'enregistrement."
+        : "Retrait de cette fiche en attente : le fichier sera conservé.");
     }
     signalerChangement();
   }
@@ -274,8 +291,17 @@ export function creerGestionPhotos({ type, objet }) {
     } else if (association) {
       badge = "Association non enregistrée";
       detail = `Photo du lieu « ${entree.depuis} » · ${entree.chemin} (le fichier n'est pas copié)`;
+    } else if (entree.supprime && entree.portee === "partout") {
+      badge = "Suppression définitive en attente — le fichier sera effacé de partout";
+      const autres = fichesUtilisant(entree.chemin);
+      detail = `${entree.chemin} · ` + (autres.length
+        ? `sera aussi retirée de : ${autres.map((f) => f.nom).join(", ")}`
+        : "aucune autre fiche ne l'utilise");
+    } else if (entree.supprime) {
+      badge = "Retrait de cette fiche en attente — le fichier reste dans le dépôt";
+      detail = entree.chemin;
     } else {
-      badge = entree.supprime ? "Retrait en attente — le fichier reste dans le dépôt" : "Enregistrée";
+      badge = "Enregistrée";
       detail = entree.chemin;
     }
 
@@ -293,7 +319,11 @@ export function creerGestionPhotos({ type, objet }) {
       actions.append(creerBouton("Refaire le recadrage", "recadrer", `Refaire le recadrage de la photo ${numero}`, () => refaireRecadrage(entree.id)));
     }
     const libelleSupp = association ? "Annuler l'association" : entree.supprime ? "Annuler la suppression" : "Supprimer cette photo";
-    actions.append(creerBouton(libelleSupp, "supprimer", `${libelleSupp} (photo ${numero})`, () => supprimerOuRestaurer(entree.id), { danger: !association && !entree.supprime }));
+    actions.append(creerBouton(
+      libelleSupp, "supprimer", `${libelleSupp} (photo ${numero})`,
+      () => supprimerOuRestaurer(entree.id).catch((erreur) => console.error(erreur)),
+      { danger: !association && !entree.supprime }
+    ));
 
     // Choix des lieux : seulement pour une NOUVELLE photo d'une fiche qui n'est pas un lieu.
     const choixLieux = nouvelle && peutRattacher ? creerChoixLieux(entree, numero) : null;
@@ -335,7 +365,8 @@ export function creerGestionPhotos({ type, objet }) {
     creerElement("p", {
       classe: "champ-aide",
       texte: "Les nouvelles photos restent dans votre navigateur tant que vous n'avez pas cliqué sur « Sauvegarder ». " +
-             `Elles sont recadrées en carré et limitées à 300 Ko (${MAX_NOUVELLES} nouvelles photos maximum par sauvegarde).` +
+             `Elles sont recadrées en carré et limitées à 300 Ko (${MAX_NOUVELLES} nouvelles photos maximum par sauvegarde). ` +
+             "Supprimer une photo enregistrée demande une confirmation, puis reste en attente jusqu'à « Sauvegarder »." +
              (type === "lieux"
                ? ""
                : " Une nouvelle photo peut aussi être rattachée à un ou plusieurs lieux cochés (sans être copiée), " +

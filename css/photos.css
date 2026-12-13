@@ -1,4 +1,4 @@
-/* photos.css — Section « Photographies » du formulaire, sélection de photos de lieux et rattachement. */
+/* photos.css — Section « Photographies » du formulaire, sélection, rattachement et suppression. */
 
 /* Texte lu par les lecteurs d'écran, invisible à l'écran */
 .sr-seulement {
@@ -75,3 +75,44 @@
 .photo-lieux .case { min-height: 40px; }
 .photo-lieux .photo-lieux-etat { margin: .3rem 0 0; font-size: .9rem; }
 .photo-lieux-aide { grid-column: 1 / -1; margin: 0; font-size: .9rem; }
+
+/* ---------- Fenêtre de confirmation de suppression d'une photo ---------- */
+.dialogue-suppression {
+  width: min(94vw, 620px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: 1rem 1.2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--brun-fonce);
+  background: var(--creme);
+  border: 1px solid var(--pierre);
+  border-radius: var(--rayon);
+}
+.dialogue-suppression::backdrop { background: rgba(59, 46, 32, .65); }
+.dialogue-suppression h2 { margin-top: 0; }
+
+.suppression-apercu { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; }
+.suppression-apercu .photo-vignette { flex: none; width: 96px; }
+.suppression-chemin { margin: 0; font-size: .9rem; color: var(--pierre); overflow-wrap: anywhere; }
+.suppression-liste { margin: .3rem 0 .8rem; padding-left: 1.2rem; }
+
+.suppression-option {
+  margin: .8rem 0; padding: .7rem .9rem;
+  background: var(--blanc-casse); border: 1px solid var(--pierre-clair); border-radius: var(--rayon);
+}
+.suppression-option--danger { border-color: #9b3d2e; }
+.suppression-option h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.suppression-option p { margin: .3rem 0; }
+.suppression-option .bouton { margin-top: .5rem; }
+
+.suppression-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin-top: 1rem; }
+.dialogue-suppression .bouton { font-size: 1rem; padding: 0 1rem; }
+
+.bouton-danger-plein { color: #fff; background: #9b3d2e; border-color: #9b3d2e; }
+.bouton-danger-plein:hover { background: #7a2b1f; }
+.bouton-danger-plein[disabled] { opacity: .45; cursor: not-allowed; }
+
+@media (max-width: 520px) {
+  .suppression-option .bouton, .suppression-actions .bouton { width: 100%; }
+}

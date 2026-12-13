@@ -101,21 +101,32 @@ function blobVersBase64(blob) {
 /**
  * Envoie la modification au backend.
  * baseOid = identifiant de la version du dépôt sur laquelle le formulaire s'est basé.
- * Renvoie { oid, url, fusion } UNIQUEMENT si un commit a été créé.
+ * Renvoie { oid, url, fusion, suppressions } UNIQUEMENT si un commit a été créé.
+ * `suppressions` = la liste des suppressions définitives CONFIRMÉES par le backend (à comparer avec
+ * celles qui ont été demandées).
  */
 export async function sauvegarder({ motDePasse, baseOid, modification }) {
   const fichiers = [];
   for (const f of modification.fichiers ?? []) {
     fichiers.push({ chemin: f.chemin, contenuBase64: await blobVersBase64(f.blob) });
   }
+  const corpsModification = { operations: modification.operations, fichiers };
+  if (modification.suppressionsFichiers?.length) {
+    corpsModification.suppressionsFichiers = modification.suppressionsFichiers;
+  }
   const reponse = await appeler("/sauvegarder", {
     methode: "POST", motDePasse, ecriture: true,
-    corps: { baseOid, modification: { operations: modification.operations, fichiers } },
+    corps: { baseOid, modification: corpsModification },
   });
 
   // Ceinture et bretelles : un « essai » ou une réponse sans identifiant de commit n'est PAS un succès.
   if (reponse.essai === true || typeof reponse.oid !== "string" || !/^[0-9a-f]{40}$/.test(reponse.oid)) {
     throw new ErreurSauvegarde("Le serveur n'a pas confirmé la création d'un commit." + SUFFIXE_INCERTAIN, "non-confirme");
   }
-  return { oid: reponse.oid, url: reponse.url, fusion: reponse.fusion === true };
+  return {
+    oid: reponse.oid,
+    url: reponse.url,
+    fusion: reponse.fusion === true,
+    suppressions: Array.isArray(reponse.suppressions) ? reponse.suppressions : [],
+  };
 }
