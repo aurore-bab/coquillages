@@ -240,7 +240,11 @@ function construirePage(type, objet, contexte) {
     // Lieux cochés ou décochés : la section se met à jour (sans se redessiner si la liste est identique).
     form.addEventListener("change", () => selection.rafraichir(lieuxCoches()));
     // Une association annulée depuis la liste des photos décoche la case correspondante.
-    form.addEventListener("input", () => selection.synchroniser());
+    form.addEventListener("input", (e) => {
+    // On ignore les clics sur les cases de la section elle-même : elles gèrent leur propre état.
+    if (selection.element.contains(e.target)) return;
+    selection.synchroniser();
+    });
   }
   if (rattachable) {
     // Lieux cochés, décochés ou ajoutés : les nouvelles photos proposent la liste à jour
