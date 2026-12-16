@@ -78,7 +78,6 @@
     "coquillage-test": {
       "nom": "coquillage test",
       "images": [
-        "images/coquillages/coquillage-test_1.jpg",
         "images/coquillages/coquillage-test_2.jpg"
       ],
       "lieux": [
