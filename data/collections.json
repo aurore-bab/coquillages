@@ -77,9 +77,7 @@
     },
     "coquillage-test": {
       "nom": "coquillage test",
-      "images": [
-        "images/coquillages/coquillage-test_2.jpg"
-      ],
+      "images": [],
       "lieux": [
         "enndroit-random",
         "ile-de-la-reunion",
