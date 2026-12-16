@@ -204,9 +204,17 @@
     },
     "kayouuuu": {
       "nom": "kayouuuu",
-      "images": [],
+      "images": [
+        "images/roches/kayouuuuu_1.jpg",
+        "images/coquillages/coquillage-test_2.jpg"
+      ],
       "lieux": [
-        "plage-test"
+        "plage-test",
+        "enndroit-random",
+        "ile-de-la-reunion",
+        "lieu-exemple1",
+        "lieu-exemple",
+        "plage-de-sable-blanc"
       ],
       "caracteristiques": {
         "couleur": "",
