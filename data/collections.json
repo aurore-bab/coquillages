@@ -185,8 +185,8 @@
       "nom": "kayouuuuu",
       "images": [
         "images/lieux/lieu-exemple_1.jpg",
-        "images/lieux/ile-de-la-reunion_1.jpg",
-        "images/lieux/ile-de-la-reunion_2.jpg"
+        "images/lieux/ile-de-la-reunion_2.jpg",
+        "images/roches/kayouuuuu_1.jpg"
       ],
       "lieux": [
         "plage-test",
@@ -230,7 +230,8 @@
       ],
       "roches": [],
       "photos": [
-        "images/lieux/lieu-exemple_1.jpg"
+        "images/lieux/lieu-exemple_1.jpg",
+        "images/roches/kayouuuuu_1.jpg"
       ],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
       "coordonnees": {
@@ -247,7 +248,9 @@
         "ammonite"
       ],
       "roches": [],
-      "photos": [],
+      "photos": [
+        "images/roches/kayouuuuu_1.jpg"
+      ],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
       "coordonnees": {
         "lat": 4.76,
@@ -265,7 +268,8 @@
         "images/lieux/ile-de-la-reunion_1.jpg",
         "images/lieux/ile-de-la-reunion_2.jpg",
         "images/coquillages/coquillage-test_1.jpg",
-        "images/coquillages/coquillage-test_2.jpg"
+        "images/coquillages/coquillage-test_2.jpg",
+        "images/roches/kayouuuuu_1.jpg"
       ],
       "commentaires": "Papa et Maman y sont allés en vacances et ils m'ont ramené des coquillages - papa de ses voyages d'affaires et maman est allé à la plage exprès pour m'en trouver.",
       "coordonnees": {
@@ -279,7 +283,9 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/roches/kayouuuuu_1.jpg"
+      ],
       "commentaires": "",
       "coordonnees": {
         "lat": 7.602108,
