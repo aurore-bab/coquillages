@@ -138,7 +138,6 @@
     "granite": {
       "nom": "Granite (exemple)",
       "images": [
-        "images/lieux/ile-de-la-reunion_1.jpg",
         "images/lieux/ile-de-la-reunion_2.jpg"
       ],
       "lieux": [
