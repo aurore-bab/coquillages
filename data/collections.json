@@ -157,8 +157,11 @@
       "roches": [],
       "creatures": [],
       "photos": [],
-      "commentaires": "",
-      "coordonnees": null
+      "commentaires": "Falaises gigantesques magnifiques. \nVisité avec Fragiskos en 2026, on a pris de belles photos, puis cherché des fossiles,  j'ai trouvé de tout petits coquillages, et un plus gros donné à Fragiskos :')",
+      "coordonnees": {
+        "lat": 50.871267,
+        "lng": 1.58235
+      }
     }
   },
   "creatures": {
