@@ -260,6 +260,19 @@
         "lat": 23.603884,
         "lng": 58.401105
       }
+    },
+    "bresil": {
+      "nom": "Brésil",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Fleur y a fait le Youth Chamionship de 29er en 2023. Elle m'en a ramené un coquillage.",
+      "coordonnees": {
+        "lat": -22.893002,
+        "lng": -41.882137
+      }
     }
   },
   "creatures": {
