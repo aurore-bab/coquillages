@@ -383,6 +383,18 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "essai-d": {
+      "nom": "Essai D",
+      "images": [],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "_compteurs": {
