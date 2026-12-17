@@ -94,6 +94,23 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "essai-a": {
+      "nom": "Essai A",
+      "images": [
+        "images/lieux/lieu-essai-de-suppression_1.jpg",
+        "images/coquillages/essai-a_1.jpg"
+      ],
+      "lieux": [
+        "lieu-essai-de-suppression"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
