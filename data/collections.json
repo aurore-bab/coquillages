@@ -18,7 +18,21 @@
       "wiki": []
     }
   },
-  "fossiles": {},
+  "fossiles": {
+    "ammonite": {
+      "nom": "Ammonite",
+      "images": [],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
+    }
+  },
   "roches": {},
   "lieux": {
     "ile-de-la-reunion": {
