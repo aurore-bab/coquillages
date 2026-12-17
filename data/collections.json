@@ -33,6 +33,21 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "moule": {
+      "nom": "Moule",
+      "images": [],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {},
