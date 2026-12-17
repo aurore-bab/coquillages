@@ -21,12 +21,15 @@ const CLE_VALIDE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CHEMIN_NOUVELLE_IMAGE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/([a-z0-9]+(?:-[a-z0-9]+)*)_(\d+)\.jpg$/;
 // LOT 5 : chemin d'une photo DÉJÀ présente dans le dépôt (relation entre une fiche et un fichier existant)
 const CHEMIN_PHOTO_EXISTANTE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/[^/]+$/;
-// LOT 7 (1/8) : suppression de photos
-const MAX_SUPPRESSIONS = 20; // photos supprimées par sauvegarde
+// LOT 7 : suppression de photos
+const MAX_SUPPRESSIONS = 20; // photos supprimées par sauvegarde (liste demandée explicitement)
 // Seuls les fichiers IMAGES rangés dans images/<catégorie>/ peuvent être supprimés (jamais un .gitkeep, ni du code).
 const CHEMIN_FICHIER_SUPPRIMABLE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/[^/\\:]+\.(jpe?g|png|webp|gif)$/i;
 // Nom numéroté d'une photo : images/<type>/<cle>_<n>.<extension> (sert au compteur de numéros)
 const CHEMIN_NUMEROTE = /^images\/(coquillages|fossiles|roches|creatures|lieux)\/([a-z0-9]+(?:-[a-z0-9]+)*)_(\d+)\.[A-Za-z0-9]+$/;
+// LOT 8 (1/9) : suppression de fiches entières
+const MAX_FICHES_SUPPRIMEES = 5;   // fiches supprimées par sauvegarde
+const MAX_SUPPRESSIONS_TOTAL = 50; // photos supprimées par sauvegarde (demandées + photos des fiches supprimées)
 const REQUETE_COMMIT =
   "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url } } }";
 
@@ -370,7 +373,7 @@ function validerFichiers(liste) {
 }
 
 /**
- * LOT 7 (2/8) : vérifie la liste des photos à supprimer définitivement.
+ * LOT 7 : vérifie la liste des photos à supprimer définitivement.
  * Seules les images de images/<catégorie>/ sont acceptées (jamais un .gitkeep, ni du code).
  */
 function validerSuppressions(liste) {
@@ -390,6 +393,74 @@ function validerSuppressions(liste) {
     vus.add(chemin);
   }
   return [...vus];
+}
+
+/**
+ * LOT 8 (2/9) : vérifie la liste des fiches à supprimer.
+ * Chaque fiche doit préciser ce que deviennent ses photos : "supprimer" (fichiers effacés définitivement)
+ * ou "conserver" (fichiers conservés). Aucun mode par défaut : une demande ambiguë est refusée.
+ */
+function validerSuppressionsFiches(liste) {
+  if (liste === undefined) return [];
+  if (!Array.isArray(liste) || liste.length > MAX_FICHES_SUPPRIMEES) {
+    throw invalide(`Liste de fiches à supprimer invalide (${MAX_FICHES_SUPPRIMEES} fiches maximum par sauvegarde).`);
+  }
+  const vues = new Set();
+  return liste.map((f) => {
+    if (!f || typeof f !== "object") throw invalide("Suppression de fiche invalide.");
+    const { type, cle, photos } = f;
+    if (!TYPES.includes(type)) throw invalide("Suppression de fiche : type inconnu.");
+    if (typeof cle !== "string" || cle.length > 80 || !CLE_VALIDE.test(cle)) {
+      throw invalide("Suppression de fiche : clé invalide (minuscules, chiffres et tirets seulement).");
+    }
+    if (photos !== "supprimer" && photos !== "conserver") {
+      throw invalide('Suppression de fiche : précisez ce que deviennent les photos ("supprimer" ou "conserver").');
+    }
+    const id = `${type}/${cle}`;
+    if (vues.has(id)) throw invalide(`Fiche en double dans les suppressions : ${id}`);
+    vues.add(id);
+    return { type, cle, photos };
+  });
+}
+
+// =====================================================================
+// Noms et liens entre fiches (LOT 8)
+// =====================================================================
+// Même logique que le site (utils.js et data.js) : un lien entre une fiche et un lieu peut être écrit
+// avec la clé ou avec le nom (majuscules, accents et espaces ignorés). Ces fonctions retrouvent la fiche visée.
+
+function normaliser(texteSaisi) {
+  return String(texteSaisi ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .replace(/ß/g, "ss")
+    .replace(/ø/g, "o")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function creerCle(texteSaisi) {
+  return normaliser(texteSaisi).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+const tableValide = (table) => table !== null && typeof table === "object" && !Array.isArray(table);
+
+/** Clé de la fiche de type `type` visée par `ref` (clé ou nom), ou null si aucune ne correspond. */
+function resoudreCle(donnees, type, ref) {
+  const table = donnees[type];
+  if (!tableValide(table)) return null;
+  const cle = creerCle(ref);
+  if (cle && Object.hasOwn(table, cle)) return cle;
+  const recherche = normaliser(ref);
+  if (!recherche) return null;
+  for (const [k, fiche] of Object.entries(table)) {
+    const nom = fiche && typeof fiche === "object" && fiche.nom ? fiche.nom : k;
+    if (normaliser(nom) === recherche) return k;
+  }
+  return null;
 }
 
 // =====================================================================
@@ -523,7 +594,7 @@ function appliquerOperations(donnees, operations, uploads, existants, suppressio
               throw invalide(`Photo « ${photo} » : emplacement non autorisé (attendu : images/<catégorie>/<fichier>).`);
             }
             if (!existantsExacts.has(photo)) throw invalide(`Photo « ${photo} » introuvable dans le dépôt.`);
-            // LOT 7 (3/8) : on n'associe pas une photo que cette même sauvegarde supprime
+            // LOT 7 : on n'associe pas une photo que cette même sauvegarde supprime
             if (suppressions.has(photo)) {
               throw invalide(`Photo « ${photo} » : elle ne peut pas être associée et supprimée dans la même sauvegarde.`);
             }
@@ -549,7 +620,7 @@ function appliquerOperations(donnees, operations, uploads, existants, suppressio
 }
 
 /**
- * LOT 7 (4/8) : suppression DÉFINITIVE de photos (« Supprimer de partout »).
+ * LOT 7 : suppression DÉFINITIVE de photos (« Supprimer de partout »).
  * Pour chaque photo : son chemin est retiré de TOUTES les fiches et de TOUS les lieux qui l'utilisent,
  * et le fichier est effacé du dépôt (il reste dans l'historique Git). Le numéro est retenu dans « _compteurs ».
  * Renvoie { aEffacer: [chemins à effacer], details: [...], resume: [...] }.
@@ -564,7 +635,7 @@ function appliquerSuppressions(donnees, suppressions, existants) {
     const retireeDe = [];
     for (const type of TYPES) {
       const table = donnees[type];
-      if (table === null || typeof table !== "object" || Array.isArray(table)) continue;
+      if (!tableValide(table)) continue;
       const champ = champPhotos(type);
       for (const [cle, fiche] of Object.entries(table)) {
         if (!fiche || typeof fiche !== "object" || !Array.isArray(fiche[champ])) continue;
@@ -593,6 +664,141 @@ function appliquerSuppressions(donnees, suppressions, existants) {
 }
 
 // =====================================================================
+// Suppression de fiches entières (LOT 8)
+// =====================================================================
+
+/**
+ * LOT 8 (3/9) : lit les fiches à supprimer AVANT toute modification des données.
+ * - une fiche introuvable fait refuser la demande ;
+ * - parFiche : photos de chaque fiche (« images » ou « photos »), mémorisées maintenant car la suppression de
+ *   photos retire ensuite leurs chemins de toutes les fiches, y compris de celle-ci ;
+ * - aSupprimer : photos à effacer définitivement (fiches en mode "supprimer"). Si l'une d'elles ne peut pas être
+ *   effacée depuis le site (emplacement ou format non pris en charge), toute la demande est refusée.
+ */
+function collecterPhotosDesFiches(donnees, fiches) {
+  const parFiche = new Map();
+  const aSupprimer = new Set();
+  for (const { type, cle, photos } of fiches) {
+    const table = donnees[type];
+    const fiche = tableValide(table) && Object.hasOwn(table, cle) ? table[cle] : undefined;
+    if (fiche === null || typeof fiche !== "object") {
+      throw conflit(`La fiche « ${type}/${cle} » n'existe pas (ou plus) : rien n'a été supprimé.`);
+    }
+    const brut = fiche[champPhotos(type)];
+    const chemins = [...new Set((Array.isArray(brut) ? brut : []).filter((c) => typeof c === "string" && c !== ""))];
+    parFiche.set(`${type}/${cle}`, chemins);
+
+    if (photos === "supprimer") {
+      for (const chemin of chemins) {
+        if (chemin.includes("..") || !CHEMIN_FICHIER_SUPPRIMABLE.test(chemin)) {
+          throw invalide(
+            `Suppression de la fiche « ${type}/${cle} » avec ses photos refusée : la photo « ${chemin.slice(0, 120)} » ne peut pas être ` +
+            "supprimée depuis le site (emplacement ou format non pris en charge). Choisissez « conserver les photos  ». Rien n'a été supprimé."
+          );
+        }
+        aSupprimer.add(chemin);
+      }
+    }
+  }
+  return { parFiche, aSupprimer };
+}
+
+/**
+ * LOT 8 (4/9) : retire une fiche des listes de liens des autres fiches.
+ * - élément supprimé → retiré des listes (coquillages, fossiles, roches, créatures) de chaque lieu ;
+ * - lieu supprimé → retiré de la liste « lieux » de chaque élément.
+ * À appeler AVANT de retirer la fiche de sa table (la recherche par nom a besoin qu'elle existe encore).
+ * Renvoie la liste des fiches modifiées (« type/clé »).
+ */
+function nettoyerLiens(donnees, type, cle) {
+  const retires = [];
+  if (type === "lieux") {
+    for (const typeElement of TYPES_SPECIMENS) {
+      const table = donnees[typeElement];
+      if (!tableValide(table)) continue;
+      for (const [k, fiche] of Object.entries(table)) {
+        if (!fiche || typeof fiche !== "object" || !Array.isArray(fiche.lieux)) continue;
+        const reste = fiche.lieux.filter((ref) => resoudreCle(donnees, "lieux", ref) !== cle);
+        if (reste.length !== fiche.lieux.length) {
+          fiche.lieux = reste;
+          retires.push(`${typeElement}/${k}`);
+        }
+      }
+    }
+  } else if (tableValide(donnees.lieux)) {
+    for (const [k, lieu] of Object.entries(donnees.lieux)) {
+      if (!lieu || typeof lieu !== "object" || !Array.isArray(lieu[type])) continue;
+      const reste = lieu[type].filter((ref) => resoudreCle(donnees, type, ref) !== cle);
+      if (reste.length !== lieu[type].length) {
+        lieu[type] = reste;
+        retires.push(`lieux/${k}`);
+      }
+    }
+  }
+  return retires;
+}
+
+/** Tous les chemins de photos encore référencés par au moins une fiche ou un lieu. */
+function cheminsReferences(donnees) {
+  const references = new Set();
+  for (const type of TYPES) {
+    const table = donnees[type];
+    if (!tableValide(table)) continue;
+    const champ = champPhotos(type);
+    for (const fiche of Object.values(table)) {
+      if (fiche && typeof fiche === "object" && Array.isArray(fiche[champ])) {
+        for (const chemin of fiche[champ]) references.add(chemin);
+      }
+    }
+  }
+  return references;
+}
+
+/**
+ * LOT 8 (5/9) : supprime les fiches demandées et nettoie les liens. Les photos des fiches en mode "supprimer"
+ * ont déjà été traitées par appliquerSuppressions ; celles du mode "conserver" restent intactes (leurs fichiers
+ * ne sont jamais touchés). Renvoie { details, resume }.
+ */
+function supprimerFiches(donnees, fiches, photosParFiche) {
+  const details = [];
+  for (const { type, cle, photos } of fiches) {
+    const table = donnees[type];
+    const fiche = table[cle];
+    const nom = typeof fiche.nom === "string" && fiche.nom ? fiche.nom : cle;
+    const liensRetires = nettoyerLiens(donnees, type, cle);
+    delete table[cle];
+    details.push({
+      type, cle, nom, photos,
+      cheminsPhotos: photosParFiche.get(`${type}/${cle}`) ?? [],
+      liensRetires,
+      photosOrphelines: [],
+    });
+  }
+
+  // Photos conservées qui ne sont plus liées à aucune fiche : leur fichier reste dans le dépôt mais n'apparaît plus.
+  const references = cheminsReferences(donnees);
+  const resume = [];
+  for (const d of details) {
+    if (d.photos === "conserver") d.photosOrphelines = d.cheminsPhotos.filter((c) => !references.has(c));
+    const n = d.cheminsPhotos.length;
+    let ligne = `Fiche supprimée : ${d.type}/${d.cle} (« ${d.nom} »)`;
+    if (!n) {
+      ligne += " (elle n'avait aucune photo)";
+    } else if (d.photos === "supprimer") {
+      ligne += ` avec ses ${n} photo(s) (suppression définitive, voir plus haut)`;
+    } else {
+      ligne += `, ${n} photo(s) conservée(s)`;
+      if (d.photosOrphelines.length) {
+        ligne += ` dont ${d.photosOrphelines.length} ne sont plus liées à aucune fiche (fichiers conservés, invisibles sur le site) : ${d.photosOrphelines.join(", ")}`;
+      }
+    }
+    if (d.liensRetires.length) ligne += ` ; liens retirés dans : ${d.liensRetires.join(", ")}`;
+    resume.push(ligne + ".");
+  }
+  return { details, resume };
+}
+
+// =====================================================================
 // Sauvegarde
 // =====================================================================
 
@@ -613,7 +819,7 @@ async function creerCommit(env, tete, nouveauJson, uploads, aEffacer, resume) {
         { path: FICHIER_DONNEES, contents: versBase64(nouveauJson) },
         ...uploads.map((u) => ({ path: u.chemin, contents: u.contenu })),
       ],
-      // LOT 7 (5/8) : fichiers effacés dans le MÊME commit que la mise à jour du JSON
+      // LOT 7 : fichiers effacés dans le MÊME commit que la mise à jour du JSON
       ...(aEffacer.length ? { deletions: aEffacer.map((chemin) => ({ path: chemin })) } : {}),
     },
   };
@@ -642,30 +848,48 @@ async function traiterSauvegarde(request, env, essai) {
 
   const { baseOid, modification } = envoi ?? {};
   if (typeof baseOid !== "string" || !/^[0-9a-f]{40}$/.test(baseOid)) throw invalide("Identifiant de version (baseOid) manquant ou invalide.");
-  // LOT 7 (6/8) : la liste d'opérations peut être vide si la sauvegarde ne contient que des suppressions
+  // La liste d'opérations peut être vide si la sauvegarde ne contient que des suppressions
   if (!Array.isArray(modification?.operations) || modification.operations.length > 20) {
     throw invalide("Liste d'opérations invalide.");
   }
   const operations = modification.operations.map(validerOperation);
   const uploads = validerFichiers(modification.fichiers ?? []);
-  const suppressions = validerSuppressions(modification.suppressionsFichiers);
-  if (operations.length === 0 && suppressions.length === 0) throw invalide("Aucune opération ni suppression à enregistrer.");
-  const ensembleSuppressions = new Set(suppressions);
-  const ajouteEtSupprime = uploads.find((u) => ensembleSuppressions.has(u.chemin));
-  if (ajouteEtSupprime) throw invalide(`Photo « ${ajouteEtSupprime.chemin} » : elle ne peut pas être ajoutée et supprimée dans la même sauvegarde.`);
+  const suppressionsDemandees = validerSuppressions(modification.suppressionsFichiers);
+  // LOT 8 (6/9)
+  const fichesASupprimer = validerSuppressionsFiches(modification.suppressionsFiches);
+  if (operations.length === 0 && suppressionsDemandees.length === 0 && fichesASupprimer.length === 0) {
+    throw invalide("Aucune opération, suppression de photo ni suppression de fiche à enregistrer.");
+  }
+  const idsSupprimes = new Set(fichesASupprimer.map((f) => `${f.type}/${f.cle}`));
+  const chevauchement = operations.find((op) => idsSupprimes.has(`${op.type}/${op.cle}`));
+  if (chevauchement) {
+    throw invalide(`La fiche « ${chevauchement.type}/${chevauchement.cle} » ne peut pas être modifiée et supprimée dans la même sauvegarde.`);
+  }
 
   // État actuel du dépôt
   const { oid: tete, fichiers: existants } = await lireEtatDepot(env);
   const donnees = await lireJsonA(env, tete);
 
-  // LOT 7 (7/8) : une suppression définitive est refusée si le dépôt a changé depuis l'ouverture du formulaire
+  // Une suppression définitive (photo ou fiche) est refusée si le dépôt a changé depuis l'ouverture du formulaire
   // (plus strict que pour une simple modification : on ne supprime jamais « à l'aveugle »).
-  if (suppressions.length && baseOid !== tete) {
+  // LOT 8 (7/9) : même règle pour les fiches. Ce que la personne a vu dans la fenêtre de confirmation est donc
+  // exactement ce qui est supprimé.
+  if ((suppressionsDemandees.length || fichesASupprimer.length) && baseOid !== tete) {
     throw conflit(
-      "Le dépôt a changé depuis l'ouverture du formulaire : par précaution, une suppression définitive de photo est refusée. " +
+      "Le dépôt a changé depuis l'ouverture du formulaire : par précaution, une suppression définitive (photo ou fiche) est refusée. " +
       "Rien n'a été enregistré ni supprimé. Rechargez la page d'édition, vérifiez la fiche, puis recommencez."
     );
   }
+
+  // LOT 8 (8/9) : photos à effacer = photos demandées + photos des fiches supprimées en mode "supprimer"
+  const { parFiche, aSupprimer } = collecterPhotosDesFiches(donnees, fichesASupprimer);
+  const suppressions = [...new Set([...suppressionsDemandees, ...aSupprimer])];
+  if (suppressions.length > MAX_SUPPRESSIONS_TOTAL) {
+    throw invalide(`Trop de photos à supprimer d'un coup (${suppressions.length}, ${MAX_SUPPRESSIONS_TOTAL} maximum). Rien n'a été supprimé.`);
+  }
+  const ensembleSuppressions = new Set(suppressions);
+  const ajouteEtSupprime = uploads.find((u) => ensembleSuppressions.has(u.chemin));
+  if (ajouteEtSupprime) throw invalide(`Photo « ${ajouteEtSupprime.chemin} » : elle ne peut pas être ajoutée et supprimée dans la même sauvegarde.`);
 
   // Le dépôt a-t-il changé depuis l'ouverture du formulaire ?
   const fusion = baseOid !== tete;
@@ -682,9 +906,11 @@ async function traiterSauvegarde(request, env, essai) {
   verifierCollisions(uploads, existants);
   verifierCompteurs(donnees, uploads);
   const resume = appliquerOperations(donnees, operations, uploads, existants, ensembleSuppressions);
-  // LOT 7 (8/8)
   const suppr = appliquerSuppressions(donnees, suppressions, existants);
   resume.push(...suppr.resume);
+  // LOT 8 (9/9) : les fiches sont retirées APRÈS les photos (voir supprimerFiches)
+  const fiches = supprimerFiches(donnees, fichesASupprimer, parFiche);
+  resume.push(...fiches.resume);
   const nouveauJson = JSON.stringify(donnees, null, 2) + "\n";
 
   if (essai) {
@@ -692,6 +918,7 @@ async function traiterSauvegarde(request, env, essai) {
       ok: true, essai: true, fusion, resume,
       fichiers: uploads.map((u) => ({ chemin: u.chemin, octets: u.octets })),
       suppressions: suppr.details,
+      fichesSupprimees: fiches.details,
       message: "Essai réussi : toutes les vérifications sont passées. RIEN n'a été enregistré ni supprimé.",
     };
   }
@@ -699,6 +926,7 @@ async function traiterSauvegarde(request, env, essai) {
   return {
     ok: true, essai: false, fusion, resume, oid: commit.oid, url: commit.url,
     suppressions: suppr.details,
+    fichesSupprimees: fiches.details,
     message: "Enregistré dans GitHub. Le site sera à jour après le déploiement de GitHub Pages (1 à 2 minutes).",
   };
 }
