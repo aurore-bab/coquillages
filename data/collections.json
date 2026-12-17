@@ -38,26 +38,6 @@
         "nom_scientifique": "Conus ventricosus"
       },
       "wiki": []
-    },
-    "coquillage-test": {
-      "nom": "coquillage test",
-      "images": [
-        "images/lieux/ile-de-la-reunion_2.jpg",
-        "images/coquillages/coquillage-test_2.jpg"
-      ],
-      "lieux": [
-        "enndroit-random",
-        "ile-de-la-reunion",
-        "plage-de-sable-blanc",
-        "lieu-exemple1"
-      ],
-      "caracteristiques": {
-        "couleur": "",
-        "fun_facts": "",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": []
     }
   },
   "fossiles": {
@@ -103,9 +83,7 @@
   "roches": {
     "granite": {
       "nom": "Granite (exemple)",
-      "images": [
-        "images/lieux/ile-de-la-reunion_2.jpg"
-      ],
+      "images": [],
       "lieux": [
         "ile-de-la-reunion"
       ],
@@ -148,7 +126,6 @@
     "kayouuuuu": {
       "nom": "kayouuuuu",
       "images": [
-        "images/lieux/ile-de-la-reunion_2.jpg",
         "images/roches/kayouuuuu_1.jpg"
       ],
       "lieux": [
@@ -226,7 +203,6 @@
       "fossiles": [],
       "roches": [],
       "photos": [
-        "images/lieux/ile-de-la-reunion_2.jpg",
         "images/coquillages/coquillage-test_1.jpg",
         "images/roches/kayouuuuu_1.jpg"
       ],
@@ -257,9 +233,7 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [
-        "images/coquillages/coquillage-test_2.jpg"
-      ],
+      "photos": [],
       "commentaires": "",
       "coordonnees": {
         "lat": 49.399217,
@@ -272,9 +246,7 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [
-        "images/coquillages/coquillage-test_2.jpg"
-      ],
+      "photos": [],
       "commentaires": "",
       "coordonnees": null
     }
@@ -312,6 +284,7 @@
   "_compteurs": {
     "coquillages/coquillage-test": 3,
     "lieux/lieu-essai-de-suppression": 1,
-    "lieux/lieu-exemple": 1
+    "lieux/lieu-exemple": 1,
+    "lieux/ile-de-la-reunion": 2
   }
 }
