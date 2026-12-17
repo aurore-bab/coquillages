@@ -77,11 +77,16 @@
     },
     "coquillage-test": {
       "nom": "coquillage test",
-      "images": [],
+      "images": [
+        "images/coquillages/coquillage-test_3.jpg",
+        "images/lieux/ile-de-la-reunion_2.jpg",
+        "images/coquillages/coquillage-test_2.jpg"
+      ],
       "lieux": [
         "enndroit-random",
         "ile-de-la-reunion",
-        "plage-de-sable-blanc"
+        "plage-de-sable-blanc",
+        "lieu-exemple1"
       ],
       "caracteristiques": {
         "couleur": "",
@@ -250,7 +255,9 @@
         "ammonite"
       ],
       "roches": [],
-      "photos": [],
+      "photos": [
+        "images/coquillages/coquillage-test_3.jpg"
+      ],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
       "coordonnees": {
         "lat": 4.76,
@@ -267,7 +274,8 @@
       "photos": [
         "images/lieux/ile-de-la-reunion_2.jpg",
         "images/coquillages/coquillage-test_1.jpg",
-        "images/roches/kayouuuuu_1.jpg"
+        "images/roches/kayouuuuu_1.jpg",
+        "images/coquillages/coquillage-test_3.jpg"
       ],
       "commentaires": "Papa et Maman y sont allés en vacances et ils m'ont ramené des coquillages - papa de ses voyages d'affaires et maman est allé à la plage exprès pour m'en trouver.",
       "coordonnees": {
@@ -312,7 +320,8 @@
       "roches": [],
       "creatures": [],
       "photos": [
-        "images/coquillages/coquillage-test_2.jpg"
+        "images/coquillages/coquillage-test_2.jpg",
+        "images/coquillages/coquillage-test_3.jpg"
       ],
       "commentaires": "",
       "coordonnees": null
