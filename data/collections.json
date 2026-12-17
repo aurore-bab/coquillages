@@ -162,6 +162,19 @@
         "lat": 50.871267,
         "lng": 1.58235
       }
+    },
+    "faxe-limestone-quarry": {
+      "nom": "Faxe Limestone Quarry",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Voyage au Dannemark (2025) avec les Chareyres de la montagne et les parents (Fleur avait une compétition de voile) et sur la deuxième semaine, que avec les parents et Anatole. Je suis allée seule voir cet endroit, beau musée, carrière historique de craie, avec plein de fossiles, ancienne barrière de corail, j'ai trouvé beaucoup de choses.",
+      "coordonnees": {
+        "lat": 55.260116,
+        "lng": 12.123533
+      }
     }
   },
   "creatures": {
