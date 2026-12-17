@@ -273,6 +273,19 @@
         "lat": -22.893002,
         "lng": -41.882137
       }
+    },
+    "costa-rica": {
+      "nom": "Costa Rica",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Molène, la fille de Gwen, a ramené plein de coquillage de leur voyage et m'en a donné un paquet, du côté Pacifique.",
+      "coordonnees": {
+        "lat": 9.177211,
+        "lng": -84.17957
+      }
     }
   },
   "creatures": {
