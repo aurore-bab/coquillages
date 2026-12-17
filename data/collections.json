@@ -22,7 +22,9 @@
     "ammonite": {
       "nom": "Ammonite",
       "images": [],
-      "lieux": [],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
       "caracteristiques": {
         "couleur": "",
         "fun_facts": "",
