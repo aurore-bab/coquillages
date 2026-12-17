@@ -361,6 +361,19 @@
         "lat": 57.224367,
         "lng": -3.937976
       }
+    },
+    "portsmouth": {
+      "nom": "Portsmouth",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Voyage scolaire en Angleterre, avec Eloise. Ramassé une géode sur la plage sur le premier jour.",
+      "coordonnees": {
+        "lat": 50.766778,
+        "lng": -1.040436
+      }
     }
   },
   "creatures": {
