@@ -247,6 +247,19 @@
         "lat": 43.327,
         "lng": 5.156
       }
+    },
+    "oman": {
+      "nom": "Oman",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Fleur y a fait un championnat du Monde en 2021 et elle m'en a rapporté un petit pot de sable et un coquillage peigne.",
+      "coordonnees": {
+        "lat": 23.603884,
+        "lng": 58.401105
+      }
     }
   },
   "creatures": {
