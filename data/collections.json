@@ -47,6 +47,19 @@
         "lat": 49.473802,
         "lng": 0.114571
       }
+    },
+    "falaises-d-etretat": {
+      "nom": "Falaises d'Etretat",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Première visite avec maman, ramassage de pierres interdites, mais j'en ai pris une quand même (géode blanche). \nRevisité avec Fragiskos en 2026, lui avait pris des photos et mio ramassé LE caillou qu'il fallait, une superbe géode rose pale avec des sphères épaisses.",
+      "coordonnees": {
+        "lat": 49.709081,
+        "lng": 0.202025
+      }
     }
   },
   "creatures": {
