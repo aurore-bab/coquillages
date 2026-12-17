@@ -286,6 +286,19 @@
         "lat": 9.177211,
         "lng": -84.17957
       }
+    },
+    "corfu-grece": {
+      "nom": "Corfu - Grèce",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Voyage en Grèce, 2016 (à vérifier pour l'année)",
+      "coordonnees": {
+        "lat": 39.57,
+        "lng": 19.83
+      }
     }
   },
   "creatures": {
