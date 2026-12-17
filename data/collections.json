@@ -319,6 +319,18 @@
       ],
       "commentaires": "",
       "coordonnees": null
+    },
+    "lieu-essai-de-suppression": {
+      "nom": "lieu essai de suppression",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/lieu-essai-de-suppression_1.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
