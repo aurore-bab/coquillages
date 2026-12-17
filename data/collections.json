@@ -36,19 +36,6 @@
         "lat": -21.271203,
         "lng": 55.56484
       }
-    },
-    "plage-test": {
-      "nom": "plage test",
-      "coquillages": [],
-      "fossiles": [],
-      "roches": [],
-      "creatures": [],
-      "photos": [],
-      "commentaires": "",
-      "coordonnees": {
-        "lat": 7.602108,
-        "lng": 80.6717
-      }
     }
   },
   "creatures": {},
