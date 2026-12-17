@@ -335,6 +335,19 @@
         "lat": 38.560623,
         "lng": -9.473506
       }
+    },
+    "senegal": {
+      "nom": "Sénégal",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Coquillage ramenés par maman d'un voyage qu'elle a fait avec papa.",
+      "coordonnees": {
+        "lat": 14.175991,
+        "lng": -17.330742
+      }
     }
   },
   "creatures": {
