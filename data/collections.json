@@ -60,6 +60,19 @@
         "lat": 49.709081,
         "lng": 0.202025
       }
+    },
+    "falaise-des-vaches-noires": {
+      "nom": "Falaise des Vaches Noires",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "première visite avec maman, fossiles ramassés, pas très fascinants mais super cools quand même.\nDeuxième visite ave Fragiskos, 2026, plain plein plein de fossiles, amonnites, oursins, huites, homard, moule. Rencontre avec un mec en M2 paléontologie qui a passé plein de temps à expliquer des choses sur ces falaises.\n\n- zone : 70km des terres il y a des millions d'années\n- étoile de mer : un des fossiles les plus rares\n- plus probable de trouver des fossiles terrestres \n- on peut trouver : dents de requin, crocodile, oursins,",
+      "coordonnees": {
+        "lat": 49.307292,
+        "lng": -0.065411
+      }
     }
   },
   "creatures": {
