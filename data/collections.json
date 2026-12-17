@@ -34,6 +34,19 @@
         "lat": -21.271203,
         "lng": 55.56484
       }
+    },
+    "le-havre": {
+      "nom": "Le Havre",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Plage visitée aux alentours de 2012 (?) à vérifier.\nPuis de nouveau avec Fragiskos en 2026 lors du road trip, on y a vu une compétition de pêcheurs et on a mangé un super petit dej avec des restes de chicken tenders et pain croissant nutella. miam",
+      "coordonnees": {
+        "lat": 49.473802,
+        "lng": 0.114571
+      }
     }
   },
   "creatures": {
