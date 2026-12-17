@@ -98,20 +98,7 @@
       "coordonnees": null
     }
   },
-  "creatures": {
-    "essai-d": {
-      "nom": "Essai D",
-      "images": [],
-      "lieux": [],
-      "caracteristiques": {
-        "couleur": "",
-        "fun_facts": "",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": []
-    }
-  },
+  "creatures": {},
   "_compteurs": {
     "coquillages/coquillage-test": 3,
     "lieux/lieu-essai-de-suppression": 1,
