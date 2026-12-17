@@ -239,6 +239,23 @@
       },
       "wiki": [],
       "composition": ""
+    },
+    "essai-b": {
+      "nom": "Essai B",
+      "images": [
+        "images/lieux/lieu-essai-de-suppression_1.jpg"
+      ],
+      "lieux": [
+        "lieu-essai-de-suppression"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
     }
   },
   "lieux": {
