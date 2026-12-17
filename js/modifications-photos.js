@@ -1,5 +1,5 @@
 // modifications-photos.js — Nommage des fichiers et préparation des changements de photos.
-// N'enregistre rien : prépare la liste de chemins pour le JSON et les fichiers à envoyer.
+// N'enregistre rien : prépare la liste de chemins pour le JSON et les fichiers à envoyer ou à supprimer.
 
 import { verifierImageFinale, ErreurImage, EXTENSION_FINALE } from "./images.js";
 
@@ -34,12 +34,14 @@ export function collecterCheminsConnus(base, fichiersConnus = []) {
 
 /**
  * Donne un chemin à chaque nouvelle photo : images/<type>/<cle>_<n>.jpg
- * n commence au-dessus du plus grand numéro connu pour cette clé,
- * donc aucun fichier connu ne peut être écrasé.
+ * n commence au-dessus du plus grand numéro connu pour cette clé (fichiers présents ET numéros déjà
+ * supprimés, retenus dans « compteurs »), donc un nom connu ou déjà utilisé n'est jamais réattribué.
+ * compteurs = { "coquillages/buccin": 3, … } (clé « _compteurs » de collections.json).
  */
-export function attribuerChemins({ type, cle, entrees, occupes }) {
+export function attribuerChemins({ type, cle, entrees, occupes, compteurs = {} }) {
   const prefixe = `images/${type}/${cle}_`;
-  let dernier = 0;
+  const retenu = compteurs?.[`${type}/${cle}`];
+  let dernier = Number.isSafeInteger(retenu) ? retenu : 0;
   for (const chemin of occupes) {
     if (!chemin.startsWith(prefixe)) continue;
     const m = /^(\d+)\.[a-z0-9]+$/.exec(chemin.slice(prefixe.length));
@@ -59,9 +61,12 @@ export function attribuerChemins({ type, cle, entrees, occupes }) {
  *   leur chemin est simplement ajouté à la liste de la fiche.
  * - Une NOUVELLE photo peut être rattachée à des lieux (entree.lieux) : le fichier n'est envoyé qu'une fois,
  *   et chaque lieu choisi recevra seulement son chemin (voir fusionnerPhotos).
+ * - Une photo supprimée « de cette fiche seulement » quitte simplement la liste ; le fichier reste.
+ * - Une photo supprimée « de partout » est en plus placée dans `suppressionsFichiers` : le backend effacera
+ *   le fichier et retirera son chemin de TOUTES les fiches et de TOUS les lieux.
  * Re-vérifie chaque nouvelle image (≤ 300 Ko, JPEG) : lève une ErreurImage sinon.
  */
-export async function preparerPhotos({ base, type, cle, entrees, initiales, fichiersConnus = [] }) {
+export async function preparerPhotos({ base, type, cle, entrees, initiales, fichiersConnus = [], compteurs = {} }) {
   const nouvelles = entrees.filter((e) => e.genre === "nouveau");
   if (nouvelles.length > MAX_NOUVELLES) {
     throw new ErreurImage(`Trop de nouvelles photos (${MAX_NOUVELLES} maximum par sauvegarde).`);
@@ -69,7 +74,7 @@ export async function preparerPhotos({ base, type, cle, entrees, initiales, fich
   for (const entree of nouvelles) await verifierImageFinale(entree.blob);
 
   const occupes = collecterCheminsConnus(base, fichiersConnus);
-  const avecChemins = attribuerChemins({ type, cle, entrees, occupes });
+  const avecChemins = attribuerChemins({ type, cle, entrees, occupes, compteurs });
   const liste = avecChemins.filter((e) => !e.supprime).map((e) => e.chemin);
   const fichiers = avecChemins
     .filter((e) => e.genre === "nouveau")
@@ -87,7 +92,9 @@ export async function preparerPhotos({ base, type, cle, entrees, initiales, fich
   const rattachements = [...parLieu].map(([lieuCle, chemins]) => ({ lieuCle, chemins }));
   const nomLieu = (lieuCle) => base.obtenir("lieux", lieuCle)?.nom ?? lieuCle;
 
-  const retirees = avecChemins.filter((e) => e.supprime);
+  const retirees = avecChemins.filter((e) => e.supprime && e.portee !== "partout");
+  const supprimeesPartout = avecChemins.filter((e) => e.supprime && e.portee === "partout");
+  const suppressionsFichiers = supprimeesPartout.map((e) => e.chemin);
   const associees = avecChemins.filter((e) => e.genre === "association" && !e.supprime);
   const resume = [];
   if (fichiers.length) resume.push(`Photos ajoutées : ${fichiers.map((f) => f.chemin).join(", ")}.`);
@@ -103,15 +110,20 @@ export async function preparerPhotos({ base, type, cle, entrees, initiales, fich
   if (retirees.length) {
     resume.push(`Photos retirées de la fiche : ${retirees.map((e) => e.chemin).join(", ")} (les fichiers restent dans le dépôt).`);
   }
-  if (!fichiers.length && !associees.length && !retirees.length && JSON.stringify(liste) !== JSON.stringify(initiales)) {
+  if (supprimeesPartout.length) {
+    resume.push(`Photos supprimées définitivement (fichier et toutes les associations) : ${suppressionsFichiers.join(", ")}.`);
+  }
+  if (!fichiers.length && !associees.length && !retirees.length && !supprimeesPartout.length
+      && JSON.stringify(liste) !== JSON.stringify(initiales)) {
     resume.push("Ordre des photos modifié.");
   }
-  return { champ: nomChampPhotos(type), liste, fichiers, rattachements, resume };
+  return { champ: nomChampPhotos(type), liste, fichiers, rattachements, suppressionsFichiers, resume };
 }
 
 /**
  * Ajoute les changements de photos à la modification préparée par preparerModification().
  * Résultat : la fiche porte la nouvelle liste de chemins ; modification.fichiers contient les images ;
+ * modification.suppressionsFichiers contient les photos à supprimer définitivement ;
  * chaque lieu choisi reçoit le chemin des photos rattachées dans sa liste « photos »
  * (opération « modifier » pour un lieu existant, ou ajout à la fiche d'un lieu en cours de création).
  */
@@ -124,6 +136,7 @@ export function fusionnerPhotos(modification, { type, cle, prep, base }) {
   if (operation.action === "creer") operation.fiche[prep.champ] = prep.liste;
   else operation.valeurs[prep.champ] = prep.liste;
   modification.fichiers = prep.fichiers;
+  if (prep.suppressionsFichiers?.length) modification.suppressionsFichiers = prep.suppressionsFichiers;
   modification.resume.push(...prep.resume);
 
   for (const { lieuCle, chemins } of prep.rattachements ?? []) {
