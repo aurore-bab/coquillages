@@ -123,6 +123,19 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "terrier-d-animal": {
+      "nom": "Terrier d'animal",
+      "images": [],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {},
