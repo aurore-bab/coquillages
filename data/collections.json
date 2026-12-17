@@ -39,23 +39,6 @@
       },
       "wiki": []
     },
-    "blablabla": {
-      "nom": "blablabla",
-      "images": [
-        "images/lieux/lieu-exemple_1.jpg"
-      ],
-      "lieux": [
-        "lieu-exemple1",
-        "lieu-exemple"
-      ],
-      "caracteristiques": {
-        "couleur": "",
-        "fun_facts": "",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": []
-    },
     "coquillage-test": {
       "nom": "coquillage test",
       "images": [
@@ -165,7 +148,6 @@
     "kayouuuuu": {
       "nom": "kayouuuuu",
       "images": [
-        "images/lieux/lieu-exemple_1.jpg",
         "images/lieux/ile-de-la-reunion_2.jpg",
         "images/roches/kayouuuuu_1.jpg"
       ],
@@ -214,7 +196,6 @@
       ],
       "roches": [],
       "photos": [
-        "images/lieux/lieu-exemple_1.jpg",
         "images/roches/kayouuuuu_1.jpg"
       ],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
@@ -330,6 +311,7 @@
   },
   "_compteurs": {
     "coquillages/coquillage-test": 3,
-    "lieux/lieu-essai-de-suppression": 1
+    "lieux/lieu-essai-de-suppression": 1,
+    "lieux/lieu-exemple": 1
   }
 }
