@@ -83,7 +83,8 @@
       "nom": "Crabe",
       "images": [],
       "lieux": [
-        "cap-gris-nez"
+        "faxe-limestone-quarry",
+        "carry-le-rouet"
       ],
       "caracteristiques": {
         "couleur": "",
@@ -233,6 +234,16 @@
         "lat": 55.260116,
         "lng": 12.123533
       }
+    },
+    "carry-le-rouet": {
+      "nom": "Carry-le-Rouet",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
