@@ -101,9 +101,9 @@ function blobVersBase64(blob) {
 /**
  * Envoie la modification au backend.
  * baseOid = identifiant de la version du dépôt sur laquelle le formulaire s'est basé.
- * Renvoie { oid, url, fusion, suppressions } UNIQUEMENT si un commit a été créé.
- * `suppressions` = la liste des suppressions définitives CONFIRMÉES par le backend (à comparer avec
- * celles qui ont été demandées).
+ * Renvoie { oid, url, fusion, suppressions, fichesSupprimees } UNIQUEMENT si un commit a été créé.
+ * `suppressions` et `fichesSupprimees` = ce que le backend a CONFIRMÉ avoir supprimé (à comparer avec
+ * ce qui a été demandé : on n'annonce jamais une suppression que le backend n'a pas confirmée).
  */
 export async function sauvegarder({ motDePasse, baseOid, modification }) {
   const fichiers = [];
@@ -113,6 +113,9 @@ export async function sauvegarder({ motDePasse, baseOid, modification }) {
   const corpsModification = { operations: modification.operations, fichiers };
   if (modification.suppressionsFichiers?.length) {
     corpsModification.suppressionsFichiers = modification.suppressionsFichiers;
+  }
+  if (modification.suppressionsFiches?.length) {
+    corpsModification.suppressionsFiches = modification.suppressionsFiches;
   }
   const reponse = await appeler("/sauvegarder", {
     methode: "POST", motDePasse, ecriture: true,
@@ -128,5 +131,6 @@ export async function sauvegarder({ motDePasse, baseOid, modification }) {
     url: reponse.url,
     fusion: reponse.fusion === true,
     suppressions: Array.isArray(reponse.suppressions) ? reponse.suppressions : [],
+    fichesSupprimees: Array.isArray(reponse.fichesSupprimees) ? reponse.fichesSupprimees : [],
   };
 }

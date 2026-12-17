@@ -4,6 +4,7 @@
 //
 // Déroulement : mot de passe → lecture des données LES PLUS RÉCENTES via le backend
 //               → formulaire → sauvegarde (un seul commit GitHub).
+// Une fiche existante peut aussi être SUPPRIMÉE (zone en bas du formulaire, avec confirmation).
 
 import { initialiserNavigation } from "./navigation.js";
 import { BaseDeDonnees } from "./data.js";
@@ -14,8 +15,10 @@ import { validerFormulaire } from "./validation.js";
 import { lireValeursInitiales, aDesChangements, preparerModification } from "./modifications.js";
 import { creerGestionPhotos } from "./gestion-photos.js";
 import { creerSelectionPhotosLieux } from "./selection-photos-lieux.js";
-import { preparerPhotos, fusionnerPhotos } from "./modifications-photos.js";
-import { construireIndexPhotos, autresFichesUtilisant } from "./photos-partagees.js";
+import { preparerPhotos, fusionnerPhotos, listerPhotosExistantes } from "./modifications-photos.js";
+import { construireIndexPhotos, autresFichesUtilisant, CATEGORIES } from "./photos-partagees.js";
+import { lieuxDuSpecimen, specimensDuLieu, TYPES_SPECIMENS } from "./relations.js";
+import { demanderSuppressionFiche } from "./confirmation-fiche.js";
 import { ErreurImage } from "./images.js";
 import { creerBarreActions, creerListeLiens } from "./fiche-commun.js";
 import {
@@ -160,7 +163,7 @@ function construirePage(type, objet, contexte) {
   const form = formulaire.element;
 
   // ----- Section photos, insérée sous le champ Nom -----
-  // Index « photo → fiches qui l'utilisent » : sert à la fenêtre de confirmation d'une suppression.
+  // Index « photo → fiches qui l'utilisent » : sert aux fenêtres de confirmation (photo, fiche).
   const indexPhotos = construireIndexPhotos(base);
   const photos = creerGestionPhotos({
     type, objet,
@@ -377,6 +380,190 @@ function construirePage(type, objet, contexte) {
     }));
     racine.replaceChildren(...blocs);
     titreSucces.focus();
+  }
+
+  // ----- Suppression de la fiche entière (fiche existante seulement) -----
+  if (!creation) {
+    /** Nom lisible d'une fiche à partir de « type/clé » (ex. « coquillages/buccin »). */
+    const nomDe = (id) => {
+      const i = id.indexOf("/");
+      const fiche = i > 0 ? base.obtenir(id.slice(0, i), id.slice(i + 1)) : null;
+      return fiche ? `${fiche.nom} (${(CATEGORIES[fiche.type] ?? fiche.type).toLowerCase()})` : id;
+    };
+    /** Photos de la fiche, avec les AUTRES fiches et lieux qui les utilisent. */
+    const infosPhotos = () => [...new Set(listerPhotosExistantes(objet, type))]
+      .map((chemin) => ({ chemin, autres: autresFichesUtilisant(indexPhotos, chemin, objet) }));
+    /** Fiches dont le lien avec celle-ci sera nettoyé. */
+    const fichesLiees = () => {
+      if (type === "lieux") {
+        return TYPES_SPECIMENS.flatMap((t) => specimensDuLieu(base, objet, t)).map((r) => r.objet).filter(Boolean);
+      }
+      return lieuxDuSpecimen(base, objet).map((r) => r.objet).filter(Boolean);
+    };
+
+    const boutonSupprimerFiche = creerElement("button", {
+      classe: "bouton bouton-danger-plein", texte: "Supprimer cette fiche", attrs: { type: "button" },
+    });
+    const statutSuppression = creerElement("div", { attrs: { "aria-live": "polite" } });
+    racine.append(creerElement("section", { classe: "zone-danger", attrs: { "aria-labelledby": "titre-zone-danger" } }, [
+      creerElement("h2", { texte: "Supprimer cette fiche", attrs: { id: "titre-zone-danger" } }),
+      creerElement("p", {
+        classe: "note",
+        texte: "Supprime la fiche entière. Une fenêtre vous demandera ce que deviennent ses photos. " +
+               "Contrairement aux autres modifications, la suppression est immédiate après confirmation : elle n'attend pas « Sauvegarder ».",
+      }),
+      boutonSupprimerFiche,
+      statutSuppression,
+    ]));
+
+    function occuperPourSuppression(actif) {
+      boutonSupprimerFiche.disabled = actif || etat.termine;
+      boutonSauver.disabled = actif || etat.termine;
+      boutonAnnuler.disabled = actif;
+      form.setAttribute("aria-busy", String(actif));
+      if (actif) boutonSupprimerFiche.replaceChildren(creerSpinner(), " Suppression en cours…");
+      else boutonSupprimerFiche.replaceChildren("Supprimer cette fiche");
+    }
+
+    /** Écran affiché UNIQUEMENT quand le backend a confirmé la suppression de la fiche. */
+    function afficherFicheSupprimee(resultat, confirmee, mode, photosFiche) {
+      photos.abandonner();
+      etat.modifie = false;
+      etat.termine = true;
+      document.title = "Fiche supprimée — Coquillages";
+
+      const titreSucces = creerElement("h1", { texte: "Fiche supprimée", attrs: { tabindex: "-1" } });
+      const categorie = (CATEGORIES[type] ?? type).toLowerCase();
+      const blocs = [
+        titreSucces,
+        creerElement("p", {
+          classe: "message message--succes", attrs: { role: "status" },
+          texte: `« ${confirmee.nom} » (${categorie}) a été supprimée de GitHub (version ${resultat.oid.slice(0, 7)}). ` +
+                 "Le site publié se met à jour après le déploiement de GitHub Pages (1 à 2 minutes) : " +
+                 "pendant ce temps, la fiche peut encore y apparaître.",
+        }),
+      ];
+
+      const chemins = photosFiche.map((p) => p.chemin);
+      if (mode === "supprimer" && chemins.length) {
+        // Photos supprimées définitivement : on n'annonce que celles que le backend a confirmées.
+        const confirmees = new Map(resultat.suppressions.map((s) => [s.chemin, s]));
+        const ok = chemins.filter((c) => confirmees.has(c));
+        const manquantes = chemins.filter((c) => !confirmees.has(c));
+        if (ok.length) {
+          blocs.push(
+            creerElement("p", {
+              classe: "note",
+              texte: ok.length === 1
+                ? "Une photo a été supprimée définitivement (le fichier reste dans l'historique Git) :"
+                : `${ok.length} photos ont été supprimées définitivement (les fichiers restent dans l'historique Git) :`,
+            }),
+            creerListeLiens(ok.map((chemin) => {
+              const s = confirmees.get(chemin);
+              const autres = (s.retireeDe ?? []).filter((id) => id !== `${type}/${objet.cle}`).map(nomDe);
+              return {
+                texte: `${chemin} — ${s.fichierSupprime ? "fichier effacé" : "fichier déjà absent du dépôt"}` +
+                       (autres.length ? `, retirée aussi de : ${autres.join(", ")}` : ""),
+              };
+            }))
+          );
+        }
+        if (manquantes.length) {
+          blocs.push(creerElement("p", {
+            classe: "message message--erreur", attrs: { role: "alert" },
+            texte: "Attention : la suppression définitive de " + manquantes.join(", ") + " n'a pas été confirmée par le backend : " +
+                   "les fichiers sont probablement toujours dans le dépôt (vérifiez le dossier images/).",
+          }));
+        }
+      } else if (mode === "conserver" && chemins.length) {
+        blocs.push(creerElement("p", {
+          classe: "note",
+          texte: `${chemins.length} ${chemins.length > 1 ? "photos sont conservées" : "photo est conservée"} : ` +
+                 `${chemins.length > 1 ? "leurs fichiers restent" : "son fichier reste"} dans le dépôt.`,
+        }));
+        const orphelines = confirmee.photosOrphelines ?? [];
+        if (orphelines.length) {
+          blocs.push(
+            creerElement("p", {
+              classe: "note",
+              texte: "Ces photos ne sont plus liées à aucune fiche : leurs fichiers restent dans le dépôt, mais elles n'apparaissent plus " +
+                     "sur le site (vous pouvez les supprimer à la main dans le dossier images/) :",
+            }),
+            creerListeLiens(orphelines.map((chemin) => ({ texte: chemin })))
+          );
+        }
+      }
+
+      const liensRetires = confirmee.liensRetires ?? [];
+      if (liensRetires.length) {
+        blocs.push(
+          creerElement("p", { classe: "note", texte: "Liens retirés dans :" }),
+          creerListeLiens(liensRetires.map((id) => ({ texte: nomDe(id) })))
+        );
+      }
+
+      blocs.push(creerBarreActions(
+        creerElement("a", { classe: "bouton-action", texte: "Retour à la collection", attrs: { href: schema.pageCollection } }),
+        creerElement("a", { classe: "bouton-retour", texte: "Accueil", attrs: { href: "index.html" } })
+      ));
+      if (typeof resultat.url === "string" && resultat.url.startsWith("https://github.com/")) {
+        blocs.push(creerElement("p", { classe: "note" }, [
+          creerElement("a", { texte: "Voir ce commit sur GitHub", attrs: { href: resultat.url, target: "_blank", rel: "noopener noreferrer" } }),
+        ]));
+      }
+      blocs.push(creerElement("p", {
+        classe: "note",
+        texte: "Si vous modifiez aussi le site sur votre ordinateur, faites d'abord « git pull ». " +
+               "Pour annuler cette suppression, il faut passer par l'historique Git (git revert).",
+      }));
+      racine.replaceChildren(...blocs);
+      titreSucces.focus();
+    }
+
+    boutonSupprimerFiche.addEventListener("click", async () => {
+      if (etat.enCours) return;
+      statutSuppression.replaceChildren();
+      majEtat();
+      const photosFiche = infosPhotos();
+      const choix = await demanderSuppressionFiche({
+        fiche: objet, photos: photosFiche, liens: fichesLiees(), modificationsEnAttente: etat.modifie,
+      });
+      if (!choix || etat.enCours) return; // annulé : rien ne change
+
+      etat.enCours = true;
+      occuperPourSuppression(true);
+      try {
+        const resultat = await sauvegarder({
+          motDePasse: contexte.motDePasse,
+          baseOid: contexte.oid,
+          modification: { operations: [], fichiers: [], suppressionsFiches: [{ type, cle: objet.cle, photos: choix }] },
+        });
+        // Le backend doit CONFIRMER la suppression de cette fiche : sinon on n'annonce rien.
+        const confirmee = resultat.fichesSupprimees.find((f) => f.type === type && f.cle === objet.cle);
+        if (!confirmee) {
+          throw new ErreurSauvegarde(
+            "Le serveur n'a pas confirmé la suppression de la fiche (le backend n'est probablement pas à jour : dans le dossier backend, " +
+            "relancez « npx wrangler deploy »). Vérifiez l'historique des commits sur GitHub avant de recommencer.",
+            "non-confirme"
+          );
+        }
+        afficherFicheSupprimee(resultat, confirmee, choix, photosFiche);
+      } catch (erreur) {
+        console.error(erreur);
+        let texteErreur = erreur.message || "La suppression a échoué. Rien n'a été supprimé.";
+        if (erreur instanceof ErreurSauvegarde && erreur.statut === 401) {
+          texteErreur = "Le mot de passe d'édition n'est plus accepté. Rechargez la page (F5) pour en saisir un nouveau, puis recommencez.";
+        } else if (erreur instanceof ErreurSauvegarde && erreur.statut === 409) {
+          texteErreur += " Rechargez la page (F5) pour repartir des données à jour, puis recommencez.";
+        }
+        statutSuppression.replaceChildren(creerElement("p", {
+          classe: "message message--erreur", texte: texteErreur, attrs: { role: "alert" },
+        }));
+      } finally {
+        etat.enCours = false;
+        occuperPourSuppression(false);
+      }
+    });
   }
 
   // ----- Sauvegarde -----

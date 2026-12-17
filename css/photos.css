@@ -1,4 +1,4 @@
-/* photos.css — Section « Photographies » du formulaire, sélection, rattachement et suppression. */
+/* photos.css — Section « Photographies » du formulaire, sélection, rattachement et suppressions. */
 
 /* Texte lu par les lecteurs d'écran, invisible à l'écran */
 .sr-seulement {
@@ -116,3 +116,33 @@
 @media (max-width: 520px) {
   .suppression-option .bouton, .suppression-actions .bouton { width: 100%; }
 }
+
+/* ---------- Suppression d'une fiche entière ---------- */
+.zone-danger {
+  margin-top: 2.5rem; padding: 1rem 1.2rem;
+  background: #fbf1ee; border: 1px solid #9b3d2e; border-radius: var(--rayon);
+}
+.zone-danger h2 { margin-top: 0; color: #7a2b1f; border-bottom-color: #e3c4bd; }
+.zone-danger .bouton { font-size: 1rem; padding: 0 1.2rem; }
+@media (max-width: 520px) {
+  .zone-danger .bouton { width: 100%; }
+}
+
+.dialogue-fiche { width: min(94vw, 700px); }
+.dialogue-fiche h3 { margin: .8rem 0 .3rem; font-size: 1.05rem; }
+.dialogue-fiche .suppression-option h3 { margin-top: 0; }
+.suppression-nom { margin: 0 0 .6rem; font-weight: 600; color: var(--brun); }
+
+.suppression-photos {
+  list-style: none; margin: .3rem 0 .8rem; padding: 0;
+  display: grid; gap: .5rem; max-height: 260px; overflow-y: auto;
+}
+.suppression-photo {
+  display: flex; align-items: center; gap: .7rem; padding: .4rem;
+  background: var(--blanc-casse); border: 1px solid var(--pierre-clair); border-left-width: 4px; border-radius: 6px;
+}
+.suppression-photo--partagee { background: #fbf1ee; border-left-color: #9b3d2e; }
+.suppression-photo .photo-vignette { flex: none; width: 56px; }
+.suppression-photo-infos { min-width: 0; }
+.suppression-photo-infos p { margin: .1rem 0; font-size: .9rem; }
+.suppression-partage { color: #7a2b1f; font-weight: 600; }
