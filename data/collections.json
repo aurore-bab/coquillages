@@ -19,29 +19,6 @@
     }
   },
   "fossiles": {
-    "ammonite": {
-      "nom": "Ammonite (exemple)",
-      "images": [
-        "/images/fossiles/shere_tissus.png",
-        "/images/fossiles/triangles.png"
-      ],
-      "lieux": [
-        "lieu-exemple"
-      ],
-      "age": "À compléter (exemple)",
-      "caracteristiques": {
-        "couleur": "",
-        "fun_facts": "Donnée d'exemple.",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": [
-        {
-          "titre": "Ammonoidea — Wikipédia",
-          "url": "https://fr.wikipedia.org/wiki/Ammonoidea"
-        }
-      ]
-    },
     "faux-cil": {
       "nom": "faux-cil",
       "images": [],
@@ -63,9 +40,7 @@
     "lieu-exemple": {
       "nom": "Lieu d'exemple numéro 2",
       "coquillages": [],
-      "fossiles": [
-        "ammonite"
-      ],
+      "fossiles": [],
       "roches": [],
       "photos": [],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
@@ -77,9 +52,7 @@
     "lieu-exemple1": {
       "nom": "Lieu d'exemple",
       "coquillages": [],
-      "fossiles": [
-        "ammonite"
-      ],
+      "fossiles": [],
       "roches": [],
       "photos": [],
       "commentaires": "Lieu fictif pour tester le site. Remplacez-le par un vrai lieu de collecte.",
