@@ -99,22 +99,6 @@
     }
   },
   "creatures": {
-    "essai-creature": {
-      "nom": "essai creature",
-      "images": [],
-      "lieux": [
-        "lieu-exemple1",
-        "lieu-exemple",
-        "enndroit-random"
-      ],
-      "caracteristiques": {
-        "couleur": "",
-        "fun_facts": "",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": []
-    },
     "essai-d": {
       "nom": "Essai D",
       "images": [],
