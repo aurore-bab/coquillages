@@ -50,6 +50,18 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "crabe": {
+      "nom": "Crabe",
+      "images": [],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "_compteurs": {
