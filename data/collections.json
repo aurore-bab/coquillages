@@ -59,26 +59,6 @@
     }
   },
   "roches": {
-    "granite": {
-      "nom": "Granite (exemple)",
-      "images": [],
-      "lieux": [
-        "ile-de-la-reunion"
-      ],
-      "composition": "À compléter (exemple)",
-      "caracteristiques": {
-        "couleur": "",
-        "fun_facts": "Donnée d'exemple.",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": [
-        {
-          "titre": "Granite — Wikipédia",
-          "url": "https://fr.wikipedia.org/wiki/Granite"
-        }
-      ]
-    },
     "pierre-feuille-ciseaux": {
       "nom": "pierre feuille ciseaux",
       "images": [
