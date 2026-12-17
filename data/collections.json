@@ -63,6 +63,21 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "oursin": {
+      "nom": "Oursin",
+      "images": [],
+      "lieux": [
+        "le-havre"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {},
