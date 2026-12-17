@@ -222,23 +222,6 @@
       },
       "wiki": [],
       "composition": ""
-    },
-    "essai-b": {
-      "nom": "Essai B",
-      "images": [
-        "images/lieux/lieu-essai-de-suppression_1.jpg"
-      ],
-      "lieux": [
-        "lieu-essai-de-suppression"
-      ],
-      "caracteristiques": {
-        "couleur": "",
-        "fun_facts": "",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": [],
-      "composition": ""
     }
   },
   "lieux": {
@@ -343,9 +326,7 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [
-        "images/lieux/lieu-essai-de-suppression_1.jpg"
-      ],
+      "photos": [],
       "commentaires": "",
       "coordonnees": null
     }
@@ -381,6 +362,7 @@
     }
   },
   "_compteurs": {
-    "coquillages/coquillage-test": 3
+    "coquillages/coquillage-test": 3,
+    "lieux/lieu-essai-de-suppression": 1
   }
 }
