@@ -18,23 +18,7 @@
       "wiki": []
     }
   },
-  "fossiles": {
-    "faux-cil": {
-      "nom": "faux-cil",
-      "images": [],
-      "lieux": [
-        "ile-de-la-reunion"
-      ],
-      "caracteristiques": {
-        "couleur": "",
-        "fun_facts": "",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": [],
-      "age": ""
-    }
-  },
+  "fossiles": {},
   "roches": {},
   "lieux": {
     "lieu-exemple": {
