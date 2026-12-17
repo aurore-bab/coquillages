@@ -1,25 +1,6 @@
 {
   "_info": "Données de DÉMONSTRATION. Les valeurs « À compléter » sont à remplacer par vos propres observations.",
   "coquillages": {
-    "buccin": {
-      "nom": "Buccin (exemple)grfcsaz;e\"'pqzefwsidwohiz\"nesnckdtjfnzs",
-      "images": [],
-      "lieux": [
-        "lieu-exemple"
-      ],
-      "caracteristiques": {
-        "couleur": "À compléter",
-        "fun_facts": "Donnée d'exemple : à remplacer par vos propres anecdotes.",
-        "autre": "ofiqzenjwdsbhxeizqbjdèrdcfvghjokppoiuiuestwdxhj$poidyfsxfghjik xj",
-        "nom_scientifique": ""
-      },
-      "wiki": [
-        {
-          "titre": "Coquillage — Wikipédia",
-          "url": "https://fr.wikipedia.org/wiki/Coquillage"
-        }
-      ]
-    },
     "coquille-saint-jacques": {
       "nom": "Coquille Saint-Jacques",
       "images": [
@@ -227,9 +208,7 @@
   "lieux": {
     "lieu-exemple": {
       "nom": "Lieu d'exemple numéro 2",
-      "coquillages": [
-        "buccin"
-      ],
+      "coquillages": [],
       "fossiles": [
         "ammonite"
       ],
@@ -246,9 +225,7 @@
     },
     "lieu-exemple1": {
       "nom": "Lieu d'exemple",
-      "coquillages": [
-        "buccin"
-      ],
+      "coquillages": [],
       "fossiles": [
         "ammonite"
       ],
