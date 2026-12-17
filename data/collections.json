@@ -309,6 +309,19 @@
       "photos": [],
       "commentaires": "Maman m'a ramené des coquillage de son voyage en Turquie avec papa.",
       "coordonnees": null
+    },
+    "croatie": {
+      "nom": "Croatie",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Voyage avec seulement papa et maman, 2026.",
+      "coordonnees": {
+        "lat": 42.63,
+        "lng": 18.02
+      }
     }
   },
   "creatures": {
