@@ -58,30 +58,7 @@
       "age": ""
     }
   },
-  "roches": {
-    "pierre-feuille-ciseaux": {
-      "nom": "pierre feuille ciseaux",
-      "images": [
-        "images/roches/pierre-feuille-ciseaux_2.jpg",
-        "images/roches/pierre-feuille-ciseaux_3.jpg",
-        "images/lieux/ile-de-la-reunion_1.jpg"
-      ],
-      "lieux": [
-        "lieu-exemple1",
-        "enndroit-random",
-        "ile-de-la-reunion",
-        "lieu-exemple"
-      ],
-      "caracteristiques": {
-        "couleur": "blanc",
-        "fun_facts": "aucunfichkclhckhxigxgixutdutx",
-        "autre": "",
-        "nom_scientifique": "pierrus feuillus cisux"
-      },
-      "wiki": [],
-      "composition": "carbone"
-    }
-  },
+  "roches": {},
   "lieux": {
     "lieu-exemple": {
       "nom": "Lieu d'exemple numéro 2",
@@ -199,6 +176,7 @@
     "lieux/lieu-essai-de-suppression": 1,
     "lieux/lieu-exemple": 1,
     "lieux/ile-de-la-reunion": 2,
-    "roches/kayouuuuu": 1
+    "roches/kayouuuuu": 1,
+    "roches/pierre-feuille-ciseaux": 3
   }
 }
