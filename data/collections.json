@@ -78,6 +78,21 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "crabe": {
+      "nom": "Crabe",
+      "images": [],
+      "lieux": [
+        "cap-gris-nez"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {},
@@ -134,6 +149,16 @@
         "lat": 49.307292,
         "lng": -0.065411
       }
+    },
+    "cap-gris-nez": {
+      "nom": "Cap Gris Nez",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
