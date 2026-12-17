@@ -136,6 +136,21 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "water-lilies": {
+      "nom": "Water lilies",
+      "images": [],
+      "lieux": [
+        "faxe-limestone-quarry"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {},
