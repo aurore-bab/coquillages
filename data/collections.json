@@ -62,6 +62,18 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "araignee-de-mer": {
+      "nom": "Araignée de Mer",
+      "images": [],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "_compteurs": {
