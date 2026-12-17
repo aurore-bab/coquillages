@@ -108,6 +108,21 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "arbre": {
+      "nom": "Arbre",
+      "images": [],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {},
