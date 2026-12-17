@@ -1,28 +1,6 @@
 {
   "_info": "Données de DÉMONSTRATION. Les valeurs « À compléter » sont à remplacer par vos propres observations.",
   "coquillages": {
-    "coquille-saint-jacques": {
-      "nom": "Coquille Saint-Jacques",
-      "images": [
-        "images/coquillages/saint-jacques-1.jpg",
-        "images/coquillages/saint-jacques-2.jpg"
-      ],
-      "lieux": [
-        "plage-exemple"
-      ],
-      "caracteristiques": {
-        "couleur": "Beige et brun",
-        "fun_facts": "Trouvée un jour de tempête.",
-        "autre": "",
-        "nom_scientifique": ""
-      },
-      "wiki": [
-        {
-          "titre": "Pecten maximus — Wikipédia",
-          "url": "https://fr.wikipedia.org/wiki/Pecten_maximus"
-        }
-      ]
-    },
     "cone-de-mediterranee": {
       "nom": "Cône de méditerranée",
       "images": [
