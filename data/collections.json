@@ -16,6 +16,21 @@
         "nom_scientifique": "Conus ventricosus"
       },
       "wiki": []
+    },
+    "palourdes": {
+      "nom": "Palourdes",
+      "images": [],
+      "lieux": [
+        "la-baule",
+        "le-croisic"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
@@ -387,6 +402,16 @@
         "lat": 47.270406,
         "lng": -2.369361
       }
+    },
+    "le-croisic": {
+      "nom": "Le Croisic",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
