@@ -374,6 +374,19 @@
         "lat": 50.766778,
         "lng": -1.040436
       }
+    },
+    "la-baule": {
+      "nom": "La Baule",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Home sweet home",
+      "coordonnees": {
+        "lat": 47.270406,
+        "lng": -2.369361
+      }
     }
   },
   "creatures": {
