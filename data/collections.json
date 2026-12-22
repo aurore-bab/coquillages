@@ -282,7 +282,9 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/bresil_1.jpg"
+      ],
       "commentaires": "Fleur y a fait le Youth Chamionship de 29er en 2023. Elle m'en a ramené un coquillage.",
       "coordonnees": {
         "lat": -22.893002,
