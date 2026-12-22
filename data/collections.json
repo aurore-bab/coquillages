@@ -178,7 +178,13 @@
       ],
       "fossiles": [],
       "roches": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/ile-de-la-reunion_3.jpg",
+        "images/lieux/ile-de-la-reunion_4.jpg",
+        "images/lieux/ile-de-la-reunion_5.jpg",
+        "images/lieux/ile-de-la-reunion_6.jpg",
+        "images/lieux/ile-de-la-reunion_7.jpg"
+      ],
       "commentaires": "Papa et Maman y sont allés en vacances et ils m'ont ramené des coquillages - papa de ses voyages d'affaires et maman est allé à la plage exprès pour m'en trouver.",
       "coordonnees": {
         "lat": -21.271203,
