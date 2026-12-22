@@ -16,7 +16,12 @@
         "autre": "",
         "nom_scientifique": "Conus ventricosus"
       },
-      "wiki": []
+      "wiki": [
+        {
+          "titre": "Fiche Doris",
+          "url": "https://doris.ffessm.fr/ref/specie/415"
+        }
+      ]
     },
     "palourdes": {
       "nom": "Palourdes",
