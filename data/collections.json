@@ -505,6 +505,19 @@
         "lat": 6.22,
         "lng": 80.81
       }
+    },
+    "turquie": {
+      "nom": "Turquie",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "Papa et Maman y sont allés en voyage et m'ont ramené des coquillages.",
+      "coordonnees": {
+        "lat": 38.265357,
+        "lng": 27.198024
+      }
     }
   },
   "creatures": {
