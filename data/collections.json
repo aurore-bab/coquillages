@@ -373,8 +373,11 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
-      "commentaires": "Voyage scolaire en Angleterre, avec Eloise. Ramassé une géode sur la plage sur le premier jour.",
+      "photos": [
+        "images/lieux/portsmouth_1.jpg",
+        "images/lieux/portsmouth_2.jpg"
+      ],
+      "commentaires": "Voyage scolaire en Angleterre, avec Eloïse. Ramassé une géode sur la plage sur le premier jour.",
       "coordonnees": {
         "lat": 50.766778,
         "lng": -1.040436
