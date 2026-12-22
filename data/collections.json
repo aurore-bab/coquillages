@@ -290,11 +290,9 @@
       "photos": [
         "images/lieux/oman_1.jpg",
         "images/lieux/oman_2.jpg",
-        "images/lieux/oman_3.jpg",
-        "images/lieux/oman_4.jpg",
-        "images/lieux/oman_5.jpg",
-        "images/lieux/oman_6.jpg",
-        "images/lieux/oman_7.jpg"
+        "images/lieux/oman_7.jpg",
+        "images/lieux/oman_8.jpg",
+        "images/lieux/oman_9.jpg"
       ],
       "commentaires": "Fleur y a fait un championnat du Monde en 2021 et elle m'en a rapporté un petit pot de sable et un coquillage peigne. Dans le pot de sable j’y ai trouvé deux petits coquillages.",
       "coordonnees": {
@@ -481,6 +479,7 @@
     "lieux/lieu-exemple": 1,
     "lieux/ile-de-la-reunion": 2,
     "roches/kayouuuuu": 1,
-    "roches/pierre-feuille-ciseaux": 3
+    "roches/pierre-feuille-ciseaux": 3,
+    "lieux/oman": 6
   }
 }
