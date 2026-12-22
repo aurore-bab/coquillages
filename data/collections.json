@@ -439,7 +439,6 @@
       "roches": [],
       "creatures": [],
       "photos": [
-        "images/lieux/sri-lanka_1.jpg",
         "images/lieux/sri-lanka_2.jpg",
         "images/lieux/sri-lanka_3.jpg",
         "images/lieux/sri-lanka_4.jpg",
@@ -499,6 +498,7 @@
     "lieux/ile-de-la-reunion": 2,
     "roches/kayouuuuu": 1,
     "roches/pierre-feuille-ciseaux": 3,
-    "lieux/oman": 6
+    "lieux/oman": 6,
+    "lieux/sri-lanka": 1
   }
 }
