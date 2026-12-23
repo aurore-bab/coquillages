@@ -536,9 +536,15 @@
   "creatures": {
     "corail": {
       "nom": "Corail",
-      "images": [],
+      "images": [
+        "images/lieux/ile-de-la-reunion_6.jpg",
+        "images/lieux/ile-de-la-reunion_3.jpg",
+        "images/lieux/sri-lanka_46.jpg",
+        "images/lieux/sri-lanka_47.jpg"
+      ],
       "lieux": [
-        "ile-de-la-reunion"
+        "ile-de-la-reunion",
+        "sri-lanka"
       ],
       "caracteristiques": {
         "couleur": "",
