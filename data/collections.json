@@ -37,6 +37,23 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "nerite-tesselee": {
+      "nom": "Nérite Tesselée",
+      "images": [
+        "images/lieux/sri-lanka_58.jpg",
+        "images/lieux/sri-lanka_59.jpg"
+      ],
+      "lieux": [
+        "sri-lanka"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
