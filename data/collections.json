@@ -54,6 +54,23 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "cadran-persepectif": {
+      "nom": "Cadran Persepectif",
+      "images": [
+        "images/lieux/sri-lanka_56.jpg",
+        "images/lieux/sri-lanka_57.jpg"
+      ],
+      "lieux": [
+        "sri-lanka"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": "Architectonica perspectiva"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
