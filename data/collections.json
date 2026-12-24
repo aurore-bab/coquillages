@@ -611,7 +611,10 @@
         "images/lieux/crete-grece_4.jpg"
       ],
       "commentaires": "",
-      "coordonnees": null
+      "coordonnees": {
+        "lat": 35.263861,
+        "lng": 24.973176
+      }
     }
   },
   "creatures": {
