@@ -616,6 +616,23 @@
         "lat": 35.263861,
         "lng": 24.973176
       }
+    },
+    "kravica-bosnie": {
+      "nom": "Kravica - Bosnie",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/kravica-bosnie_1.jpg",
+        "images/lieux/kravica-bosnie_2.jpg",
+        "images/lieux/kravica-bosnie_3.jpg"
+      ],
+      "commentaires": "On est allés à Mostar papa et moi puis à Kravica en Bosnie quand on est allés en Croatie en 2026.",
+      "coordonnees": {
+        "lat": 43.1559,
+        "lng": 17.608923
+      }
     }
   },
   "creatures": {
