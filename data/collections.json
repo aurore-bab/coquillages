@@ -597,6 +597,21 @@
         "lat": 36.875617,
         "lng": 10.18485
       }
+    },
+    "crete-grece": {
+      "nom": "Crète - Grèce",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/crete-grece_1.jpg",
+        "images/lieux/crete-grece_2.jpg",
+        "images/lieux/crete-grece_3.jpg",
+        "images/lieux/crete-grece_4.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
