@@ -368,7 +368,18 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/corfu-grece_1.jpg",
+        "images/lieux/corfu-grece_2.jpg",
+        "images/lieux/corfu-grece_3.jpg",
+        "images/lieux/corfu-grece_4.jpg",
+        "images/lieux/corfu-grece_5.jpg",
+        "images/lieux/corfu-grece_6.jpg",
+        "images/lieux/corfu-grece_7.jpg",
+        "images/lieux/corfu-grece_8.jpg",
+        "images/lieux/corfu-grece_9.jpg",
+        "images/lieux/corfu-grece_10.jpg"
+      ],
       "commentaires": "Voyage en Grèce, 2016 (à vérifier pour l'année)",
       "coordonnees": {
         "lat": 39.57,
