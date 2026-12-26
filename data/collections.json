@@ -620,6 +620,24 @@
         "lat": 43.1559,
         "lng": 17.608923
       }
+    },
+    "la-grande-motte": {
+      "nom": "La Grande Motte",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/la-grande-motte_1.jpg",
+        "images/lieux/la-grande-motte_2.jpg",
+        "images/lieux/la-grande-motte_3.jpg",
+        "images/lieux/la-grande-motte_4.jpg",
+        "images/lieux/la-grande-motte_5.jpg",
+        "images/lieux/la-grande-motte_6.jpg",
+        "images/lieux/la-grande-motte_7.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
