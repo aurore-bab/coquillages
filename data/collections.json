@@ -71,6 +71,22 @@
         "nom_scientifique": "Architectonica perspectiva"
       },
       "wiki": []
+    },
+    "vernis": {
+      "nom": "Vernis",
+      "images": [
+        "images/lieux/corfu-grece_4.jpg"
+      ],
+      "lieux": [
+        "corfu-grece"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
