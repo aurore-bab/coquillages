@@ -141,6 +141,24 @@
         "nom_scientifique": "Pina Nobilis"
       },
       "wiki": []
+    },
+    "anatife-a-ceinture-orange": {
+      "nom": "Anatife À Ceinture Orange",
+      "images": [
+        "images/lieux/croatie_25.jpg",
+        "images/lieux/croatie_26.jpg",
+        "images/lieux/croatie_27.jpg"
+      ],
+      "lieux": [
+        "croatie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Ce crustacé ne vit que sur des objets mouvant (pas sur des rochers) et ne prolifère que dans le grand large, les eaux propres, dont si on en voit sur des objets échoués, ça vient du large.\n\nSon nom est assez drôle parce que Lepas veut dire rocher en grec et que cette espèce ne vit pas sur des rochers.",
+        "autre": "",
+        "nom_scientifique": "Lepas Antifera Hillii"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
