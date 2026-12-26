@@ -182,6 +182,22 @@
         "nom_scientifique": "Haliotis Tuberculata Tuberculata"
       },
       "wiki": []
+    },
+    "telescope": {
+      "nom": "Télescope",
+      "images": [
+        "images/lieux/bresil_1.jpg"
+      ],
+      "lieux": [
+        "bresil"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": "Télescopium télescopium"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
