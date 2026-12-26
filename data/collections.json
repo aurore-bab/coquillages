@@ -105,6 +105,24 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "arche-barbue": {
+      "nom": "Arche Barbue",
+      "images": [
+        "images/lieux/corfu-grece_5.jpg",
+        "images/lieux/croatie_2.jpg"
+      ],
+      "lieux": [
+        "corfu-grece",
+        "croatie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": "Barbatia Barbata"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
