@@ -132,12 +132,13 @@
       ],
       "lieux": [
         "corfu-grece",
-        "croatie"
+        "croatie",
+        "carry-le-rouet"
       ],
       "caracteristiques": {
         "couleur": "",
-        "fun_facts": "En Croatie, assez récemment, une bactérie s'est mise à décimer ces grands coquillages (info qu'on a appris en Croatie, juin 2026) et cette bactérie se propage dans la méditerranée.\n\nAu temps des romains, ils utilisaient les filaments du pied de ce coquillage pour en faire du tissus. C'était réservé à la noblesse.",
-        "autre": "",
+        "fun_facts": "En Mediterranée, depuis 2016, se propage un parasite qui décime sa population. Ce parasite prolifère nitamment avec le réchauffement des eaux.\n\nAu temps des romains, ils utilisaient les filaments du pied de ce coquillage pour en faire du tissus. C'était réservé à la noblesse.",
+        "autre": "C’est le plus grand mollusque de Méditerranée, il peut atteindre 1m et 40 ans.\nC’est un animal à hermaphrodite successif.",
         "nom_scientifique": "Pina Nobilis"
       },
       "wiki": []
