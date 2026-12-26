@@ -87,6 +87,24 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "arche-de-noe": {
+      "nom": "Arche de Noé",
+      "images": [
+        "images/lieux/corfu-grece_8.jpg",
+        "images/lieux/croatie_3.jpg"
+      ],
+      "lieux": [
+        "corfu-grece",
+        "croatie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
