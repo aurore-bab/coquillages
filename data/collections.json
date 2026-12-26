@@ -214,6 +214,24 @@
         "nom_scientifique": "Bolnius Brandaris"
       },
       "wiki": []
+    },
+    "rocher-fascie": {
+      "nom": "Rocher Fascié",
+      "images": [
+        "images/lieux/croatie_19.jpg",
+        "images/lieux/corfu-grece_14.jpg"
+      ],
+      "lieux": [
+        "corfu-grece",
+        "croatie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": "Hexaplex Trunculus"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
