@@ -480,7 +480,10 @@
       "creatures": [],
       "photos": [],
       "commentaires": "",
-      "coordonnees": null
+      "coordonnees": {
+        "lat": 47.292963,
+        "lng": -2.508589
+      }
     },
     "sri-lanka": {
       "nom": "Sri Lanka",
