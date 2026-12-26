@@ -397,7 +397,16 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/croatie_1.jpg",
+        "images/lieux/croatie_2.jpg",
+        "images/lieux/croatie_3.jpg",
+        "images/lieux/croatie_4.jpg",
+        "images/lieux/croatie_5.jpg",
+        "images/lieux/croatie_6.jpg",
+        "images/lieux/croatie_7.jpg",
+        "images/lieux/croatie_8.jpg"
+      ],
       "commentaires": "Voyage avec seulement papa et maman, 2026.",
       "coordonnees": {
         "lat": 42.63,
