@@ -815,6 +815,24 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "escargot": {
+      "nom": "Escargot",
+      "images": [
+        "images/lieux/kravica-bosnie_1.jpg",
+        "images/lieux/croatie_42.jpg"
+      ],
+      "lieux": [
+        "croatie",
+        "kravica-bosnie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "_compteurs": {
