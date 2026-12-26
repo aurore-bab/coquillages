@@ -164,10 +164,10 @@
     "ormeau": {
       "nom": "Ormeau",
       "images": [
-        "images/lieux/croatie_24.jpg",
-        "images/lieux/croatie_23.jpg",
+        "images/lieux/croatie_21.jpg",
         "images/lieux/croatie_22.jpg",
-        "images/lieux/croatie_21.jpg"
+        "images/lieux/croatie_23.jpg",
+        "images/lieux/croatie_24.jpg"
       ],
       "lieux": [
         "croatie"
