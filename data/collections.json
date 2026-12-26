@@ -198,6 +198,22 @@
         "nom_scientifique": "Télescopium télescopium"
       },
       "wiki": []
+    },
+    "murex-epineux": {
+      "nom": "Murex Épineux",
+      "images": [
+        "images/lieux/croatie_1.jpg"
+      ],
+      "lieux": [
+        "croatie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "C’est un prédateur perceur.\nIl se reproduit deu, fois dans l’année.",
+        "autre": "Trois coquillages (muret épineux, bouche de sang, et rocher fascié) sécrètent une glande dont on extramarital un pigment pourpre dans l'antiquité. On a retrouvé des montagnes dr coquilles vides lors de fouilles archéologiques.",
+        "nom_scientifique": "Bolnius Brandaris"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
