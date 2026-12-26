@@ -56,7 +56,7 @@
       "wiki": []
     },
     "cadran-persepectif": {
-      "nom": "Cadran Persepectif",
+      "nom": "Cadran Solaire",
       "images": [
         "images/lieux/sri-lanka_56.jpg",
         "images/lieux/sri-lanka_57.jpg"
@@ -66,9 +66,9 @@
       ],
       "caracteristiques": {
         "couleur": "",
-        "fun_facts": "",
+        "fun_facts": "Espèce hermaphrodite simultanée.\nEn danger à cause des aménagements de plage dont il est l'habitant.",
         "autre": "",
-        "nom_scientifique": "Architectonica perspectiva"
+        "nom_scientifique": "Architectonica perdrix"
       },
       "wiki": []
     },
