@@ -744,6 +744,24 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "oursin": {
+      "nom": "Oursin",
+      "images": [
+        "images/lieux/croatie_43.jpg",
+        "images/lieux/croatie_44.jpg"
+      ],
+      "lieux": [
+        "corfu-grece",
+        "croatie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "_compteurs": {
