@@ -731,8 +731,12 @@
     },
     "araignee-de-mer": {
       "nom": "Araignée de Mer",
-      "images": [],
-      "lieux": [],
+      "images": [
+        "images/lieux/croatie_45.jpg"
+      ],
+      "lieux": [
+        "croatie"
+      ],
       "caracteristiques": {
         "couleur": "",
         "fun_facts": "",
