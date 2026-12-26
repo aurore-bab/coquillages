@@ -634,10 +634,17 @@
         "images/lieux/la-grande-motte_4.jpg",
         "images/lieux/la-grande-motte_5.jpg",
         "images/lieux/la-grande-motte_6.jpg",
-        "images/lieux/la-grande-motte_7.jpg"
+        "images/lieux/la-grande-motte_7.jpg",
+        "images/lieux/la-grande-motte_8.jpg",
+        "images/lieux/la-grande-motte_9.jpg",
+        "images/lieux/la-grande-motte_10.jpg",
+        "images/lieux/la-grande-motte_11.jpg"
       ],
-      "commentaires": "",
-      "coordonnees": null
+      "commentaires": "On y est allés en famille pour une compète de voile de Fleur et j'y ai trouvé plein plein plein de nouveaux coquillages.",
+      "coordonnees": {
+        "lat": 43.55482,
+        "lng": 4.08633
+      }
     }
   },
   "creatures": {
