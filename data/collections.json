@@ -123,6 +123,24 @@
         "nom_scientifique": "Barbatia Barbata"
       },
       "wiki": []
+    },
+    "grande-nacre": {
+      "nom": "Grande Nacre",
+      "images": [
+        "images/lieux/corfu-grece_1.jpg",
+        "images/lieux/croatie_18.jpg"
+      ],
+      "lieux": [
+        "corfu-grece",
+        "croatie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "En Croatie, assez récemment, une bactérie s'est mise à décimer ces grands coquillages (info qu'on a appris en Croatie, juin 2026) et cette bactérie se propage dans la méditerranée.\n\nAu temps des romains, ils utilisaient les filaments du pied de ce coquillage pour en faire du tissus. C'était réservé à la noblesse.",
+        "autre": "",
+        "nom_scientifique": "Pina Nobilis"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
