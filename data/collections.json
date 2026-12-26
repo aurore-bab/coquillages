@@ -4,12 +4,16 @@
     "cone-de-mediterranee": {
       "nom": "Cône de méditerranée",
       "images": [
-        "images/coquillages/cone-de-mediterranee_1.jpg",
-        "images/coquillages/cone-de-mediterranee_2.jpg",
-        "images/coquillages/cone-de-mediterranee_3.jpg",
-        "images/lieux/ile-de-la-reunion_9.jpg"
+        "images/lieux/ile-de-la-reunion_9.jpg",
+        "images/lieux/crete-grece_2.jpg",
+        "images/lieux/croatie_34.jpg"
       ],
-      "lieux": [],
+      "lieux": [
+        "crete-grece",
+        "croatie",
+        "ile-de-la-reunion",
+        "la-grande-motte"
+      ],
       "caracteristiques": {
         "couleur": "Violet avec des motifs marrons, peut etre d’une autre couleur",
         "fun_facts": "Se nourrit de polychètes (wut is it? Idk)\nMaman les a ramené de la reunion",
@@ -899,6 +903,7 @@
     "roches/kayouuuuu": 1,
     "roches/pierre-feuille-ciseaux": 3,
     "lieux/oman": 6,
-    "lieux/sri-lanka": 1
+    "lieux/sri-lanka": 1,
+    "coquillages/cone-de-mediterranee": 3
   }
 }
