@@ -159,6 +159,25 @@
         "nom_scientifique": "Lepas Antifera Hillii"
       },
       "wiki": []
+    },
+    "ormeau": {
+      "nom": "Ormeau",
+      "images": [
+        "images/lieux/croatie_24.jpg",
+        "images/lieux/croatie_23.jpg",
+        "images/lieux/croatie_22.jpg",
+        "images/lieux/croatie_21.jpg"
+      ],
+      "lieux": [
+        "croatie"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "C’est un animal qui meurt de chaque blessure (fragile) parce qu’il est hémophile. \n\nOrigine du nom : ormeau = contraction d'oreille de mer.\nHaliotis: halios: la mer en grec otos: oreille en grec.\n\nL'ormeau dont la nacré est sur la photo du haut (croatie) fait a peu près 15mm de longueur.",
+        "autre": "Pour se reproduire, la femelle va lâcher deux millions d'oeufs et certains vont éclore, vivre en flottant 5 jours et retomber. Ils grandissent d’un cm par an et atteignent en moyenne leur taille adulte au bout de 5 ans.",
+        "nom_scientifique": "Haliotis Tuberculata Tuberculata"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
