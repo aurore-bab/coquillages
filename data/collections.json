@@ -1016,11 +1016,13 @@
       "images": [
         "images/lieux/croatie_43.jpg",
         "images/lieux/croatie_44.jpg",
-        "images/lieux/corfu-grece_3.jpg"
+        "images/lieux/corfu-grece_3.jpg",
+        "images/lieux/carry-le-rouet_25.jpg"
       ],
       "lieux": [
         "corfu-grece",
-        "croatie"
+        "croatie",
+        "carry-le-rouet"
       ],
       "caracteristiques": {
         "couleur": "",
