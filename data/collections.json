@@ -80,10 +80,12 @@
     "vernis": {
       "nom": "Vernis",
       "images": [
-        "images/lieux/corfu-grece_4.jpg"
+        "images/lieux/corfu-grece_4.jpg",
+        "images/lieux/la-grande-motte_27.jpg"
       ],
       "lieux": [
-        "corfu-grece"
+        "corfu-grece",
+        "la-grande-motte"
       ],
       "caracteristiques": {
         "couleur": "",
