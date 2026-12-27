@@ -262,6 +262,24 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "oeil-de-lucie": {
+      "nom": "Oeil de Lucie",
+      "images": [
+        "images/lieux/carry-le-rouet_36.jpg",
+        "images/lieux/sri-lanka_28.jpg"
+      ],
+      "lieux": [
+        "carry-le-rouet",
+        "sri-lanka"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
