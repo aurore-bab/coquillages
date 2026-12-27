@@ -100,12 +100,14 @@
       "images": [
         "images/lieux/corfu-grece_8.jpg",
         "images/lieux/croatie_3.jpg",
-        "images/lieux/la-grande-motte_19.jpg"
+        "images/lieux/la-grande-motte_19.jpg",
+        "images/lieux/carry-le-rouet_14.jpg"
       ],
       "lieux": [
         "corfu-grece",
         "croatie",
-        "la-grande-motte"
+        "la-grande-motte",
+        "carry-le-rouet"
       ],
       "caracteristiques": {
         "couleur": "",
