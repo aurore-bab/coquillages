@@ -97,11 +97,13 @@
       "nom": "Arche de Noé",
       "images": [
         "images/lieux/corfu-grece_8.jpg",
-        "images/lieux/croatie_3.jpg"
+        "images/lieux/croatie_3.jpg",
+        "images/lieux/la-grande-motte_19.jpg"
       ],
       "lieux": [
         "corfu-grece",
-        "croatie"
+        "croatie",
+        "la-grande-motte"
       ],
       "caracteristiques": {
         "couleur": "",
