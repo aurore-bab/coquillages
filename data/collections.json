@@ -932,10 +932,12 @@
     "araignee-de-mer": {
       "nom": "Araignée de Mer",
       "images": [
-        "images/lieux/croatie_45.jpg"
+        "images/lieux/croatie_45.jpg",
+        "images/lieux/carry-le-rouet_12.jpg"
       ],
       "lieux": [
-        "croatie"
+        "croatie",
+        "carry-le-rouet"
       ],
       "caracteristiques": {
         "couleur": "",
