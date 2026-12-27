@@ -895,6 +895,19 @@
         "lat": 43.55482,
         "lng": 4.08633
       }
+    },
+    "marseille": {
+      "nom": "Marseille",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [],
+      "commentaires": "",
+      "coordonnees": {
+        "lat": 43.273755,
+        "lng": 5.362097
+      }
     }
   },
   "creatures": {
