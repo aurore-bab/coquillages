@@ -119,11 +119,13 @@
       "nom": "Arche Barbue",
       "images": [
         "images/lieux/corfu-grece_5.jpg",
-        "images/lieux/croatie_2.jpg"
+        "images/lieux/croatie_2.jpg",
+        "images/lieux/carry-le-rouet_15.jpg"
       ],
       "lieux": [
         "corfu-grece",
-        "croatie"
+        "croatie",
+        "carry-le-rouet"
       ],
       "caracteristiques": {
         "couleur": "",
