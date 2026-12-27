@@ -267,11 +267,13 @@
       "nom": "Oeil de Lucie",
       "images": [
         "images/lieux/carry-le-rouet_36.jpg",
-        "images/lieux/sri-lanka_28.jpg"
+        "images/lieux/sri-lanka_28.jpg",
+        "images/lieux/ile-de-la-reunion_13.jpg"
       ],
       "lieux": [
         "carry-le-rouet",
-        "sri-lanka"
+        "sri-lanka",
+        "ile-de-la-reunion"
       ],
       "caracteristiques": {
         "couleur": "",
