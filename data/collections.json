@@ -227,11 +227,13 @@
       "nom": "Rocher Fascié",
       "images": [
         "images/lieux/croatie_19.jpg",
-        "images/lieux/corfu-grece_14.jpg"
+        "images/lieux/corfu-grece_14.jpg",
+        "images/lieux/carry-le-rouet_34.jpg"
       ],
       "lieux": [
         "corfu-grece",
-        "croatie"
+        "croatie",
+        "carry-le-rouet"
       ],
       "caracteristiques": {
         "couleur": "",
