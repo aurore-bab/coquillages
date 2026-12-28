@@ -1013,6 +1013,30 @@
         "lat": 43.273755,
         "lng": 5.362097
       }
+    },
+    "angleterre": {
+      "nom": "Angleterre",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/angleterre_1.jpg",
+        "images/lieux/angleterre_2.jpg",
+        "images/lieux/angleterre_3.jpg",
+        "images/lieux/angleterre_4.jpg",
+        "images/lieux/angleterre_5.jpg",
+        "images/lieux/angleterre_6.jpg",
+        "images/lieux/angleterre_7.jpg",
+        "images/lieux/angleterre_8.jpg",
+        "images/lieux/angleterre_9.jpg",
+        "images/lieux/angleterre_10.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": {
+        "lat": 53,
+        "lng": 1
+      }
     }
   },
   "creatures": {
