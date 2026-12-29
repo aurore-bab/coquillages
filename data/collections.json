@@ -287,7 +287,10 @@
   "fossiles": {
     "ammonite": {
       "nom": "Ammonite",
-      "images": [],
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_1.jpg",
+        "images/lieux/falaise-des-vaches-noires_2.jpg"
+      ],
       "lieux": [
         "falaise-des-vaches-noires"
       ],
