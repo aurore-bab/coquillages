@@ -282,6 +282,31 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "moule": {
+      "nom": "Moule",
+      "images": [
+        "images/lieux/angleterre_4.jpg",
+        "images/lieux/carry-le-rouet_28.jpg",
+        "images/lieux/corfu-grece_10.jpg",
+        "images/lieux/croatie_7.jpg",
+        "images/lieux/sri-lanka_48.jpg",
+        "images/lieux/sri-lanka_49.jpg"
+      ],
+      "lieux": [
+        "angleterre",
+        "carry-le-rouet",
+        "corfu-grece",
+        "croatie",
+        "sri-lanka"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "fossiles": {
