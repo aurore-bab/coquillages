@@ -325,6 +325,22 @@
         "nom_scientifique": "Mactra Stultorum"
       },
       "wiki": []
+    },
+    "praire": {
+      "nom": "Praire",
+      "images": [
+        "images/lieux/carry-le-rouet_39.jpg"
+      ],
+      "lieux": [
+        "carry-le-rouet"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": "Venus Verrucosa"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
