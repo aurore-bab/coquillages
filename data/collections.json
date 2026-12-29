@@ -309,6 +309,22 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "mactre-coralline": {
+      "nom": "Mactre Coralline",
+      "images": [
+        "images/lieux/la-grande-motte_30.jpg"
+      ],
+      "lieux": [
+        "la-grande-motte"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": "Mactra Stultorum"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
