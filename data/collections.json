@@ -341,6 +341,22 @@
         "nom_scientifique": "Venus Verrucosa"
       },
       "wiki": []
+    },
+    "pholade": {
+      "nom": "Pholade",
+      "images": [
+        "images/lieux/angleterre_1.jpg"
+      ],
+      "lieux": [
+        "angleterre"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Vit dans de la roche tendre dans laquelle elle creuse des trous. Elle creuse tout au long de sa vit au fur a mesure qu’elle grandit.\n\nElle est luminescente. Une raison pour ça serait possiblement pour attirer les plantons dont elle se nourrit.",
+        "autre": "",
+        "nom_scientifique": "Pholas Dactylus"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
