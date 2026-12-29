@@ -357,6 +357,22 @@
         "nom_scientifique": "Pholas Dactylus"
       },
       "wiki": []
+    },
+    "fausse-pholade": {
+      "nom": "Fausse Pholade",
+      "images": [
+        "images/lieux/angleterre_2.jpg"
+      ],
+      "lieux": [
+        "angleterre"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Elle vient d'Amérique, Atlantique sud, et a probablement été amené à cause des bateaux.\nElle creuse des galeries où elle y reste toute sa vie, et préfère des sédiments fins durcis, comme du sable, de la vase ou de l’argile, contrairement à la Pholade.\n\nSa facon de creuser est également différente :  son pied sort, elle frotte ses valves contre les parois qui vont s’éroder avec les épines. Elle ne tourne pas sur elle même.",
+        "autre": "Aussi appelée \"fausse aile d’ange\".",
+        "nom_scientifique": "Petricolaria Pholadiformis"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
