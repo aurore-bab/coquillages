@@ -1075,8 +1075,12 @@
     },
     "crabe": {
       "nom": "Crabe",
-      "images": [],
-      "lieux": [],
+      "images": [
+        "images/lieux/angleterre_5.jpg"
+      ],
+      "lieux": [
+        "angleterre"
+      ],
       "caracteristiques": {
         "couleur": "",
         "fun_facts": "",
