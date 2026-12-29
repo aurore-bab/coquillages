@@ -1140,12 +1140,16 @@
         "images/lieux/croatie_43.jpg",
         "images/lieux/croatie_44.jpg",
         "images/lieux/corfu-grece_3.jpg",
-        "images/lieux/carry-le-rouet_25.jpg"
+        "images/lieux/carry-le-rouet_25.jpg",
+        "images/lieux/sri-lanka_54.jpg",
+        "images/lieux/sri-lanka_55.jpg"
       ],
       "lieux": [
         "corfu-grece",
         "croatie",
-        "carry-le-rouet"
+        "carry-le-rouet",
+        "portugal",
+        "sri-lanka"
       ],
       "caracteristiques": {
         "couleur": "",
