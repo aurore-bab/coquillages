@@ -1394,6 +1394,22 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "insecte": {
+      "nom": "Insecte",
+      "images": [
+        "images/creatures/insecte_1.jpg",
+        "images/creatures/insecte_2.jpg",
+        "images/creatures/insecte_3.jpg"
+      ],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Les morceaux de terre sont un nid d'araignées  de Lyon en 2025.\nLes frelons sont de la Baule, été 2026.",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "_compteurs": {
