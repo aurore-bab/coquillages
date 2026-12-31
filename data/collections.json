@@ -1416,6 +1416,24 @@
         "lat": 40.463299,
         "lng": -4.048563
       }
+    },
+    "pyrenees": {
+      "nom": "Pyrénées",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/pyrenees_1.jpg",
+        "images/lieux/pyrenees_2.jpg",
+        "images/lieux/pyrenees_3.jpg",
+        "images/lieux/pyrenees_4.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": {
+        "lat": 43.008485,
+        "lng": 0.561245
+      }
     }
   },
   "creatures": {
