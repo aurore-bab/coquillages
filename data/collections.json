@@ -623,7 +623,18 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/le-havre_1.jpg",
+        "images/lieux/le-havre_2.jpg",
+        "images/lieux/le-havre_3.jpg",
+        "images/lieux/le-havre_4.jpg",
+        "images/lieux/le-havre_5.jpg",
+        "images/lieux/le-havre_6.jpg",
+        "images/lieux/le-havre_7.jpg",
+        "images/lieux/le-havre_8.jpg",
+        "images/lieux/le-havre_9.jpg",
+        "images/lieux/le-havre_10.jpg"
+      ],
       "commentaires": "Plage visitée aux alentours de 2012 (?) à vérifier.\nPuis de nouveau avec Fragiskos en 2026 lors du road trip, on y a vu une compétition de pêcheurs et on a mangé un super petit dej avec des restes de chicken tenders et pain croissant nutella. miam",
       "coordonnees": {
         "lat": 49.473802,
