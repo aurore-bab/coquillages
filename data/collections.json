@@ -923,7 +923,17 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/senegal_1.jpg",
+        "images/lieux/senegal_2.jpg",
+        "images/lieux/senegal_3.jpg",
+        "images/lieux/senegal_4.jpg",
+        "images/lieux/senegal_5.jpg",
+        "images/lieux/senegal_6.jpg",
+        "images/lieux/senegal_7.jpg",
+        "images/lieux/senegal_8.jpg",
+        "images/lieux/senegal_9.jpg"
+      ],
       "commentaires": "Coquillage ramenés par maman d'un voyage qu'elle a fait avec papa.",
       "coordonnees": {
         "lat": 14.175991,
