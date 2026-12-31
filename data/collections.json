@@ -1240,11 +1240,13 @@
       "nom": "Araignée de Mer",
       "images": [
         "images/lieux/croatie_45.jpg",
-        "images/lieux/carry-le-rouet_12.jpg"
+        "images/lieux/carry-le-rouet_12.jpg",
+        "images/lieux/la-baule_70.jpg"
       ],
       "lieux": [
         "croatie",
-        "carry-le-rouet"
+        "carry-le-rouet",
+        "la-baule"
       ],
       "caracteristiques": {
         "couleur": "",
