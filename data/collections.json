@@ -698,7 +698,18 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/faxe-limestone-quarry_1.jpg",
+        "images/lieux/faxe-limestone-quarry_2.jpg",
+        "images/lieux/faxe-limestone-quarry_3.jpg",
+        "images/lieux/faxe-limestone-quarry_4.jpg",
+        "images/lieux/faxe-limestone-quarry_5.jpg",
+        "images/lieux/faxe-limestone-quarry_6.jpg",
+        "images/lieux/faxe-limestone-quarry_7.jpg",
+        "images/lieux/faxe-limestone-quarry_8.jpg",
+        "images/lieux/faxe-limestone-quarry_9.jpg",
+        "images/lieux/faxe-limestone-quarry_10.jpg"
+      ],
       "commentaires": "Voyage au Dannemark (2025) avec les Chareyres de la montagne et les parents (Fleur avait une compétition de voile) et sur la deuxième semaine, que avec les parents et Anatole. Je suis allée seule voir cet endroit, beau musée, carrière historique de craie, avec plein de fossiles, ancienne barrière de corail, j'ai trouvé beaucoup de choses.",
       "coordonnees": {
         "lat": 55.260116,
