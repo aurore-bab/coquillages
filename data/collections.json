@@ -924,6 +924,7 @@
       "roches": [],
       "creatures": [],
       "photos": [
+        "images/lieux/senegal_20.jpg",
         "images/lieux/senegal_1.jpg",
         "images/lieux/senegal_2.jpg",
         "images/lieux/senegal_3.jpg",
@@ -942,7 +943,10 @@
         "images/lieux/senegal_16.jpg",
         "images/lieux/senegal_17.jpg",
         "images/lieux/senegal_18.jpg",
-        "images/lieux/senegal_19.jpg"
+        "images/lieux/senegal_19.jpg",
+        "images/lieux/senegal_21.jpg",
+        "images/lieux/senegal_22.jpg",
+        "images/lieux/senegal_23.jpg"
       ],
       "commentaires": "Coquillage ramenés par maman d'un voyage qu'elle a fait avec papa.",
       "coordonnees": {
