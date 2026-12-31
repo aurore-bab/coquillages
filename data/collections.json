@@ -1240,6 +1240,21 @@
         "lat": 46.995276,
         "lng": -2.25219
       }
+    },
+    "belle-ile": {
+      "nom": "Belle Île",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/belle-ile_1.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": {
+        "lat": 47.322788,
+        "lng": -3.169504
+      }
     }
   },
   "creatures": {
