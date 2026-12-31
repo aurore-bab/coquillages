@@ -1526,6 +1526,21 @@
         "lat": 43.008485,
         "lng": 0.561245
       }
+    },
+    "pays-bas": {
+      "nom": "Pays Bas",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/pays-bas_1.jpg"
+      ],
+      "commentaires": "2026, j’ai ramassé ce coquillage sur la plage un lac dans lequel j’ai fait mon dernier jour de plongée avec Fragiskos.",
+      "coordonnees": {
+        "lat": 52.135848,
+        "lng": 6.070764
+      }
     }
   },
   "creatures": {
