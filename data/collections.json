@@ -902,7 +902,6 @@
         "images/lieux/la-baule_8.jpg",
         "images/lieux/la-baule_39.jpg",
         "images/lieux/la-baule_10.jpg",
-        "images/lieux/la-baule_25.jpg",
         "images/lieux/la-baule_14.jpg",
         "images/lieux/la-baule_15.jpg",
         "images/lieux/la-baule_16.jpg",
@@ -1329,6 +1328,7 @@
     "roches/pierre-feuille-ciseaux": 3,
     "lieux/oman": 6,
     "lieux/sri-lanka": 1,
-    "coquillages/cone-de-mediterranee": 3
+    "coquillages/cone-de-mediterranee": 3,
+    "lieux/la-baule": 25
   }
 }
