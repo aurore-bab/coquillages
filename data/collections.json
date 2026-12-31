@@ -528,6 +528,24 @@
       },
       "wiki": [],
       "composition": ""
+    },
+    "olivine": {
+      "nom": "Olivine",
+      "images": [
+        "images/lieux/massif-central_8.jpg",
+        "images/lieux/massif-central_9.jpg"
+      ],
+      "lieux": [
+        "massif-central"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
     }
   },
   "lieux": {
