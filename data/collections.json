@@ -1255,6 +1255,24 @@
         "lat": 47.322788,
         "lng": -3.169504
       }
+    },
+    "houat": {
+      "nom": "Houat",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/houat_1.jpg",
+        "images/lieux/houat_2.jpg",
+        "images/lieux/houat_3.jpg",
+        "images/lieux/houat_4.jpg"
+      ],
+      "commentaires": "Les copeaux ont été ramassés lors d’une balade surla plage quand on naviguait encore avec papi et mamie sur leur bateau, donc avant 2014.\n\nLe reste, je les ai ramassé loes de notre voyage avec fleur en stop pour faire du camping sur Houat :)",
+      "coordonnees": {
+        "lat": 47.39668,
+        "lng": -2.991059
+      }
     }
   },
   "creatures": {
