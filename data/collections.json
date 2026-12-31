@@ -855,16 +855,27 @@
       }
     },
     "ecosse": {
-      "nom": "Ecosse",
+      "nom": "Écosse",
       "coquillages": [],
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/ecosse_1.jpg",
+        "images/lieux/ecosse_2.jpg",
+        "images/lieux/ecosse_3.jpg",
+        "images/lieux/ecosse_4.jpg",
+        "images/lieux/ecosse_5.jpg",
+        "images/lieux/ecosse_6.jpg",
+        "images/lieux/ecosse_7.jpg",
+        "images/lieux/ecosse_8.jpg",
+        "images/lieux/ecosse_9.jpg",
+        "images/lieux/ecosse_10.jpg"
+      ],
       "commentaires": "",
       "coordonnees": {
-        "lat": 57.224367,
-        "lng": -3.937976
+        "lat": 57,
+        "lng": -4
       }
     },
     "portsmouth": {
