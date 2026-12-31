@@ -1213,6 +1213,30 @@
         "lat": 47.870785,
         "lng": -4.104128
       }
+    },
+    "noirmoutier": {
+      "nom": "Noirmoutier",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/noirmoutier_1.jpg",
+        "images/lieux/noirmoutier_2.jpg",
+        "images/lieux/noirmoutier_3.jpg",
+        "images/lieux/noirmoutier_4.jpg",
+        "images/lieux/noirmoutier_5.jpg",
+        "images/lieux/noirmoutier_6.jpg",
+        "images/lieux/noirmoutier_7.jpg",
+        "images/lieux/noirmoutier_8.jpg",
+        "images/lieux/noirmoutier_9.jpg",
+        "images/lieux/noirmoutier_10.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": {
+        "lat": 46.995276,
+        "lng": -2.25219
+      }
     }
   },
   "creatures": {
