@@ -1301,6 +1301,26 @@
         "lat": 44.299642,
         "lng": 3.608506
       }
+    },
+    "massif-central": {
+      "nom": "Massif Central",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/massif-central_1.jpg",
+        "images/lieux/massif-central_2.jpg",
+        "images/lieux/massif-central_3.jpg",
+        "images/lieux/massif-central_4.jpg",
+        "images/lieux/massif-central_5.jpg",
+        "images/lieux/massif-central_6.jpg",
+        "images/lieux/massif-central_7.jpg",
+        "images/lieux/massif-central_8.jpg",
+        "images/lieux/massif-central_9.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": null
     }
   },
   "creatures": {
