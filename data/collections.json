@@ -809,7 +809,18 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/costa-rica_1.jpg",
+        "images/lieux/costa-rica_2.jpg",
+        "images/lieux/costa-rica_3.jpg",
+        "images/lieux/costa-rica_4.jpg",
+        "images/lieux/costa-rica_5.jpg",
+        "images/lieux/costa-rica_6.jpg",
+        "images/lieux/costa-rica_7.jpg",
+        "images/lieux/costa-rica_8.jpg",
+        "images/lieux/costa-rica_9.jpg",
+        "images/lieux/costa-rica_10.jpg"
+      ],
       "commentaires": "Molène, la fille de Gwen, a ramené plein de coquillage de leur voyage et m'en a donné un paquet, du côté Pacifique.",
       "coordonnees": {
         "lat": 9.177211,
