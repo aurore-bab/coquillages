@@ -1317,10 +1317,14 @@
         "images/lieux/massif-central_6.jpg",
         "images/lieux/massif-central_7.jpg",
         "images/lieux/massif-central_8.jpg",
-        "images/lieux/massif-central_9.jpg"
+        "images/lieux/massif-central_9.jpg",
+        "images/lieux/massif-central_10.jpg"
       ],
-      "commentaires": "",
-      "coordonnees": null
+      "commentaires": "C’est dans le massif central, près de Vulcania (je crois) qu’on a trouvé un hangar à pierres dans le garage d’un monsieur, on lui a acheté des pierres et il nous a donné de la pyrite parce qu’on était super intéressés par ce qu’il nous disait.",
+      "coordonnees": {
+        "lat": 45.257964,
+        "lng": 2.34475
+      }
     }
   },
   "creatures": {
