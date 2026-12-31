@@ -1286,6 +1286,21 @@
         "lat": 47.39668,
         "lng": -2.991059
       }
+    },
+    "cevennes": {
+      "nom": "Cévennes",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/cevennes_1.jpg"
+      ],
+      "commentaires": "Caillou en forme de Tortue.",
+      "coordonnees": {
+        "lat": 44.299642,
+        "lng": 3.608506
+      }
     }
   },
   "creatures": {
