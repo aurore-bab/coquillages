@@ -546,6 +546,23 @@
       },
       "wiki": [],
       "composition": ""
+    },
+    "opale": {
+      "nom": "Opale",
+      "images": [
+        "images/lieux/massif-central_2.jpg"
+      ],
+      "lieux": [
+        "massif-central"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
     }
   },
   "lieux": {
