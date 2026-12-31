@@ -1378,6 +1378,22 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "oeuf-de-requin": {
+      "nom": "Oeuf de Requin",
+      "images": [
+        "images/lieux/la-baule_71.jpg"
+      ],
+      "lieux": [
+        "la-baule"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "_compteurs": {
