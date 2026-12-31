@@ -517,9 +517,11 @@
     "baryte-bleue": {
       "nom": "Baryte Bleue",
       "images": [
-        "images/roches/baryte-bleue_1.jpg"
+        "images/lieux/espagne_1.jpg"
       ],
-      "lieux": [],
+      "lieux": [
+        "espagne"
+      ],
       "caracteristiques": {
         "couleur": "",
         "fun_facts": "Achetée chez le collectionneur avec son garage.",
@@ -1539,6 +1541,7 @@
     "lieux/oman": 6,
     "lieux/sri-lanka": 1,
     "coquillages/cone-de-mediterranee": 3,
-    "lieux/la-baule": 25
+    "lieux/la-baule": 25,
+    "roches/baryte-bleue": 1
   }
 }
