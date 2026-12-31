@@ -924,7 +924,18 @@
       "fossiles": [],
       "roches": [],
       "creatures": [],
-      "photos": [],
+      "photos": [
+        "images/lieux/portugal_1.jpg",
+        "images/lieux/portugal_2.jpg",
+        "images/lieux/portugal_3.jpg",
+        "images/lieux/portugal_4.jpg",
+        "images/lieux/portugal_5.jpg",
+        "images/lieux/portugal_6.jpg",
+        "images/lieux/portugal_7.jpg",
+        "images/lieux/portugal_8.jpg",
+        "images/lieux/portugal_9.jpg",
+        "images/lieux/portugal_10.jpg"
+      ],
       "commentaires": "",
       "coordonnees": {
         "lat": 38.560623,
