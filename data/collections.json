@@ -1481,12 +1481,14 @@
         "images/lieux/ile-de-la-reunion_6.jpg",
         "images/lieux/sri-lanka_46.jpg",
         "images/lieux/sri-lanka_47.jpg",
-        "images/lieux/carry-le-rouet_31.jpg"
+        "images/lieux/carry-le-rouet_31.jpg",
+        "images/lieux/costa-rica_11.jpg"
       ],
       "lieux": [
         "ile-de-la-reunion",
         "sri-lanka",
-        "carry-le-rouet"
+        "carry-le-rouet",
+        "costa-rica"
       ],
       "caracteristiques": {
         "couleur": "",
