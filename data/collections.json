@@ -513,7 +513,23 @@
       "age": ""
     }
   },
-  "roches": {},
+  "roches": {
+    "baryte-bleue": {
+      "nom": "Baryte Bleue",
+      "images": [
+        "images/roches/baryte-bleue_1.jpg"
+      ],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Achetée chez le collectionneur avec son garage.",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
+    }
+  },
   "lieux": {
     "ile-de-la-reunion": {
       "nom": "Ile de la Réunion",
