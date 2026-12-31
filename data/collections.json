@@ -565,6 +565,29 @@
       },
       "wiki": [],
       "composition": ""
+    },
+    "pierre-volcanique": {
+      "nom": "Pierre Volcanique",
+      "images": [
+        "images/lieux/massif-central_1.jpg",
+        "images/lieux/massif-central_2.jpg",
+        "images/lieux/massif-central_3.jpg",
+        "images/lieux/massif-central_4.jpg",
+        "images/lieux/massif-central_5.jpg",
+        "images/lieux/massif-central_6.jpg",
+        "images/lieux/massif-central_7.jpg"
+      ],
+      "lieux": [
+        "massif-central"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
     }
   },
   "lieux": {
