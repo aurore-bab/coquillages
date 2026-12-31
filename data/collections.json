@@ -1376,6 +1376,21 @@
         "lat": 45.257964,
         "lng": 2.34475
       }
+    },
+    "espagne": {
+      "nom": "Espagne",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/espagne_1.jpg"
+      ],
+      "commentaires": "",
+      "coordonnees": {
+        "lat": 40.463299,
+        "lng": -4.048563
+      }
     }
   },
   "creatures": {
