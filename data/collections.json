@@ -1196,6 +1196,24 @@
         "lat": 53,
         "lng": 1
       }
+    },
+    "benodet": {
+      "nom": "Bénodet",
+      "coquillages": [],
+      "fossiles": [],
+      "roches": [],
+      "creatures": [],
+      "photos": [
+        "images/lieux/benodet_1.jpg",
+        "images/lieux/benodet_2.jpg",
+        "images/lieux/benodet_3.jpg",
+        "images/lieux/benodet_4.jpg"
+      ],
+      "commentaires": "Camping avec Sidonie et ses fils.",
+      "coordonnees": {
+        "lat": 47.870785,
+        "lng": -4.104128
+      }
     }
   },
   "creatures": {
