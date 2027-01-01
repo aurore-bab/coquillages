@@ -1692,6 +1692,25 @@
         "nom_scientifique": ""
       },
       "wiki": []
+    },
+    "goeland": {
+      "nom": "Goéland",
+      "images": [
+        "images/creatures/goeland_1.jpg",
+        "images/creatures/goeland_2.jpg",
+        "images/creatures/goeland_3.jpg",
+        "images/creatures/goeland_4.jpg",
+        "images/creatures/goeland_5.jpg",
+        "images/creatures/goeland_6.jpg"
+      ],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": []
     }
   },
   "_compteurs": {
