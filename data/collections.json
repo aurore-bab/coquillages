@@ -180,11 +180,15 @@
         "images/lieux/croatie_22.jpg",
         "images/lieux/croatie_23.jpg",
         "images/lieux/croatie_24.jpg",
-        "images/lieux/carry-le-rouet_8.jpg"
+        "images/lieux/carry-le-rouet_8.jpg",
+        "images/lieux/belle-ile_1.jpg",
+        "images/lieux/houat_3.jpg"
       ],
       "lieux": [
         "croatie",
-        "carry-le-rouet"
+        "carry-le-rouet",
+        "belle-ile",
+        "houat"
       ],
       "caracteristiques": {
         "couleur": "",
