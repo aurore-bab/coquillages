@@ -427,10 +427,14 @@
       "nom": "Oursin",
       "images": [
         "images/lieux/le-havre_13.jpg",
-        "images/lieux/le-havre_14.jpg"
+        "images/lieux/le-havre_14.jpg",
+        "images/lieux/falaise-des-vaches-noires_37.jpg",
+        "images/lieux/faxe-limestone-quarry_16.jpg"
       ],
       "lieux": [
-        "le-havre"
+        "le-havre",
+        "falaise-des-vaches-noires",
+        "faxe-limestone-quarry"
       ],
       "caracteristiques": {
         "couleur": "",
