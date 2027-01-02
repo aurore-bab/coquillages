@@ -652,6 +652,24 @@
       },
       "wiki": [],
       "composition": ""
+    },
+    "silex": {
+      "nom": "Silex",
+      "images": [
+        "images/lieux/faxe-limestone-quarry_9.jpg",
+        "images/lieux/faxe-limestone-quarry_8.jpg"
+      ],
+      "lieux": [
+        "faxe-limestone-quarry"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Les deux premières photos sont du corail fossilisé en silex.",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
     }
   },
   "lieux": {
