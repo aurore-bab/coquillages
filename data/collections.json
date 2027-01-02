@@ -443,10 +443,12 @@
     },
     "crabe": {
       "nom": "Crabe",
-      "images": [],
+      "images": [
+        "images/lieux/faxe-limestone-quarry_12.jpg",
+        "images/lieux/faxe-limestone-quarry_13.jpg"
+      ],
       "lieux": [
-        "faxe-limestone-quarry",
-        "carry-le-rouet"
+        "faxe-limestone-quarry"
       ],
       "caracteristiques": {
         "couleur": "",
