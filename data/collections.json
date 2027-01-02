@@ -621,6 +621,26 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "rhynchonelle": {
+      "nom": "Rhynchonelle",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_20.jpg",
+        "images/lieux/falaise-des-vaches-noires_21.jpg",
+        "images/lieux/cap-gris-nez_4.jpg"
+      ],
+      "lieux": [
+        "cap-gris-nez",
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
