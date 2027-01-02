@@ -474,7 +474,9 @@
     },
     "arbre": {
       "nom": "Arbre",
-      "images": [],
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_10.jpg"
+      ],
       "lieux": [
         "falaise-des-vaches-noires"
       ],
