@@ -709,6 +709,23 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "bourguetia": {
+      "nom": "Bourguetia",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_39.jpg"
+      ],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "C'est qu’on voit sur les photos, c’est uniquement le moule interne de ce coquillage.",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
