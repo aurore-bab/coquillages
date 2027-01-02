@@ -534,8 +534,10 @@
       "age": ""
     },
     "water-lilies": {
-      "nom": "Water lilies",
-      "images": [],
+      "nom": "Sealilies",
+      "images": [
+        "images/lieux/faxe-limestone-quarry_17.jpg"
+      ],
       "lieux": [
         "faxe-limestone-quarry"
       ],
