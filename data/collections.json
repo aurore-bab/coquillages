@@ -395,7 +395,10 @@
     },
     "moule": {
       "nom": "Moule",
-      "images": [],
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_30.jpg",
+        "images/lieux/falaise-des-vaches-noires_31.jpg"
+      ],
       "lieux": [
         "falaise-des-vaches-noires"
       ],
