@@ -659,6 +659,23 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "encyclus-meriani": {
+      "nom": "Encyclus meriani",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_40.jpg"
+      ],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
