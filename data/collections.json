@@ -597,6 +597,31 @@
       },
       "wiki": [],
       "composition": ""
+    },
+    "pyrite": {
+      "nom": "Pyrite",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_7.jpg",
+        "images/lieux/falaise-des-vaches-noires_8.jpg",
+        "images/lieux/falaise-des-vaches-noires_10.jpg",
+        "images/lieux/cap-gris-nez_5.jpg",
+        "images/lieux/massif-central_10.jpg",
+        "images/lieux/pyrenees_1.jpg"
+      ],
+      "lieux": [
+        "cap-gris-nez",
+        "falaise-des-vaches-noires",
+        "massif-central",
+        "pyrenees"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
     }
   },
   "lieux": {
