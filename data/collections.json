@@ -439,7 +439,8 @@
         "images/lieux/le-havre_13.jpg",
         "images/lieux/le-havre_14.jpg",
         "images/lieux/falaise-des-vaches-noires_37.jpg",
-        "images/lieux/faxe-limestone-quarry_16.jpg"
+        "images/lieux/faxe-limestone-quarry_16.jpg",
+        "images/lieux/falaise-des-vaches-noires_58.jpg"
       ],
       "lieux": [
         "le-havre",
@@ -448,7 +449,7 @@
       ],
       "caracteristiques": {
         "couleur": "",
-        "fun_facts": "",
+        "fun_facts": "Paracidaris florigemma (la 4eme photo)",
         "autre": "",
         "nom_scientifique": ""
       },
