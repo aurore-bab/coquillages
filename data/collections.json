@@ -622,6 +622,25 @@
       },
       "wiki": [],
       "composition": ""
+    },
+    "dechet-de-forge": {
+      "nom": "Déchet de Forge",
+      "images": [
+        "images/lieux/angleterre_10.jpg",
+        "images/lieux/falaise-des-vaches-noires_9.jpg"
+      ],
+      "lieux": [
+        "angleterre",
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Se trouve beaucoup dans le nord de la France, ce sont des déchets de forge qui datent de l’ère industrielle, mélange de métal et de verre.",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "composition": ""
     }
   },
   "lieux": {
