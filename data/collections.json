@@ -692,6 +692,23 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "nuculoma-pollux": {
+      "nom": "Nuculoma pollux",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_29.jpg"
+      ],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
