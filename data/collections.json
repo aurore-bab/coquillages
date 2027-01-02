@@ -760,6 +760,23 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "charbon": {
+      "nom": "Charbon",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_10.jpg"
+      ],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
