@@ -726,6 +726,23 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "etoile-de-mer": {
+      "nom": "Étoile de mer",
+      "images": [
+        "images/lieux/faxe-limestone-quarry_15.jpg"
+      ],
+      "lieux": [
+        "faxe-limestone-quarry"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Assule d’étoile de mer.",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
