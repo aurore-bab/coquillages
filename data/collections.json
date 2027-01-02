@@ -377,6 +377,18 @@
         "nom_scientifique": "Petricolaria Pholadiformis"
       },
       "wiki": []
+    },
+    "phasianelle": {
+      "nom": "Phasianelle",
+      "images": [],
+      "lieux": [],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Il en existe plein de sortes différentes.\nSe nourit d'algues.\nPour se reproduire, c’est assez drôle, ils pondent des œufs et libèrent des spermatozoïdes dans l’eau et le tout se féconde dans l’eau libre. Les larves éclosent 10/12h après.\n\nC’est une espèce vielle de 20 millions d’années, on en a trouvé des fossiles en Italie.",
+        "autre": "Son nom scientifique a été donné à cause des trois couleurs de la coquille. Et son vrai nom est aussi donné en hommage à ses couleurs.\n\nIl y a un oiseau en Colombie qui porte le même nom à cause de ses couleurs.",
+        "nom_scientifique": "Tricollia"
+      },
+      "wiki": []
     }
   },
   "fossiles": {
