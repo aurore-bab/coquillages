@@ -425,7 +425,10 @@
     },
     "oursin": {
       "nom": "Oursin",
-      "images": [],
+      "images": [
+        "images/lieux/le-havre_13.jpg",
+        "images/lieux/le-havre_14.jpg"
+      ],
       "lieux": [
         "le-havre"
       ],
