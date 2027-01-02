@@ -642,6 +642,23 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "coquille-saint-jaque": {
+      "nom": "Coquille Saint Jaque",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_19.jpg"
+      ],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": "Pecten Subfibrosa"
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
