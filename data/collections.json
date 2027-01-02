@@ -549,6 +549,24 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "homard": {
+      "nom": "Homard",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_35.jpg",
+        "images/lieux/falaise-des-vaches-noires_36.jpg"
+      ],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
