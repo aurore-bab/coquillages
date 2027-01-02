@@ -459,7 +459,18 @@
     },
     "corail": {
       "nom": "Corail",
-      "images": [],
+      "images": [
+        "images/lieux/faxe-limestone-quarry_1.jpg",
+        "images/lieux/faxe-limestone-quarry_2.jpg",
+        "images/lieux/faxe-limestone-quarry_3.jpg",
+        "images/lieux/faxe-limestone-quarry_4.jpg",
+        "images/lieux/faxe-limestone-quarry_5.jpg",
+        "images/lieux/faxe-limestone-quarry_6.jpg",
+        "images/lieux/faxe-limestone-quarry_7.jpg",
+        "images/lieux/faxe-limestone-quarry_8.jpg",
+        "images/lieux/faxe-limestone-quarry_11.jpg",
+        "images/lieux/faxe-limestone-quarry_20.jpg"
+      ],
       "lieux": [
         "faxe-limestone-quarry"
       ],
