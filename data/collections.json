@@ -571,8 +571,8 @@
     "homard": {
       "nom": "Homard",
       "images": [
-        "images/lieux/falaise-des-vaches-noires_35.jpg",
-        "images/lieux/falaise-des-vaches-noires_36.jpg"
+        "images/lieux/falaise-des-vaches-noires_36.jpg",
+        "images/lieux/falaise-des-vaches-noires_35.jpg"
       ],
       "lieux": [
         "falaise-des-vaches-noires"
@@ -581,7 +581,7 @@
         "couleur": "",
         "fun_facts": "",
         "autre": "",
-        "nom_scientifique": ""
+        "nom_scientifique": "Erymastacus villers"
       },
       "wiki": [],
       "age": ""
