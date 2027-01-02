@@ -519,7 +519,9 @@
     "terrier-d-animal": {
       "nom": "Terrier d'animal",
       "images": [
-        "images/lieux/falaise-des-vaches-noires_8.jpg"
+        "images/lieux/falaise-des-vaches-noires_8.jpg",
+        "images/lieux/falaise-des-vaches-noires_14.jpg",
+        "images/lieux/falaise-des-vaches-noires_34.jpg"
       ],
       "lieux": [
         "falaise-des-vaches-noires"
