@@ -743,6 +743,23 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "bryozoaire": {
+      "nom": "Bryozoaire",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_38.jpg"
+      ],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "Ancêtre du corail",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
