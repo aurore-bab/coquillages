@@ -602,6 +602,25 @@
       },
       "wiki": [],
       "age": ""
+    },
+    "liogryphaea-dilatata": {
+      "nom": "Liogryphaea dilatata",
+      "images": [
+        "images/lieux/falaise-des-vaches-noires_12.jpg",
+        "images/lieux/falaise-des-vaches-noires_26.jpg",
+        "images/lieux/falaise-des-vaches-noires_24.jpg"
+      ],
+      "lieux": [
+        "falaise-des-vaches-noires"
+      ],
+      "caracteristiques": {
+        "couleur": "",
+        "fun_facts": "",
+        "autre": "",
+        "nom_scientifique": ""
+      },
+      "wiki": [],
+      "age": ""
     }
   },
   "roches": {
